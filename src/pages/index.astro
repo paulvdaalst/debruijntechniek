@@ -28,8 +28,7 @@ const doelgroepen = [
 
   <!-- 1. Hero: tekst, bewaarde torendoorsnede, eigen foto's -->
   <section data-hero class="pt-6 pb-10 md:pt-8 lg:pb-14">
-    <div class="wrap grid gap-3 md:gap-4 lg:grid-cols-[minmax(0,1fr)_23.75rem] lg:grid-rows-[auto_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_25rem]">
-
+    <div class="wrap grid gap-3 md:gap-4 lg:grid-cols-[minmax(0,1fr)_13rem]">
       <div class="flex flex-col gap-5 pb-4 md:max-w-[40rem] lg:max-w-none lg:justify-end lg:rounded-[10px] lg:bg-vlak lg:p-10 lg:pb-9">
         <p class="eyebrow"><span>Derde generatie, sinds <span class="num">1961</span></span></p>
         <h1 class="text-[2.375rem] leading-[1.06] md:text-5xl lg:text-[3.25rem]">Van haan tot peil beveiligd</h1>
@@ -40,19 +39,19 @@ const doelgroepen = [
         </div>
       </div>
 
-      <!-- Tekening: labels in de SVG zijn 9 px op 260 px viewBox; vanaf 347 px breed is dat ≥ 12 px.
-           Mobiel daarom over de volle schermbreedte, tablet in een eigen kolom van ≥ 350 px. -->
-      <figure class="-mx-5 md:mx-0 md:grid md:grid-cols-[23.75rem_minmax(0,1fr)] md:gap-4 lg:contents">
-        <div class="tekening-vak rounded-none border-x-0 py-4 pl-0 pr-2.5 md:rounded-lg md:border-x md:px-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:justify-center lg:px-4">
+      <!-- Tekening op halve grootte naast de foto's (Paul, 15-12-2026: hero mocht minder hoog).
+           Gevolg: de 9 px-labels in de SVG worden ca. 5 tot 7 px; de SVG zelf blijft ongewijzigd. -->
+      <figure class="grid grid-cols-[minmax(0,10.5rem)_minmax(0,1fr)] gap-3 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-4 lg:contents">
+        <div class="tekening-vak flex flex-col justify-center px-2 py-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:px-3">
           <PreservedSvg naam="index-1" scroll={false} />
-          <figcaption class="num mt-3 px-5 font-maat text-sm text-steen md:px-2">
+          <figcaption class="num mt-2 px-1 font-maat text-xs leading-snug text-steen">
             Doorsnede van <span class="text-geel">+45,05</span> haan tot <span class="text-geel">0,00</span> peil
           </figcaption>
         </div>
-        <div class="mt-3 grid grid-cols-2 gap-3 px-5 md:mt-0 md:grid-cols-1 md:grid-rows-2 md:px-0 lg:col-start-1 lg:row-start-2 lg:grid-cols-3 lg:grid-rows-1">
-          <Image src={torenspits} alt="Gerestaureerde torenspits met windvaan en afleider, rivier op de achtergrond" widths={[320, 480, 640]} sizes="(min-width: 1024px) 240px, (min-width: 768px) 45vw, 45vw" class="h-56 w-full rounded-lg object-cover md:h-full" loading="eager" />
-          <Image src={pinakel} alt="Stenen pinakel met afleider hoog boven een marktplein" widths={[320, 480, 640]} sizes="(min-width: 1024px) 240px, (min-width: 768px) 45vw, 45vw" class="h-56 w-full rounded-lg object-cover md:h-full" />
-          <Image src={monteur} alt="Monteur met valbeveiliging aan het werk op een rieten kap" widths={[320, 480, 640]} sizes="240px" class="hidden h-full w-full rounded-lg object-cover lg:block" />
+        <div class="grid grid-rows-2 gap-3 md:gap-4 lg:col-start-1 lg:row-start-2 lg:grid-cols-3 lg:grid-rows-1">
+          <Image src={torenspits} alt="Gerestaureerde torenspits met windvaan en afleider, rivier op de achtergrond" widths={[320, 480, 640]} sizes="(min-width: 1024px) 320px, 60vw" class="h-[11.5rem] w-full rounded-lg object-cover md:h-[13.5rem] lg:aspect-video lg:h-auto" loading="eager" />
+          <Image src={pinakel} alt="Stenen pinakel met afleider hoog boven een marktplein" widths={[320, 480, 640]} sizes="(min-width: 1024px) 320px, 60vw" class="h-[11.5rem] w-full rounded-lg object-cover md:h-[13.5rem] lg:aspect-video lg:h-auto" style="object-position:center 60%" />
+          <Image src={monteur} alt="Monteur met valbeveiliging aan het werk op een rieten kap" widths={[320, 480, 640]} sizes="320px" class="hidden w-full rounded-lg object-cover lg:block lg:aspect-video" style="object-position:center 30%" />
         </div>
       </figure>
     </div>
