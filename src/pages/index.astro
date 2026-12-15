@@ -28,32 +28,30 @@ const doelgroepen = [
 
   <!-- 1. Hero: tekst, bewaarde torendoorsnede, eigen foto's -->
   <section data-hero class="pt-6 pb-10 md:pt-8 lg:pb-14">
-    <div class="wrap grid gap-3 md:gap-4 lg:grid-cols-[minmax(0,1fr)_13rem]">
-      <div class="flex flex-col gap-5 pb-4 md:max-w-[40rem] lg:max-w-none lg:justify-end lg:rounded-[10px] lg:bg-vlak lg:p-10 lg:pb-9">
+    <!-- Tekening rechts naast de titel, drie vierkante foto's eronder (Paul, 15-12-2026).
+         De labels in de SVG worden hierdoor kleiner dan 12 px; de SVG zelf blijft ongewijzigd. -->
+    <div class="wrap grid grid-cols-[minmax(0,1fr)_5.75rem] gap-x-4 gap-y-5 sm:grid-cols-[minmax(0,1fr)_8rem] md:grid-cols-[minmax(0,1fr)_10rem] md:gap-x-8 lg:grid-cols-[minmax(0,1fr)_10.5rem] lg:gap-x-12">
+      <div class="flex flex-col gap-4 self-center md:gap-5">
         <p class="eyebrow"><span>Derde generatie, sinds <span class="num">1961</span></span></p>
-        <h1 class="text-[2.375rem] leading-[1.06] md:text-5xl lg:text-[3.25rem]">Van haan tot peil beveiligd</h1>
-        <p class="max-w-[46ch] text-[1.0625rem] text-zacht md:text-lg">Voor kerken, kastelen, torens en rijksmonumenten. Volgens <span class="num whitespace-nowrap">NEN-EN-IEC 62305</span>, met leidingen die de lijnen van het gebouw volgen.</p>
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <a href="/keuring/#aanvraag" class="knop">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
-          <a href="/monumenten-en-kerken/" class="knop-rand sm:border-0 sm:px-0 sm:underline sm:decoration-zand sm:underline-offset-4 sm:hover:bg-transparent">Bekijk monumentenprojecten</a>
-        </div>
+        <h1 class="text-[2.125rem] leading-[1.06] md:text-5xl lg:text-[3.5rem]">Van haan tot peil beveiligd</h1>
+        <p class="hidden max-w-[46ch] text-zacht md:block md:text-lg">Voor kerken, kastelen, torens en rijksmonumenten. Volgens <span class="num whitespace-nowrap">NEN-EN-IEC 62305</span>, met leidingen die de lijnen van het gebouw volgen.</p>
       </div>
-
-      <!-- Tekening op halve grootte naast de foto's (Paul, 15-12-2026: hero mocht minder hoog).
-           Gevolg: de 9 px-labels in de SVG worden ca. 5 tot 7 px; de SVG zelf blijft ongewijzigd. -->
-      <figure class="grid grid-cols-[minmax(0,10.5rem)_minmax(0,1fr)] gap-3 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-4 lg:contents">
-        <div class="tekening-vak flex flex-col justify-center px-2 py-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:px-3">
-          <PreservedSvg naam="index-1" scroll={false} />
-          <figcaption class="num mt-2 px-1 font-maat text-xs leading-snug text-steen">
-            Doorsnede van <span class="text-geel">+45,05</span> haan tot <span class="text-geel">0,00</span> peil
-          </figcaption>
-        </div>
-        <div class="grid grid-rows-2 gap-3 md:gap-4 lg:col-start-1 lg:row-start-2 lg:grid-cols-3 lg:grid-rows-1">
-          <Image src={torenspits} alt="Gerestaureerde torenspits met windvaan en afleider, rivier op de achtergrond" widths={[320, 480, 640]} sizes="(min-width: 1024px) 320px, 60vw" class="h-[11.5rem] w-full rounded-lg object-cover md:h-[13.5rem] lg:aspect-video lg:h-auto" loading="eager" />
-          <Image src={pinakel} alt="Stenen pinakel met afleider hoog boven een marktplein" widths={[320, 480, 640]} sizes="(min-width: 1024px) 320px, 60vw" class="h-[11.5rem] w-full rounded-lg object-cover md:h-[13.5rem] lg:aspect-video lg:h-auto" style="object-position:center 60%" />
-          <Image src={monteur} alt="Monteur met valbeveiliging aan het werk op een rieten kap" widths={[320, 480, 640]} sizes="320px" class="hidden w-full rounded-lg object-cover lg:block lg:aspect-video" style="object-position:center 30%" />
-        </div>
+      <figure class="tekening-vak col-start-2 row-start-1 flex flex-col justify-center self-center px-1.5 py-2.5 md:row-span-2 md:px-2.5 md:py-3">
+        <PreservedSvg naam="index-1" scroll={false} />
+        <figcaption class="num mt-2 hidden sm:block px-0.5 font-maat text-[.75rem] leading-snug text-steen">
+          Doorsnede van <span class="text-geel">+45,05</span> haan tot <span class="text-geel">0,00</span> peil
+        </figcaption>
       </figure>
+      <p class="col-span-2 -mt-1 max-w-[46ch] text-[1.0625rem] text-zacht md:hidden">Voor kerken, kastelen, torens en rijksmonumenten. Volgens <span class="num whitespace-nowrap">NEN-EN-IEC 62305</span>, met leidingen die de lijnen van het gebouw volgen.</p>
+      <div class="col-span-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6 md:col-span-1 md:row-start-2 md:self-start">
+        <a href="/keuring/#aanvraag" class="knop">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
+        <a href="/monumenten-en-kerken/" class="knop-rand sm:border-0 sm:px-0 sm:underline sm:decoration-zand sm:underline-offset-4 sm:hover:bg-transparent">Bekijk monumentenprojecten</a>
+      </div>
+      <div class="col-span-2 mt-2 grid grid-cols-3 gap-2 md:mt-4 md:gap-4">
+        <Image src={torenspits} alt="Gerestaureerde torenspits met windvaan en afleider, rivier op de achtergrond" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" loading="eager" />
+        <Image src={pinakel} alt="Stenen pinakel met afleider hoog boven een marktplein" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" style="object-position:center 60%" loading="eager" />
+        <Image src={monteur} alt="Monteur met valbeveiliging aan het werk op een rieten kap" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" style="object-position:center 30%" loading="eager" />
+      </div>
     </div>
   </section>
 

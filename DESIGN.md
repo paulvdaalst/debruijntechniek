@@ -37,7 +37,7 @@ Basis 360 · `md` 768 · `lg` 1024 · `xl` 1280. Onder 1024: kopregel met logo, 
 menu als accordeons; vaste onderbalk met "Plan een keuring" en "Bel" zodra de hero uit beeld is.
 
 ## Tekeningen
-- Home-hero: torendoorsnede op halve grootte naast de foto's, zodat de hero niet te hoog wordt (besluit Paul, 15-12-2026).
+- Home-hero: torendoorsnede klein rechts naast de titel, daaronder drie vierkante foto's naast elkaar (besluit Paul, 15-12-2026). Labels in de tekening zijn daar 3 tot 5 px: de tekening werkt er als beeldmerk; de leesbare versie staat op Keuring.
   Labels zijn daar ca. 5 tot 7 px; de tekening werkt als beeld, de maten staan in het onderschrift.
 - Elders (uitlegpagina's) 260 px viewBox (index-1): ≥ 347 px breed voor 12 px labels.
 - 320 px viewBox (overige): ≥ 427 px breed voor 12 px labels. Op 360 px lukt dat niet zonder de SVG te wijzigen
