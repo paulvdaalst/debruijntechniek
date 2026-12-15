@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/public-sans/wght.css";
+@import "./animations.css";
+
+/* Archivo: dezelfde bestanden als de huidige site, alleen voor SVG-labels en maatvoering. */
+@font-face{
+  font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;
+  src:url(/fonts/archivo-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;
+  src:url(/fonts/archivo-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* Breekpunten: mobiel eerst vanaf 360 px; md 768, lg 1024, xl 1280. */
+@theme {
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  --color-bg: #1b262c;      /* achtergrond (huidige site) */
+  --color-vlak: #242c31;    /* vlak */
+  --color-hover: #2b3840;   /* hover / donker kader */
+  --color-lijn: #33424b;    /* haarlijn */
+  --color-diep: #151e23;    /* bovenbalk en footer */
+  --color-kalk: #f1ede4;    /* tekst 13,2:1 */
+  --color-zacht: #c9c3b6;   /* bijtekst 8,8:1 */
+  --color-steen: #a8a397;   /* labels 6,1:1 */
+  --color-geel: #fac02e;    /* logogeel: alleen hoofdactie en hoogtematen */
+  --color-zand: #c8a369;    /* koper in de tekeningen */
+  --color-papier: #efeae0;  /* leesvlak formulier en FAQ */
+  --color-inkt: #1b262c;
+  --color-inkt-zacht: #4a4234; /* 8,3:1 op papier */
+
+  --font-kop: "Newsreader Variable", Georgia, serif;
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+  --font-maat: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Variabelen waar animations.css op leunt (namen uit de huidige site). */
+:root{
+  --kop: "Archivo","Helvetica Neue",Arial,sans-serif;
+  --zand:#c8a369;
+  --koperop:#c8a369;
+  --flits:#fac02e;
+  color-scheme: dark;
+}
+
+@layer base {
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+  body{background:var(--color-bg);color:var(--color-kalk);font-family:var(--font-sans);
+    font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+  @media (min-width:48rem){ body{font-size:1.0625rem} }
+  h1,h2,h3{font-family:var(--font-kop);font-weight:400;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
+  p{text-wrap:pretty}
+  a{color:inherit;text-underline-offset:3px}
+  img,svg,video{display:block;max-width:100%}
+  :focus-visible{outline:3px solid var(--color-geel);outline-offset:3px}
+  .num{font-variant-numeric:tabular-nums lining-nums}
+}
+
+@layer components {
+  .wrap{width:min(100% - 2.5rem, 75rem);margin-inline:auto}
+  @media (min-width:48rem){ .wrap{width:min(100% - 3rem, 75rem)} }
+
+  /* Eén hoofdactie, overal hetzelfde label: "Plan een keuring". */
+  .knop{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    min-height:3.25rem;padding:.75rem 1.5rem;border-radius:6px;background:var(--color-geel);
+    color:var(--color-inkt);font-weight:650;text-decoration:none;transition:background-color .15s}
+  .knop:hover{background:#ffd25a}
+  .knop-rand{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;
+    padding:.75rem 1.25rem;border-radius:6px;border:1px solid var(--color-lijn);font-weight:600;
+    text-decoration:none;transition:border-color .15s,background-color .15s}
+  .knop-rand:hover{border-color:var(--color-steen);background:var(--color-vlak)}
+  .tekstlink{font-weight:600;text-decoration:underline;text-decoration-color:var(--color-zand);
+    text-decoration-thickness:1px;min-height:2.75rem;display:inline-flex;align-items:center}
+  .tekstlink:hover{text-decoration-thickness:2px}
+
+  .eyebrow{display:flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:600;color:var(--color-steen)}
+  .eyebrow::before{content:"";width:1.25rem;height:2px;background:var(--color-zand)}
+
+  /* Zichtbaar vak voor content die de eigenaar nog moet leveren. */
+  .ontbreekt{border:1px dashed #6b7a83;background:var(--color-hover);color:var(--color-zacht);
+    padding:.625rem .875rem;font-size:.875rem;line-height:1.45}
+  .ontbreekt strong{color:var(--color-kalk);font-weight:650}
+  .op-papier .ontbreekt{background:#e4ddcf;border-color:#8a8170;color:var(--color-inkt-zacht)}
+  .op-papier .ontbreekt strong{color:var(--color-inkt)}
+
+  /* Bewaarde tekening: altijd op de achtergrondkleur, zodat labels 4,95:1 halen. */
+  .tekening-vak{background:var(--color-bg);border:1px solid var(--color-lijn);border-radius:8px}
+  .tekening-vak svg{width:100%;height:auto;overflow:visible}
+}

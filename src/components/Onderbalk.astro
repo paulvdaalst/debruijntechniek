@@ -1,0 +1,26 @@
+---
+import { bedrijf } from '../data/site';
+---
+<!-- Vaste onderbalk onder 1024 px: hoofdactie en bellen binnen duimbereik.
+     Verschijnt pas als de hero uit beeld is (zonder JavaScript altijd zichtbaar). -->
+<div data-onderbalk class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-[1fr_7rem] gap-2 border-t border-lijn bg-bg/95 px-3 pb-[max(.625rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-sm transition-transform duration-200 lg:hidden">
+  <a href="/keuring/#aanvraag" class="knop !min-h-12">Plan een keuring</a>
+  <a href={bedrijf.tel} class="knop-rand !min-h-12" aria-label={`Bel ${bedrijf.telefoon}`}>Bel</a>
+</div>
+<style>
+  :global(html.js) [data-onderbalk].verborgen{transform:translateY(110%)}
+  :global(html.menu-open) [data-onderbalk]{transform:translateY(110%)}
+</style>
+<script>
+  // Verbergen zolang de hero of het aanvraagformulier in beeld is: dan staat de hoofdactie er al.
+  const balk = document.querySelector<HTMLElement>('[data-onderbalk]');
+  const doelen = [...document.querySelectorAll('[data-hero], [data-verberg-balk]')];
+  if (balk && doelen.length) {
+    const zichtbaar = new Set<Element>();
+    const obs = new IntersectionObserver((items) => {
+      items.forEach((e) => (e.isIntersecting ? zichtbaar.add(e.target) : zichtbaar.delete(e.target)));
+      balk.classList.toggle('verborgen', zichtbaar.size > 0);
+    }, { rootMargin: '0px 0px -30% 0px' });
+    doelen.forEach((d) => obs.observe(d));
+  }
+</script>

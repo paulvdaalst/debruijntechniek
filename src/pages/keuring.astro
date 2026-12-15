@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PreservedSvg from '../components/PreservedSvg.astro';
+import Ontbreekt from '../components/Ontbreekt.astro';
+import Faq from '../components/Faq.astro';
+import Aanvraag from '../components/Aanvraag.astro';
+import Icoon from '../components/Icoon.astro';
+import trafo from '../assets/fotos/00-trafo-ruimte-potentiaalvereffening.jpg';
+
+const metingen = [
+  'Doormeten van aardingssystemen, aardelektroden en verbindingen',
+  'Doormeten van de valleidingen',
+  'Controle van potentiaalvereffening en overspanningsbeveiliging',
+  'Visuele controle van dak- en zichtleidingen, waar nodig met een drone',
+  'Rapport met de gemeten weerstanden en een revisietekening zodra er iets is gewijzigd',
+];
+const aanleidingen = [
+  'Het interval uit uw overeenkomst is verstreken',
+  'U heeft verbouwd of het dak vernieuwd',
+  'Het gebouw krijgt een nieuwe functie',
+  'Er zijn zonnepanelen gelegd',
+];
+const keten = [
+  { n: '1', kop: 'Opvang', sub: 'De rollende bol bepaalt waar', tekst: 'Een denkbeeldige bol rolt over het gebouw. Waar hij het gebouw raakt, moet een opvanger of vangleiding komen.', svg: 'klassen-1' as const },
+  { n: '2', kop: 'Afgaande leiding', sub: 'Een vaste route omlaag', tekst: 'Op een plat dak ligt een maas van vangleidingen, met een afleider op elke hoek en een opvanger bij elke dakinstallatie.', svg: 'aanleg-1' as const },
+  { n: '3', kop: 'Aarding', sub: 'Gemeten in Ω', tekst: 'Bij de meetklem meten we de weerstand van de aardelektrode, met een hulpstaaf in de grond. Die waarde komt in het rapport.', svg: 'inspectie-1' as const },
+];
+---
+<Base titel="Bliksemafleider laten keuren" beschrijving="Keuring van bliksembeveiliging: we meten aarding, valleidingen en verbindingen door en leggen alles vast in een rapport met meetwaarden.">
+
+  <!-- 1. Hero -->
+  <section data-hero class="wrap grid gap-6 pt-6 pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
+    <div class="flex flex-col gap-5 lg:justify-end lg:rounded-[10px] lg:bg-vlak lg:p-10">
+      <nav aria-label="Kruimelpad" class="text-sm text-steen"><a href="/" class="hover:text-kalk">Home</a> <span aria-hidden="true">›</span> Diensten <span aria-hidden="true">›</span> <span class="text-kalk">Keuring</span></nav>
+      <h1 class="text-[2.25rem] leading-[1.06] md:text-5xl lg:text-[3.25rem]">Bliksemafleider laten keuren</h1>
+      <p class="max-w-[52ch] text-[1.0625rem] text-zacht md:text-lg">Een installatie die er goed uitziet, hoeft niet te werken. Een losse of defecte persverbinding of een defecte aardelektrode ziet u niet vanaf de grond. Wij meten alles door en leggen het vast in een rapport.</p>
+      <a href="#aanvraag" class="knop self-stretch sm:self-start">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
+    </div>
+    <Image src={trafo} alt="Koperen vereffeningsrail in een trafo-ruimte" widths={[480, 768, 1024]} sizes="(min-width: 1024px) 450px, 100vw" class="h-72 w-full rounded-lg object-cover sm:h-96 lg:h-full lg:min-h-[28rem]" loading="eager" />
+  </section>
+
+  <!-- 2. Wat we meten + wanneer opnieuw -->
+  <section class="wrap grid gap-12 border-t border-lijn py-14 md:grid-cols-2 lg:py-20">
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat we meten</h2>
+      <ol class="border-t border-lijn">
+        {metingen.map((m, i) => (
+          <li class="grid grid-cols-[2.25rem_1fr] gap-2 border-b border-lijn py-3.5">
+            <span class="num font-maat font-semibold text-zand">{String(i + 1).padStart(2, '0')}</span><span>{m}</span>
+          </li>
+        ))}
+      </ol>
+      <Ontbreekt class="self-start">voorbeeldrapport (pdf, geanonimiseerd)</Ontbreekt>
+    </div>
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wanneer opnieuw keuren?</h2>
+      <ul class="border-t border-lijn">
+        {aanleidingen.map((a) => (
+          <li class="flex items-start gap-3 border-b border-lijn py-3.5"><span class="mt-[.7em] h-0.5 w-3 shrink-0 bg-zand" aria-hidden="true"></span>{a}</li>
+        ))}
+      </ul>
+      <p class="text-zacht">Gebouwd onder de oude norm <span class="num whitespace-nowrap">NEN 1014</span>? Dan toetsen we aan de norm die gold toen de installatie werd aangelegd.</p>
+      <a href="/normen/" class="tekstlink self-start">Over normen en beschermingsklassen</a>
+    </div>
+  </section>
+
+  <!-- 3. Zo werkt bliksembeveiliging: de keten met de bewaarde tekeningen -->
+  <section class="border-y border-lijn bg-diep py-14 lg:py-20">
+    <div class="wrap">
+      <div class="mb-10 max-w-[60ch]">
+        <h2 class="mb-4 text-[1.75rem] md:text-[2.125rem]">Zo werkt bliksembeveiliging</h2>
+        <p class="text-zacht md:text-lg">Een inslag wordt opgevangen, via een vaste route naar beneden geleid en veilig in de grond verspreid. Bij een keuring meten we elke schakel van die keten.</p>
+      </div>
+      <div class="grid gap-12 lg:grid-cols-[23.75rem_minmax(0,1fr)] lg:gap-16">
+        <figure class="-mx-5 md:mx-auto md:w-[23.75rem] lg:sticky lg:top-24 lg:self-start">
+          <div class="tekening-vak rounded-none border-x-0 py-4 pl-0 pr-2.5 md:rounded-lg md:border-x md:px-3">
+            <PreservedSvg naam="index-1" />
+          </div>
+          <figcaption class="num mt-2 px-5 font-maat text-sm text-steen md:px-0">De hele keten: van <span class="text-geel">+45,05</span> haan tot in de aarde</figcaption>
+        </figure>
+        <ol class="flex flex-col gap-14">
+          {keten.map((k) => (
+            <li class="grid gap-5">
+              <div class="flex flex-col gap-2">
+                <p class="num font-maat text-sm font-semibold text-zand">Schakel {k.n}</p>
+                <h3 class="text-2xl md:text-[1.75rem]">{k.kop}: <span class="text-zacht">{k.sub}</span></h3>
+                <p class="max-w-[56ch] text-zacht">{k.tekst}</p>
+              </div>
+              <!-- 320 px viewBox: vanaf 427 px breed zijn de labels ≥ 12 px -->
+              <div class="-mx-5 md:mx-0">
+                <div class="tekening-vak rounded-none border-x-0 py-4 pr-3 md:max-w-[30rem] md:rounded-lg md:border-x md:px-4">
+                  <PreservedSvg naam={k.svg} />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p class="mt-10 text-sm text-steen">Tekeningen van de huidige site, ongewijzigd ingebed.</p>
+    </div>
+  </section>
+
+  <!-- 4. Kosten en inspectiecontract -->
+  <section class="wrap grid gap-10 py-14 md:grid-cols-2 lg:py-20">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Kosten</h2>
+      <p class="max-w-[52ch] text-zacht">U betaalt per locatie. Kunnen we meerdere gebouwen aaneengesloten inspecteren, dan scheelt dat in de prijs. Gebreken die we vinden mag u ook door een ander laten herstellen.</p>
+      <Ontbreekt class="self-start">keuring vanaf € … per locatie</Ontbreekt>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Inspectiecontract</h2>
+      <p class="max-w-[52ch] text-zacht">Beheert u meerdere gebouwen, dan gaan die in één overeenkomst met een prijs per locatie. Wij leggen het interval vast en u krijgt vanzelf bericht wanneer de volgende inspectie aan de beurt is.</p>
+      <a href="/onderhoud/" class="tekstlink self-start">Over het inspectiecontract</a>
+    </div>
+  </section>
+
+  <Aanvraag />
+
+  <Faq vragen={[
+    { v: 'Is bliksembeveiliging verplicht?', a: 'Er bestaat geen algemene wettelijke plicht. Toch is het vaak wél vereist: door uw verzekeraar, als voorwaarde bij een vergunning, of omdat een risicoanalyse uitwijst dat het risico te hoog is. Een berekening volgens NEN-EN-IEC 62305-2 geeft uitsluitsel, en die maken we voor u.' },
+    { v: 'Hoe vaak moet bliksembeveiliging gekeurd worden?', a: 'Dat hangt af van de eisen van uw verzekeraar en van het gebouw zelf. In de praktijk ligt het interval meestal tussen één en vier jaar. Wat voor u geldt, leggen we vast in de inspectieovereenkomst.' },
+    { v: 'Hoe lang duurt een keuring, en moet ik erbij zijn?', a: null },
+  ]} />
+</Base>

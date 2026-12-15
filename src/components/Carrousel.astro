@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Icoon from './Icoon.astro';
+import { projecten } from '../data/projecten';
+interface Props { kop: string; label?: string }
+const { kop, label = 'Uitgelichte projecten' } = Astro.props;
+const totaal = String(projecten.length).padStart(2, '0');
+---
+<!-- Carrousel: geen autoplay. Vegen op touch, pijlen en toetsenbord vanaf 768 px. -->
+<section class="wrap border-t border-lijn py-14 lg:py-20" aria-roledescription="carrousel" aria-label={kop} data-carrousel>
+  <div class="mb-6 flex items-end justify-between gap-6 lg:mb-8">
+    <div class="flex flex-col gap-2">
+      <p class="eyebrow"><span>{label}</span></p>
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">{kop}</h2>
+    </div>
+    <div class="flex shrink-0 items-center gap-3">
+      <span class="num font-maat text-[.9375rem] font-semibold" aria-live="polite"><span data-teller>01</span> / {totaal}</span>
+      <button type="button" class="hidden size-11 items-center justify-center rounded-full border border-kalk/70 hover:bg-vlak disabled:opacity-35 md:flex" aria-label="Vorig project" data-vorige><Icoon naam="pijl-links" /></button>
+      <button type="button" class="hidden size-11 items-center justify-center rounded-full border border-kalk/70 hover:bg-vlak disabled:opacity-35 md:flex" aria-label="Volgend project" data-volgende><Icoon naam="pijl-rechts" /></button>
+    </div>
+  </div>
+
+  <ul class="relative -mr-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] md:mr-0 md:gap-8 [&::-webkit-scrollbar]:hidden" data-spoor tabindex="0" aria-label="Projecten, veeg of gebruik de pijltoetsen">
+    {projecten.map((p, i) => (
+      <li class="flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-lg border border-lijn bg-vlak md:w-[86%] md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent lg:gap-10" aria-roledescription="dia" aria-label={`${i + 1} van ${projecten.length}`}>
+        <Image src={p.beeld} alt={p.alt} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 85vw"
+          class="aspect-[4/3] w-full object-cover md:w-[55%] md:rounded-lg" style={`object-position:${p.positie}`} loading={i === 0 ? 'eager' : 'lazy'} />
+        <div class="flex flex-1 flex-col gap-3 p-4 md:p-0">
+          <h3 class="text-xl md:text-[1.75rem] lg:text-[2rem]">{p.titel}</h3>
+          <p class="text-[.9375rem] text-zacht">{p.type}{p.plaats && ` · ${p.plaats}`}</p>
+          <p class="hidden text-zacht md:block">{p.tekst}</p>
+          <div class="ontbreekt hidden md:block"><strong>ONTBREEKT:</strong> {p.ontbreekt}</div>
+          <a href={`/projecten/${p.slug}/`} class="tekstlink self-start">Lees het project<span class="sr-only">: {p.titel}</span></a>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-5 flex gap-1.5" aria-hidden="true" data-stippen>
+    {projecten.map((_, i) => <i class:list={['block h-1 rounded-sm transition-all', i === 0 ? 'w-7 bg-kalk' : 'w-2.5 bg-lijn']}></i>)}
+  </div>
+  <div class="ontbreekt mt-5 max-w-xl"><strong>ONTBREEKT:</strong> een project bij een woning en een bij een bedrijf, zodat de carrousel alle drie de doelgroepen laat zien.</div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carrousel]').forEach((c) => {
+    const spoor = c.querySelector<HTMLElement>('[data-spoor]')!;
+    const dias = [...spoor.children] as HTMLElement[];
+    const teller = c.querySelector('[data-teller]')!;
+    const stippen = [...c.querySelectorAll<HTMLElement>('[data-stippen] i')];
+    const vorige = c.querySelector<HTMLButtonElement>('[data-vorige]')!;
+    const volgende = c.querySelector<HTMLButtonElement>('[data-volgende]')!;
+    let huidig = 0;
+    const toon = (i: number) => {
+      huidig = i;
+      teller.textContent = String(i + 1).padStart(2, '0');
+      stippen.forEach((s, j) => { s.classList.toggle('w-7', j === i); s.classList.toggle('bg-kalk', j === i); s.classList.toggle('w-2.5', j !== i); s.classList.toggle('bg-lijn', j !== i); });
+      dias.forEach((d, j) => d.classList.toggle('md:opacity-55', j !== i));
+      vorige.disabled = i === 0;
+      volgende.disabled = i === dias.length - 1;
+    };
+    const ga = (i: number) => {
+      const doel = Math.max(0, Math.min(dias.length - 1, i));
+      spoor.scrollTo({ left: dias[doel].offsetLeft - spoor.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    vorige.addEventListener('click', () => ga(huidig - 1));
+    volgende.addEventListener('click', () => ga(huidig + 1));
+    spoor.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); ga(huidig + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ga(huidig - 1); }
+    });
+    let t: number | undefined;
+    spoor.addEventListener('scroll', () => {
+      clearTimeout(t);
+      t = window.setTimeout(() => {
+        const x = spoor.scrollLeft;
+        let beste = 0;
+        dias.forEach((d, j) => { if (Math.abs(d.offsetLeft - spoor.offsetLeft - x) < Math.abs(dias[beste].offsetLeft - spoor.offsetLeft - x)) beste = j; });
+        toon(beste);
+      }, 60);
+    }, { passive: true });
+    toon(0);
+  });
+</script>

@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/mb-techniek-logo-wit.png';
+import Icoon from './Icoon.astro';
+import { bedrijf, menus } from '../data/site';
+
+const pad = Astro.url.pathname;
+const actiefMenu = menus.find((m) => m.items.some((i) => i.href === pad))?.id;
+---
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-geel focus:px-4 focus:py-3 focus:text-inkt">Naar de inhoud</a>
+
+<!-- Bovenbalk: alleen vanaf 1024 px. Daaronder zit de telefoon in de kopregel en de onderbalk. -->
+<div class="hidden bg-diep text-sm lg:block">
+  <div class="wrap flex justify-end gap-6 py-2">
+    <span class="text-zacht">Werkgebied {bedrijf.werkgebied}</span>
+    <a href={bedrijf.tel} class="num font-semibold no-underline hover:underline">{bedrijf.telefoon}</a>
+  </div>
+</div>
+
+<header class="sticky top-0 z-40 border-b border-lijn bg-bg/95 backdrop-blur-sm lg:bg-vlak" data-kop>
+  <div class="wrap flex items-center justify-between gap-6 py-2.5 lg:py-3.5">
+    <a href="/" class="shrink-0" aria-label="MB Techniek bliksembeveiliging, naar de homepage">
+      <Image src={logo} alt="" class="h-[38px] w-auto lg:h-[46px]" widths={[61, 122]} sizes="74px" loading="eager" />
+    </a>
+
+    <!-- Desktop: vier uitklapmenu's -->
+    <nav aria-label="Hoofdmenu" class="hidden flex-1 justify-center lg:flex">
+      <ul class="flex items-center gap-2 xl:gap-6">
+        {menus.map((m) => (
+          <li class="relative" data-dropdown>
+            <button type="button" aria-expanded="false" aria-controls={`menu-${m.id}`}
+              class:list={['flex min-h-11 items-center gap-1.5 rounded-md px-3 font-medium hover:bg-hover aria-expanded:bg-hover', actiefMenu === m.id && 'underline decoration-zand underline-offset-[10px]']}>
+              {m.label}<Icoon naam="neer" class="size-4 transition-transform [[aria-expanded=true]>&]:rotate-180" />
+            </button>
+            <div id={`menu-${m.id}`} hidden class="absolute left-1/2 top-full z-50 mt-2 w-[22rem] -translate-x-1/2 rounded-lg border border-lijn bg-vlak p-2 shadow-[0_12px_32px_rgba(0,0,0,.35)]">
+              <ul>
+                {m.items.map((i) => (
+                  <li>
+                    <a href={i.href} aria-current={i.href === pad ? 'page' : undefined}
+                      class="group flex min-h-14 items-center gap-3 rounded-md px-3 py-2 no-underline hover:bg-hover aria-[current=page]:bg-hover">
+                      <span class="flex flex-1 flex-col">
+                        <strong class="font-semibold">{i.titel}</strong>
+                        <span class="text-sm text-steen">{i.sub}</span>
+                      </span>
+                      <Icoon naam="chevron" class="size-5 text-steen transition-transform group-hover:translate-x-0.5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href="/keuring/#aanvraag" class="knop hidden !min-h-11 !px-5 lg:inline-flex">Plan een keuring</a>
+
+    <!-- Mobiel en tablet: telefoon + menuknop -->
+    <div class="flex items-center gap-1 lg:hidden">
+      <a href={bedrijf.tel} class="flex size-12 items-center justify-center rounded-md border border-lijn" aria-label={`Bel ${bedrijf.telefoon}`}>
+        <Icoon naam="telefoon" class="size-5" />
+      </a>
+      <button type="button" class="flex size-12 items-center justify-center" aria-expanded="false" aria-controls="mobiel-menu" data-menuknop>
+        <span class="sr-only" data-menulabel>Menu openen</span>
+        <span aria-hidden="true" class="flex flex-col gap-[5px]" data-hamburger>
+          <i class="block h-0.5 w-[22px] bg-kalk"></i><i class="block h-0.5 w-[22px] bg-kalk"></i><i class="block h-0.5 w-[22px] bg-kalk"></i>
+        </span>
+        <Icoon naam="sluit" class="hidden size-6" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobiel menupaneel: vier accordeons, één tegelijk open (details name) -->
+  <nav id="mobiel-menu" aria-label="Hoofdmenu" hidden class="max-h-[calc(100svh-69px)] overflow-y-auto border-t border-lijn bg-bg lg:hidden">
+    <div class="wrap py-2">
+      {menus.map((m) => (
+        <details name="mobiel-menu" class="group border-b border-lijn" open={actiefMenu === m.id}>
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between font-maat text-lg font-semibold [&::-webkit-details-marker]:hidden">
+            {m.label}<Icoon naam="neer" class="size-5 transition-transform group-open:rotate-180" />
+          </summary>
+          <ul class="pb-3">
+            {m.items.map((i) => (
+              <li>
+                <a href={i.href} aria-current={i.href === pad ? 'page' : undefined}
+                  class="flex min-h-14 items-center gap-3 rounded-md px-3 py-2 no-underline hover:bg-hover aria-[current=page]:bg-hover">
+                  <span class="flex flex-1 flex-col"><strong class="font-semibold">{i.titel}</strong><span class="text-sm text-steen">{i.sub}</span></span>
+                  <Icoon naam="chevron" class="size-5 text-steen" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+      <div class="flex flex-col gap-3 py-5">
+        <a href="/keuring/#aanvraag" class="knop w-full">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
+        <a href={bedrijf.tel} class="knop-rand num w-full">Bel {bedrijf.telefoon}</a>
+        <p class="text-center text-sm text-steen">Werkgebied {bedrijf.werkgebied}</p>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Desktop-uitklapmenu's: één tegelijk open, sluit met Escape of klik ernaast.
+  const dropdowns = [...document.querySelectorAll<HTMLElement>('[data-dropdown]')];
+  const sluitAlle = (behalve?: HTMLElement) => dropdowns.forEach((d) => {
+    if (d === behalve) return;
+    d.querySelector('button')?.setAttribute('aria-expanded', 'false');
+    d.querySelector<HTMLElement>('[id^="menu-"]')!.hidden = true;
+  });
+  dropdowns.forEach((d) => {
+    const knop = d.querySelector('button')!;
+    const paneel = d.querySelector<HTMLElement>('[id^="menu-"]')!;
+    knop.addEventListener('click', () => {
+      const open = knop.getAttribute('aria-expanded') === 'true';
+      sluitAlle(d);
+      knop.setAttribute('aria-expanded', String(!open));
+      paneel.hidden = open;
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-dropdown]')) sluitAlle();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = dropdowns.find((d) => d.querySelector('button')?.getAttribute('aria-expanded') === 'true');
+    sluitAlle();
+    open?.querySelector('button')?.focus();
+  });
+
+  // Mobiel menu
+  const menuknop = document.querySelector<HTMLButtonElement>('[data-menuknop]');
+  const paneel = document.getElementById('mobiel-menu');
+  if (menuknop && paneel) {
+    menuknop.addEventListener('click', () => {
+      const open = menuknop.getAttribute('aria-expanded') === 'true';
+      menuknop.setAttribute('aria-expanded', String(!open));
+      paneel.hidden = open;
+      menuknop.querySelector('[data-hamburger]')!.classList.toggle('hidden', !open);
+      menuknop.querySelector('svg')!.classList.toggle('hidden', open);
+      menuknop.querySelector('[data-menulabel]')!.textContent = open ? 'Menu openen' : 'Menu sluiten';
+      document.documentElement.classList.toggle('menu-open', !open);
+    });
+  }
+</script>

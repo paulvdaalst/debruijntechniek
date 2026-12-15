@@ -1,0 +1,43 @@
+<svg class="tekening" viewBox="0 0 320 430" role="img"
+  aria-label="Tekening van een aardweerstandsmeting: meetinstrument aangesloten op de meetklem van de afgaande leiding en op een hulpstaaf in de grond.">
+  <line class="m" style="stroke-dasharray:none" x1="0" y1="300" x2="320" y2="300"/>
+  <g class="m">
+    <line x1="8" y1="300" x2="2" y2="312"/><line x1="38" y1="300" x2="32" y2="312"/>
+    <line x1="68" y1="300" x2="62" y2="312"/><line x1="98" y1="300" x2="92" y2="312"/>
+    <line x1="128" y1="300" x2="122" y2="312"/><line x1="158" y1="300" x2="152" y2="312"/>
+    <line x1="188" y1="300" x2="182" y2="312"/><line x1="218" y1="300" x2="212" y2="312"/>
+    <line x1="248" y1="300" x2="242" y2="312"/><line x1="278" y1="300" x2="272" y2="312"/>
+    <line x1="308" y1="300" x2="302" y2="312"/>
+  </g>
+
+  <!-- gevelhoek -->
+  <rect class="v" x="18" y="60" width="62" height="240"/>
+  <line class="o" x1="18" y1="130" x2="80" y2="130"/>
+  <line class="o" x1="18" y1="200" x2="80" y2="200"/>
+
+  <!-- afgaande leiding met meetklem -->
+  <path class="l" d="M80 66 L80 228"/>
+  <rect class="pt" x="72" y="228" width="16" height="20" rx="2"/>
+  <path class="l" d="M80 248 L80 300 L80 400"/>
+  <line class="l" x1="70" y1="330" x2="90" y2="330"/>
+  <line class="l" x1="73" y1="358" x2="87" y2="358"/>
+  <line class="l" x1="76" y1="384" x2="84" y2="384"/>
+  <text class="p" x="96" y="242">meetklem</text>
+  <text class="p" x="96" y="352">aardelektrode</text>
+
+  <!-- meetinstrument -->
+  <rect class="vlak" x="150" y="120" width="118" height="86" rx="4"/>
+  <rect class="dun" x="162" y="132" width="94" height="34" rx="2"/>
+  <text class="p" x="176" y="156" style="font-size:17px;fill:var(--zand)">12,4 &#8486;</text>
+  <circle class="dun" cx="176" cy="188" r="7"/>
+  <circle class="dun" cx="242" cy="188" r="7"/>
+
+  <!-- meetsnoeren -->
+  <path class="dun" d="M176 195 C 150 236, 118 236, 88 238"/>
+  <path class="dun" d="M242 195 C 262 240, 268 268, 266 298"/>
+
+  <!-- hulpstaaf -->
+  <line class="l" x1="266" y1="298" x2="266" y2="356"/>
+  <path class="l" d="M262 356 L266 366 L270 356 z"/>
+  <text class="p" x="222" y="336">hulpstaaf</text>
+</svg>
