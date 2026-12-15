@@ -1,0 +1,7 @@
+# Netlify: bouwt de Astro-site. Elke pull request krijgt een eigen preview-link (deploy preview).
+[build]
+  command = "npm run build && npm run check:svg"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
