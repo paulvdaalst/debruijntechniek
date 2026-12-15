@@ -28,23 +28,26 @@ const doelgroepen = [
 
   <!-- 1. Hero: tekst, bewaarde torendoorsnede, eigen foto's -->
   <section data-hero class="pt-6 pb-10 md:pt-8 lg:pb-14">
-    <!-- Tekening rechts naast de titel, tekst loopt eromheen; drie vierkante foto's eronder (Paul, 15-12-2026).
-         De labels in de SVG worden hierdoor kleiner dan 12 px; de SVG zelf blijft ongewijzigd. -->
-    <div class="wrap flow-root">
-      <figure class="tekening-vak float-right mb-3 ml-4 w-[8.75rem] px-3.5 py-3 sm:w-[11rem] sm:px-4 md:ml-8 md:w-[12.5rem] md:px-5 md:py-4 lg:ml-12 lg:w-[14rem] lg:px-6">
-        <PreservedSvg naam="index-1" scroll={false} />
-        <figcaption class="num mt-2 hidden px-0.5 font-maat text-[.75rem] leading-snug text-steen sm:block">
+    <!-- Hero in twee helften: tekst en knoppen links, kader met de tekening rechts (Paul, 15-12-2026).
+         Op mobiel staat het kader op halve breedte rechts en loopt de tekst eromheen.
+         De labels in de SVG worden kleiner dan 12 px; de SVG zelf blijft ongewijzigd. -->
+    <div class="wrap flow-root md:grid md:grid-cols-2 md:gap-8 lg:gap-12">
+      <figure class="tekening-vak float-right mb-3 ml-4 flex w-[calc(50%-0.5rem)] flex-col items-center justify-center px-3 py-4 md:float-none md:col-start-2 md:row-start-1 md:m-0 md:w-auto md:px-8 md:py-8">
+        <PreservedSvg naam="index-1" scroll={false} class="w-full max-w-[8.5rem] md:max-w-[12rem] lg:max-w-[14rem]" />
+        <figcaption class="num mt-3 hidden text-center font-maat text-[.8125rem] leading-snug text-steen sm:block">
           Doorsnede van <span class="text-geel">+45,05</span> haan tot <span class="text-geel">0,00</span> peil
         </figcaption>
       </figure>
-      <p class="eyebrow mt-2 md:mt-6"><span>Derde generatie, sinds <span class="num">1961</span></span></p>
-      <h1 class="mt-4 text-[2.125rem] leading-[1.06] md:mt-5 md:text-5xl lg:text-[3.5rem]">Van haan tot peil beveiligd</h1>
-      <p class="mt-4 max-w-[46ch] text-[1.0625rem] text-zacht md:mt-5 md:text-lg">Voor kerken, kastelen, torens en rijksmonumenten. Onze installaties voldoen aan de norm voor bliksembeveiliging. De leidingen volgen de lijnen van het gebouw, zodat ze weinig opvallen.</p>
-      <div class="mt-6 flex flex-col gap-3 max-sm:clear-both sm:flex-row sm:items-center sm:gap-6">
-        <a href="/keuring/#aanvraag" class="knop">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
-        <a href="/monumenten-en-kerken/" class="knop-rand sm:border-0 sm:px-0 sm:underline sm:decoration-zand sm:underline-offset-4 sm:hover:bg-transparent">Bekijk monumentenprojecten</a>
+      <div class="md:col-start-1 md:row-start-1 md:flex md:flex-col md:justify-center md:py-6">
+        <p class="eyebrow mt-1"><span>Derde generatie, sinds <span class="num">1961</span></span></p>
+        <h1 class="mt-4 text-[1.875rem] leading-[1.06] sm:text-[2.125rem] md:mt-5 md:text-5xl lg:text-[3.5rem]">Van haan tot peil beveiligd</h1>
+        <p class="mt-4 max-w-[46ch] text-[1.0625rem] text-zacht md:mt-5 md:text-lg">Voor kerken, kastelen, torens en rijksmonumenten. Onze installaties voldoen aan de norm voor bliksembeveiliging. De leidingen volgen de lijnen van het gebouw, zodat ze weinig opvallen.</p>
+        <div class="mt-6 flex flex-col gap-3 max-sm:clear-both sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+          <a href="/keuring/#aanvraag" class="knop">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
+          <a href="/monumenten-en-kerken/" class="knop-rand sm:border-0 sm:px-0 sm:underline sm:decoration-zand sm:underline-offset-4 sm:hover:bg-transparent">Bekijk monumentenprojecten</a>
+        </div>
       </div>
-      <div class="clear-both grid grid-cols-3 gap-2 pt-6 md:gap-4 md:pt-8">
+      <div class="clear-both grid grid-cols-3 gap-2 pt-6 md:col-span-2 md:gap-4 md:pt-0">
         <Image src={torenspits} alt="Gerestaureerde torenspits met windvaan en bliksemleiding, rivier op de achtergrond" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" loading="eager" />
         <Image src={pinakel} alt="Stenen torentje met bliksemleiding, hoog boven een marktplein" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" style="object-position:center 60%" loading="eager" />
         <Image src={monteur} alt="Monteur met valbeveiliging aan het werk op een rieten kap" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" style="object-position:center 30%" loading="eager" />
