@@ -12,6 +12,8 @@ Astro 5 + Tailwind CSS 4, statisch. Taal van de site: Nederlands, u-vorm.
 - Ontbrekende content verzin je niet: gebruik `<Ontbreekt>` (zichtbaar vak "ONTBREEKT: …").
   Geen verzonnen getallen, quotes, klantlogo's of certificaten.
 - Eén hoofdactie per pagina, overal hetzelfde label: "Plan een keuring".
+- Alle teksten op B1-niveau volgens TEKST.md: korte zinnen, gewone woorden, geen normnummers
+  in koppen of intro's, vaktermen alleen met uitleg erbij (besluit Paul, 15-12-2026).
 
 ## Redesign-constraints (Paul, 15-12-2026) — niet onderhandelbaar
 - NOOIT de SVG's in `src/assets/preserved/` opnieuw genereren, vereenvoudigen, optimaliseren of vervangen.

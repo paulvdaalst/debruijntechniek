@@ -27,10 +27,10 @@ export const menus: Menu[] = [
     items: [
       { titel: 'Keuring', sub: 'Meten en rapport', href: '/keuring/' },
       { titel: 'Aanleg en herstel', sub: 'Ontwerp, tekening, uitvoering', href: '/aanleg-en-herstel/' },
-      { titel: 'Onderhoud en inspectiecontract', sub: 'Vast interval, meerdere locaties', href: '/onderhoud/' },
-      { titel: 'Risicoanalyse', sub: 'Volgens NEN-EN-IEC 62305-2', href: '/risicoanalyse/' },
+      { titel: 'Onderhoud en inspectiecontract', sub: 'Vaste keuringen, ook voor meerdere gebouwen', href: '/onderhoud/' },
+      { titel: 'Risicoanalyse', sub: 'Is beveiliging nodig? Wij rekenen het uit', href: '/risicoanalyse/' },
       { titel: 'Zonnepanelen gelegd?', sub: 'Controle na plaatsing', href: '/zonnepanelen/' },
-      { titel: 'Normen en beschermingsklassen', sub: 'Klasse I tot IV uitgelegd', href: '/normen/' },
+      { titel: 'Normen uitgelegd', sub: 'Welke regels gelden, en hoeveel bescherming nodig is', href: '/normen/' },
     ],
   },
   {

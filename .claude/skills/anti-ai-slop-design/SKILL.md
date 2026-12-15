@@ -60,6 +60,7 @@ Loop per pagina deze lijst door en meld de uitkomst kort (goed / aangepast / ope
 7. Elk getal en elke quote echt, of gemarkeerd als ONTBREEKT?
 8. Eén duidelijke volgende stap?
 9. Leesbaar en bruikbaar op 375 px breed?
+10. Tekst op B1-niveau (zie TEKST.md): geen normnummers in koppen of intro's, vaktermen alleen met uitleg?
 
 Noem in de oplevering wat je hebt aangepast en wat open staat, met de reden.
 
