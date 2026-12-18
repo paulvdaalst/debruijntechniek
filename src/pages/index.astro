@@ -29,10 +29,10 @@ const doelgroepen = [
   <!-- 1. Hero: tekst, bewaarde torendoorsnede, eigen foto's -->
   <section data-hero class="pt-6 pb-10 md:pt-8 lg:pb-14">
     <!-- Hero in twee helften: tekst en knoppen links, kader met de tekening rechts (Paul, 15-12-2026).
-         Op mobiel staat het kader op halve breedte rechts en loopt de tekst eromheen.
+         Op mobiel staat het kader bovenaan over de volle breedte, daarboven niets (Paul, 18-12-2026).
          De labels in de SVG worden kleiner dan 12 px; de SVG zelf blijft ongewijzigd. -->
     <div class="wrap flow-root md:grid md:grid-cols-2 md:gap-8 lg:gap-12">
-      <figure class="tekening-vak float-right mb-3 ml-4 flex w-[calc(50%-0.5rem)] flex-col items-center justify-center px-3 py-4 md:float-none md:col-start-2 md:row-start-1 md:m-0 md:w-auto md:px-8 md:py-8">
+      <figure class="tekening-vak mb-6 flex w-full flex-col items-center justify-center px-3 py-4 md:col-start-2 md:row-start-1 md:m-0 md:w-auto md:px-8 md:py-8">
         <PreservedSvg naam="index-1" scroll={false} class="w-full max-w-[8.5rem] md:max-w-[12rem] lg:max-w-[14rem]" />
         <figcaption class="num mt-3 hidden text-center font-maat text-[.8125rem] leading-snug text-steen sm:block">
           Doorsnede van <span class="text-geel">+45,05</span> haan tot <span class="text-geel">0,00</span> peil
