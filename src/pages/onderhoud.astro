@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Lijst from '../components/Lijst.astro';
+import Ontbreekt from '../components/Ontbreekt.astro';
+import Faq from '../components/Faq.astro';
+import Afsluiter from '../components/Afsluiter.astro';
+import pinakel from '../assets/fotos/03-pinakel-boven-marktplein.jpg';
+---
+<Base titel="Onderhoud en inspectiecontract bliksembeveiliging" beschrijving="Vaste keuringen van uw bliksembeveiliging, ook voor meerdere gebouwen in één contract. U krijgt vanzelf bericht als de volgende keuring nodig is.">
+  <PaginaKop kruimel={[['Wat we doen'], ['Onderhoud en inspectiecontract']]} titel="Vaste keuringen, zonder dat u eraan hoeft te denken" intro="Met een inspectiecontract keuren we uw installatie op vaste momenten. U krijgt vanzelf bericht als de volgende keuring nodig is. Ook voor meerdere gebouwen in één contract." beeld={pinakel} alt="Stenen torentje met bliksemleiding, hoog boven een marktplein" positie="center 60%" />
+
+  <section class="wrap grid gap-12 border-t border-lijn py-14 md:grid-cols-2 lg:py-20">
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat het contract regelt</h2>
+      <Lijst items={[
+        ['Hoe vaak we keuren', 'Meestal elke één tot vier jaar. Dat hangt af van uw verzekeraar en van het gebouw.'],
+        ['Eén prijs per gebouw', 'Heeft u meerdere gebouwen? Die gaan in één contract. Kunnen we ze achter elkaar keuren, dan wordt het goedkoper.'],
+        ['Bericht als het tijd is', 'U hoeft niets bij te houden. Wij laten weten wanneer de volgende keuring nodig is.'],
+        ['Een rapport per keuring', 'Met alle meetwaarden. We vergelijken steeds met de vorige keer.'],
+      ]} />
+    </div>
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">U zit nergens aan vast</h2>
+      <p class="max-w-[52ch] text-zacht md:text-lg">Vinden we iets dat kapot is? Dan mag u dat ook door een ander laten maken. Het contract verplicht u alleen tot de keuringen die we samen afspreken.</p>
+      <Ontbreekt class="self-start">looptijd en opzegtermijn van het contract</Ontbreekt>
+      <Ontbreekt class="self-start">prijs per gebouw (vanaf € …)</Ontbreekt>
+    </div>
+  </section>
+
+  <Faq vragen={[
+    { v: 'Kan ik een contract afsluiten voor een installatie die een ander heeft aangelegd?', a: null, ontbreekt: 'antwoord eigenaar' },
+    { v: 'Wat gebeurt er als er bij een keuring iets kapot blijkt?', a: 'U krijgt het rapport met wat we gevonden hebben. U beslist zelf wie het herstelt: wij of een ander.' },
+    { v: 'Hoe lang duurt een keuring, en moet ik erbij zijn?', a: null },
+  ]} />
+
+  <Afsluiter kop="Uw gebouwen in één contract?" />
+</Base>

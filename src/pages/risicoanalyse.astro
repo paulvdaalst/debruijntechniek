@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Lijst from '../components/Lijst.astro';
+import Ontbreekt from '../components/Ontbreekt.astro';
+import Faq from '../components/Faq.astro';
+import Afsluiter from '../components/Afsluiter.astro';
+import trafo from '../assets/fotos/00-trafo-ruimte-potentiaalvereffening.jpg';
+---
+<Base titel="Risicoanalyse bliksembeveiliging" beschrijving="Heeft uw gebouw bliksembeveiliging nodig, en welk beschermingsniveau? Wij rekenen het uit volgens de norm.">
+  <PaginaKop kruimel={[['Wat we doen'], ['Risicoanalyse']]} titel="Is beveiliging nodig? Wij rekenen het uit" intro="Een risicoanalyse is een berekening. Die laat zien of uw gebouw bliksembeveiliging nodig heeft, en hoeveel bescherming. Uw verzekeraar of de gemeente kan erom vragen." beeld={trafo} alt="Koperen rail in een stroomruimte, waarop metalen delen van het gebouw zijn aangesloten" />
+
+  <section class="wrap grid gap-12 border-t border-lijn py-14 md:grid-cols-2 lg:py-20">
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat we meewegen</h2>
+      <Lijst items={[
+        'Hoe groot het gebouw is.',
+        'Hoe vrij het staat: in het open veld of tussen hogere gebouwen.',
+        'Hoe vaak het in uw regio bliksemt.',
+        'Wat er binnen gebeurt, en hoeveel mensen er komen.',
+      ]} />
+    </div>
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat u krijgt</h2>
+      <p class="max-w-[52ch] text-zacht md:text-lg">De uitkomst is een beschermingsniveau: klasse I tot IV. Klasse I is de zwaarste bescherming, klasse IV de lichtste. Die klasse bepaalt daarna alles in het ontwerp.</p>
+      <p class="max-w-[52ch] text-zacht">Een kleine kapel kan toch een zware klasse nodig hebben. Niet de grootte bepaalt de uitkomst, maar wat er in het gebouw gebeurt. Vakmensen noemen de berekening een risicoanalyse volgens NEN-EN-IEC 62305-2.</p>
+      <a href="/normen/" class="tekstlink self-start">De vier klassen uitgelegd</a>
+      <Ontbreekt class="self-start">prijs of doorlooptijd van een risicoanalyse, en een voorbeeld (geanonimiseerd)</Ontbreekt>
+    </div>
+  </section>
+
+  <Faq vragen={[
+    { v: 'Wanneer heb ik een risicoanalyse nodig?', a: 'Als uw verzekeraar of de gemeente erom vraagt. Of als u wilt weten of uw gebouw beveiliging nodig heeft. Ook als het gebouw een ander gebruik krijgt, kan een nieuwe berekening nodig zijn.' },
+    { v: 'Moeten jullie daarvoor langskomen?', a: null, ontbreekt: 'antwoord eigenaar' },
+  ]} />
+
+  <Afsluiter kop="Wilt u weten welke klasse uw gebouw nodig heeft?" />
+</Base>

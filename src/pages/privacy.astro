@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Kruimel from '../components/Kruimel.astro';
+import Ontbreekt from '../components/Ontbreekt.astro';
+import { bedrijf, email } from '../data/site';
+
+const blokken: { kop: string; tekst?: string[]; lijst?: string[] }[] = [
+  { kop: 'Wie wij zijn', tekst: [`MB Techniek, ${bedrijf.adres[0]}, ${bedrijf.adres[1]}. KvK ${bedrijf.kvk}. Bereikbaar op ${bedrijf.telefoon} en ${email}. Wij zijn verantwoordelijk voor wat er met uw gegevens gebeurt.`] },
+  { kop: 'Welke gegevens en waarom', lijst: [
+    'Het aanvraagformulier: naam of organisatie, e-mailadres, telefoonnummer, het adres van het gebouw, uw toelichting en de foto\'s of het rapport dat u meestuurt. Die hebben we nodig om uw vraag te beantwoorden en een offerte te maken.',
+    'Als u klant wordt: naam, adres, contactgegevens en de gegevens van het gebouw. Die hebben we nodig om het werk te doen en te factureren.',
+    'Keuring en tekeningen: van elk gebouw leggen we vast wat er ligt, wat we gemeten hebben en wat er veranderd is. Zo kunnen we bij de volgende keuring vergelijken.',
+    'E-mail en telefoon: we bewaren berichten zolang ze nodig zijn voor de opdracht.',
+  ], tekst: ['We gebruiken uw gegevens omdat u ons iets vraagt, omdat we een opdracht voor u uitvoeren, of omdat de wet het eist (voor de administratie).'] },
+  { kop: 'Hoe lang we het bewaren', lijst: [
+    'Vragen die geen opdracht worden: tot twee jaar na het laatste contact.',
+    'Administratie en facturen: zeven jaar. Dat eist de Belastingdienst.',
+    'Keuringsrapporten en tekeningen: zolang we de installatie onderhouden, en daarna nog zeven jaar.',
+  ] },
+  { kop: 'Met wie we gegevens delen', tekst: ['We verkopen uw gegevens niet en gebruiken ze niet voor reclame. We delen ze alleen als het nodig is:'], lijst: [
+    'met het bedrijf dat de website en de e-mail host;',
+    'met onze boekhouder en de Belastingdienst, voor de administratie;',
+    'met een opdrachtgever of hoofdaannemer, als u ons via hen heeft ingeschakeld en zij het rapport moeten krijgen.',
+  ] },
+  { kop: 'Cookies', tekst: ['Deze website plaatst geen cookies en houdt geen bezoekersstatistieken bij. De hostingpartij bewaart wel standaard logbestanden van de server, met IP-adressen. Dat is nodig voor de beveiliging en de werking van de site.'] },
+  { kop: 'Uw rechten', tekst: ['U mag ons altijd vragen:'], lijst: [
+    'welke gegevens we van u hebben, en een kopie daarvan;',
+    'gegevens te verbeteren als ze niet kloppen;',
+    'gegevens te verwijderen, als we ze niet wettelijk moeten bewaren;',
+    'het gebruik te beperken, of er bezwaar tegen te maken;',
+    'uw gegevens over te dragen aan een ander.',
+  ] },
+];
+---
+<Base titel="Privacyverklaring" beschrijving="Hoe MB Techniek omgaat met uw gegevens.">
+  <section data-hero class="wrap flex flex-col gap-5 pt-6 pb-10">
+    <Kruimel pad={[['Privacy']]} />
+    <h1 class="text-[2.125rem] leading-[1.06] md:text-5xl">Privacyverklaring</h1>
+    <p class="max-w-[60ch] text-[1.0625rem] text-zacht md:text-lg">Welke gegevens we van u hebben, waarom we die nodig hebben en wat uw rechten zijn.</p>
+    <Ontbreekt label="TE CONTROLEREN" class="max-w-2xl">deze tekst komt van de huidige site (20 september 2026). Op de nieuwe site veranderen de hosting en het formulier. Nieuwe hostingpartij en formulierdienst invullen, en nagaan of gegevens buiten de EU worden opgeslagen. Laat de tekst daarna nakijken.</Ontbreekt>
+  </section>
+  <div class="wrap grid gap-10 border-t border-lijn py-12 lg:grid-cols-2 lg:gap-x-16">
+    {blokken.map((b) => (
+      <section class="flex flex-col gap-3">
+        <h2 class="text-2xl md:text-[1.75rem]">{b.kop}</h2>
+        {b.tekst && b.lijst && <p class="max-w-[62ch] text-zacht">{b.tekst[0]}</p>}
+        {b.lijst && <ul class="flex flex-col gap-2 text-zacht">{b.lijst.map((l) => <li class="flex gap-3"><span class="mt-[.7em] h-0.5 w-3 shrink-0 bg-zand" aria-hidden="true"></span>{l}</li>)}</ul>}
+        {b.tekst && !b.lijst && b.tekst.map((t) => <p class="max-w-[62ch] text-zacht">{t}</p>)}
+      </section>
+    ))}
+    <section class="flex flex-col gap-3">
+      <h2 class="text-2xl md:text-[1.75rem]">Een verzoek of klacht</h2>
+      <p class="max-w-[62ch] text-zacht">Stuur uw verzoek naar <a href={`mailto:${email}`} class="tekstlink">{email}</a>. We reageren binnen een maand. We kunnen u vragen te laten zien wie u bent. Bent u het niet eens met hoe we met uw gegevens omgaan? Dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+    </section>
+  </div>
+</Base>

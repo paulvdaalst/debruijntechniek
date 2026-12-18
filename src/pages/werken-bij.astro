@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Ontbreekt from '../components/Ontbreekt.astro';
+import Icoon from '../components/Icoon.astro';
+import { bedrijf } from '../data/site';
+import monteur from '../assets/fotos/05-monteur-op-rieten-kap.jpg';
+
+const mail = 'vacature@debruijntechniek.nl';
+const vacatures = [
+  {
+    id: 'monteur', titel: 'Monteur bliksembeveiliging', uren: '32 tot 40 uur',
+    kort: 'Je legt bliksembeveiliging aan op kerken, molens, monumenten, bedrijfspanden en woningen. Ervaring met bliksembeveiliging is niet nodig: je leert het vak bij ons.',
+    doen: ['Je legt installaties aan, breidt ze uit en herstelt ze.', 'Meestal werk je samen met een collega, soms alleen bij kleine klussen.', 'Je werkt in een klein team van twee tot vijf mensen.'],
+    vragen: ['Geen hoogtevrees: je werkt graag op daken en torens.', 'Je bent handig, werkt netjes en kijkt kritisch naar je eigen werk.', 'Een technische mbo-opleiding (niveau 2 of 3) is mooi, maar niet nodig.', 'VCA-basis, of je wilt dit halen. Rijbewijs B.'],
+    bieden: ['€ 2.600 tot € 3.700 bruto per maand bij een volle baan (cao Metaal en Techniek).', 'Vast contract na een goede proeftijd.', 'Opleidingen in bliksembeveiliging, aarding en veilig werken op hoogte.', 'Goede werkkleding en beschermingsmiddelen. Doorgroeien naar inspecteur kan.'],
+  },
+  {
+    id: 'inspecteur', titel: 'Inspecteur bliksembeveiliging', uren: 'Parttime, uren in overleg',
+    kort: 'Je keurt of bestaande installaties veilig zijn en aan de norm voldoen, vooral op monumenten. Ervaring met keuren is nodig. Ook gepensioneerde inspecteurs zijn welkom.',
+    doen: ['Je meet en bekijkt installaties op locatie, meestal zelfstandig.', 'Kleine reparaties doe je direct zelf.', 'Je schrijft een duidelijk rapport met foto\'s en advies.', 'Je legt klanten zonder technische kennis uit wat er nodig is.'],
+    vragen: ['Ervaring met bliksembeveiliging en het keuren ervan.', 'Een technische opleiding, liefst elektrotechniek.', 'Je kunt veilig werken op hoogte. Rijbewijs B.'],
+    bieden: ['Salaris volgens de cao Metaal en Techniek.', 'Uren en dagen in overleg.', 'Bedrijfsauto, werkkleding, gereedschap en meetapparatuur.', 'Werk op kerken, kastelen en molens, in een klein team.'],
+  },
+];
+---
+<Base titel="Werken bij MB Techniek: vacatures" beschrijving="Vacatures bij MB Techniek: monteur en inspecteur bliksembeveiliging, regio 's-Hertogenbosch. Werk op kerken, kastelen en monumenten.">
+  <PaginaKop kruimel={[['Meer'], ['Werken bij']]} titel="Werken op plekken waar anderen alleen op bezoek komen" intro="Een klein bedrijf met korte lijnen en veel eigen verantwoordelijkheid. De ene dag sta je aan een kerktoren, de volgende op een bedrijfsdak. Binnen ongeveer 100 km rond 's-Hertogenbosch." beeld={monteur} alt="Monteur met valbeveiliging aan het werk op een rieten kap" positie="center 30%" actie={false} tweede={{ tekst: 'Bekijk de vacatures', href: '#vacatures' }} />
+
+  <section id="vacatures" class="wrap border-t border-lijn py-14 lg:py-20">
+    <div class="mb-6 flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Vacatures</h2>
+      <Ontbreekt label="TE CONTROLEREN" class="self-start">staan deze twee vacatures nog open, en kloppen salaris en voorwaarden nog?</Ontbreekt>
+    </div>
+    <div class="border-t border-lijn">
+      {vacatures.map((v) => (
+        <details id={v.id} class="group border-b border-lijn">
+          <summary class="flex min-h-14 cursor-pointer list-none items-start justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+            <span class="flex flex-col gap-1">
+              <strong class="font-kop text-2xl font-normal md:text-[1.75rem]">{v.titel}</strong>
+              <span class="text-sm text-steen">{v.uren} · regio 's-Hertogenbosch</span>
+              <span class="mt-1 max-w-[62ch] text-zacht">{v.kort}</span>
+            </span>
+            <Icoon naam="neer" class="mt-2 size-6 shrink-0 transition-transform group-open:rotate-180" />
+          </summary>
+          <div class="grid gap-8 pb-8 md:grid-cols-3">
+            {[['Wat ga je doen', v.doen], ['Wat vragen we', v.vragen], ['Wat bieden we', v.bieden]].map(([kop, lijst]) => (
+              <div>
+                <h3 class="mb-3 text-xl">{kop}</h3>
+                <ul class="flex flex-col gap-2 text-zacht">{(lijst as string[]).map((l) => <li class="flex gap-3"><span class="mt-[.7em] h-0.5 w-3 shrink-0 bg-zand" aria-hidden="true"></span>{l}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap grid gap-6 pb-6 md:grid-cols-2">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Solliciteren</h2>
+      <p class="max-w-[52ch] text-zacht">Stuur je cv en een paar regels over jezelf naar Martijn de Bruijn. Een motivatiebrief hoeft niet: een kort gesprek zegt ons meer. Wil je eerst zien wat het werk is? Loop dan een dag mee.</p>
+      <p class="max-w-[52ch] text-zacht">Staat jouw functie er niet bij? Een open sollicitatie mag altijd.</p>
+    </div>
+    <div class="flex flex-col gap-3 md:pt-2">
+      <a href={`mailto:${mail}`} class="knop-rand self-start">Mail je cv naar {mail}</a>
+      <a href={bedrijf.tel} class="tekstlink num self-start">Of bel {bedrijf.telefoon}</a>
+      <p class="text-sm text-steen">Acquisitie naar aanleiding van deze vacatures stellen we niet op prijs.</p>
+    </div>
+  </section>
+</Base>

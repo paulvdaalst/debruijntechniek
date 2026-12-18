@@ -1,0 +1,13 @@
+---
+/* Genummerde lijst met haarlijnen (geen kaarten). Items: [kop, tekst] of alleen tekst. */
+interface Props { items: (string | [string, string])[]; class?: string }
+const { items, class: cls = '' } = Astro.props;
+---
+<ol class:list={['border-t border-lijn', cls]}>
+  {items.map((it, i) => (
+    <li class="grid grid-cols-[2.25rem_1fr] gap-2 border-b border-lijn py-4">
+      <span class="num font-maat font-semibold text-zand">{String(i + 1).padStart(2, '0')}</span>
+      {typeof it === 'string' ? <span>{it}</span> : <span class="flex flex-col gap-1"><strong class="text-lg font-semibold">{it[0]}</strong><span class="text-zacht">{it[1]}</span></span>}
+    </li>
+  ))}
+</ol>

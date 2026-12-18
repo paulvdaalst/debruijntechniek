@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Tekening from '../components/Tekening.astro';
+import Lijst from '../components/Lijst.astro';
+import Afsluiter from '../components/Afsluiter.astro';
+
+const klassen = [
+  { k: 'I', bol: '20', maas: '5 × 5', afstand: '10', vangt: '98' },
+  { k: 'II', bol: '30', maas: '10 × 10', afstand: '10', vangt: '95' },
+  { k: 'III', bol: '45', maas: '15 × 15', afstand: '15', vangt: '90' },
+  { k: 'IV', bol: '60', maas: '20 × 20', afstand: '20', vangt: '80' },
+];
+const tijdlijn = [
+  ['tot 2006', 'Installaties werden aangelegd volgens de Nederlandse norm van toen: NEN 1014.'],
+  ['2006 – 2009', 'Het mocht allebei: de oude norm of de nieuwe.'],
+  ['sinds 2009', 'De oude norm is ingetrokken. Alles wat daarna is aangelegd, volgt de huidige norm (NEN-EN-IEC 62305).'],
+];
+---
+<Base titel="Normen en beschermingsklassen uitgelegd" beschrijving="Wat een beschermingsklasse is, de vier klassen naast elkaar, en wat de oude norm betekent voor een installatie die er al jaren ligt.">
+  <PaginaKop kruimel={[['Wat we doen'], ['Normen uitgelegd']]} titel="Normen uitgelegd" intro="Welke regels gelden er voor bliksembeveiliging? En hoeveel bescherming heeft uw gebouw nodig? Hier leest u het in gewone woorden." tweede={{ tekst: 'Naar de vier klassen', href: '#klassen' }} />
+
+  <section class="wrap grid gap-8 border-t border-lijn py-14 md:grid-cols-2 lg:py-20">
+    <div class="flex flex-col gap-4">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat een beschermingsklasse is</h2>
+      <p class="max-w-[60ch] text-zacht md:text-lg">Een klasse is geen rapportcijfer voor het werk. Het zegt hoe fijn de beveiliging is: hoeveel inslagen er worden opgevangen, en hoeveel risico er overblijft. Klasse I is de zwaarste bescherming, klasse IV de lichtste.</p>
+    </div>
+    <div class="flex flex-col gap-4">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Hoe de klasse wordt bepaald</h2>
+      <p class="max-w-[60ch] text-zacht md:text-lg">Met een berekening: de risicoanalyse. Daarin tellen de grootte van het gebouw, hoe vrij het staat, hoe vaak het daar bliksemt, wat er binnen gebeurt en hoeveel mensen er komen.</p>
+      <a href="/risicoanalyse/" class="tekstlink self-start">Over de risicoanalyse</a>
+    </div>
+  </section>
+
+  <section id="klassen" class="border-y border-lijn bg-diep py-14 lg:py-20">
+    <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-16">
+      <div class="flex min-w-0 flex-col gap-5">
+        <h2 class="text-[1.75rem] md:text-[2.125rem]">De vier klassen naast elkaar</h2>
+        <p class="max-w-[60ch] text-zacht">Hoe lager het nummer, hoe kleiner de bol die in gedachten over het gebouw rolt. Een kleine bol raakt meer plekken, ook tussen schoorstenen en opbouwen door. Dan is er dus meer beveiliging nodig.</p>
+        <div class="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+          <table class="num w-full min-w-[34rem] border-collapse font-maat text-[.9375rem]">
+            <caption class="mb-3 text-left font-sans text-sm text-steen">Beschermingsklassen uit de norm (NEN-EN-IEC 62305). Maaswijdte is de afstand tussen de leidingen op een plat dak.</caption>
+            <thead>
+              <tr class="border-b border-kalk/60 text-left">
+                <th scope="col" class="py-2 pr-4 font-semibold">Klasse</th>
+                <th scope="col" class="py-2 pr-4 text-right font-semibold">Rollende bol</th>
+                <th scope="col" class="py-2 pr-4 text-right font-semibold">Maaswijdte</th>
+                <th scope="col" class="py-2 pr-4 text-right font-semibold">Leidingen omlaag</th>
+                <th scope="col" class="py-2 text-right font-semibold">Vangt op</th>
+              </tr>
+            </thead>
+            <tbody>
+              {klassen.map((r) => (
+                <tr class="border-b border-lijn">
+                  <th scope="row" class="py-2.5 pr-4 text-left font-semibold">{r.k}</th>
+                  <td class="py-2.5 pr-4 text-right">{r.bol} m</td>
+                  <td class="py-2.5 pr-4 text-right">{r.maas} m</td>
+                  <td class="py-2.5 pr-4 text-right">ca. elke {r.afstand} m</td>
+                  <td class="py-2.5 text-right">ca. {r.vangt}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <Lijst items={[
+          ['Kapel Biezenmortel: klasse II', 'Een klein gebouw, maar met een zware klasse door het gebruik. Niet de grootte bepaalt de uitkomst.'],
+          ['Kerktoren Buren: klasse III', 'Ruim 45 meter hoog. De bol van 45 meter raakt de spits en de dakrand. Precies daar is beveiliging nodig.'],
+          ['Bedrijfsdaken: vaak klasse III of IV', 'Een plat dak wordt in vakken verdeeld. Bij klasse III zijn die 15 bij 15 meter.'],
+        ]} />
+      </div>
+      <Tekening naam="klassen-1" bijschrift="Een bol van 45 meter (klasse III) over een toren. Tekening van de huidige site, ongewijzigd." />
+    </div>
+  </section>
+
+  <section class="wrap grid gap-12 py-14 md:grid-cols-2 lg:py-20">
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">De oude en de nieuwe norm</h2>
+      <p class="max-w-[60ch] text-zacht">Ligt er al jaren een installatie op uw gebouw? Dan is die vrijwel zeker volgens de oude norm aangelegd. Dat is geen probleem. Het betekent niet dat alles vervangen moet worden.</p>
+      <ol class="border-t border-lijn">
+        {tijdlijn.map(([jaar, t]) => (
+          <li class="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-lijn py-3.5"><span class="num font-maat font-semibold text-zand">{jaar}</span><span>{t}</span></li>
+        ))}
+      </ol>
+      <p class="max-w-[60ch] text-zacht">Bij een keuring kijken we naar de norm die gold toen de installatie werd aangelegd. Wilt u toch naar de huidige norm? Dan rekenen we uit wat dat betekent en wat het kost.</p>
+    </div>
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wanneer opnieuw kijken naar de klasse?</h2>
+      <Lijst items={[
+        ['Het gebouw krijgt een ander gebruik', 'Een kerk wordt woningen, een schuur wordt bedrijfsruimte. Ander gebruik betekent andere risico\'s.'],
+        ['Er komt iets op het dak', 'Zonnepanelen, luchtbehandeling of een opbouw veranderen de vorm van het dak.'],
+        ['Het gebouw wordt uitgebreid', 'Alleen het nieuwe deel moet aan de huidige eisen voldoen. Wel moet alles goed op elkaar aansluiten.'],
+        ['De verzekeraar stelt eisen', 'Een verzekeraar kan een zwaardere klasse vragen. Dan rekenen we uit wat er moet gebeuren.'],
+      ]} />
+      <p class="max-w-[60ch] text-sm text-steen">Het grootste verschil tussen oud en nieuw: de bescherming binnen het gebouw. Onder de huidige norm horen het doorverbinden van metalen delen en de bescherming tegen stroompieken erbij. Bij een oudere installatie ontbreekt dat vaak.</p>
+    </div>
+  </section>
+
+  <Afsluiter kop="Weet u niet zeker of uw installatie nog voldoet?" />
+</Base>

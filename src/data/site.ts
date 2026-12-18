@@ -23,7 +23,7 @@ export const menus: Menu[] = [
   },
   {
     id: 'diensten',
-    label: 'Diensten',
+    label: 'Wat we doen',
     items: [
       { titel: 'Keuring', sub: 'Meten en rapport', href: '/keuring/' },
       { titel: 'Aanleg en herstel', sub: 'Ontwerp, tekening, uitvoering', href: '/aanleg-en-herstel/' },
@@ -35,13 +35,15 @@ export const menus: Menu[] = [
   },
   {
     id: 'projecten',
-    label: 'Projecten',
+    label: 'Ons werk',
     items: [
       { titel: 'Sint-Janskathedraal', sub: "Monument · 's-Hertogenbosch", href: '/projecten/sint-janskathedraal/' },
+      { titel: 'Kasteel Gemert', sub: 'Rijksmonument · Gemert', href: '/projecten/kasteel-gemert/' },
       { titel: 'Kasteel Henkenshage', sub: 'Monument · kasteel', href: '/projecten/kasteel-henkenshage/' },
       { titel: 'Kapel Biezenmortel', sub: 'Monument · Biezenmortel', href: '/projecten/kapel-biezenmortel/' },
       { titel: 'Kerktoren Buren', sub: 'Monument · Buren', href: '/projecten/kerktoren-buren/' },
-      { titel: 'Alle projecten', sub: 'Per doelgroep te filteren', href: '/projecten/' },
+      { titel: 'Voormalige kerk Helenaveen', sub: 'Kerk met een nieuwe bestemming', href: '/projecten/kerk-helenaveen/' },
+      { titel: 'Al ons werk', sub: 'Alle projecten op een rij', href: '/projecten/' },
     ],
   },
   {
@@ -56,9 +58,4 @@ export const menus: Menu[] = [
   },
 ];
 
-/* Pagina's die in het menu staan maar nog niet gebouwd zijn: krijgen een lege pagina met ONTBREEKT. */
-export const gebouwd = new Set(['/', '/monumenten-en-kerken/', '/keuring/']);
-export const nogTeBouwen = [
-  ...menus.flatMap((m) => m.items).filter((i) => !gebouwd.has(i.href)),
-  { titel: 'Privacy', sub: '', href: '/privacy/' },
-];
+export const email = 'contact@debruijntechniek.nl';

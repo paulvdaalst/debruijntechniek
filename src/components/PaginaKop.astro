@@ -1,0 +1,33 @@
+---
+/* Hero voor inhoudspagina's: kruimelpad, titel, intro, hoofdactie en optioneel een eigen foto rechts. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Kruimel from './Kruimel.astro';
+import Icoon from './Icoon.astro';
+interface Props {
+  kruimel: [string, string?][];
+  titel: string;
+  intro: string;
+  beeld?: ImageMetadata;
+  alt?: string;
+  positie?: string;
+  tweede?: { tekst: string; href: string };
+  actie?: boolean;
+}
+const { kruimel, titel, intro, beeld, alt = '', positie = 'center', tweede, actie = true } = Astro.props;
+---
+<section data-hero class:list={['wrap grid gap-6 pt-6 pb-12', beeld && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-3']}>
+  <div class:list={['flex flex-col gap-5', beeld && 'lg:justify-end lg:rounded-[10px] lg:bg-vlak lg:p-10']}>
+    <Kruimel pad={kruimel} />
+    <h1 class="text-[2.125rem] leading-[1.06] md:text-5xl lg:text-[3.25rem]">{titel}</h1>
+    <p class="max-w-[52ch] text-[1.0625rem] text-zacht md:text-lg">{intro}</p>
+    <slot />
+    {(actie || tweede) && (
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+        {actie && <a href="/keuring/#aanvraag" class="knop">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>}
+        {tweede && <a href={tweede.href} class="knop-rand sm:border-0 sm:px-0 sm:underline sm:decoration-zand sm:underline-offset-4 sm:hover:bg-transparent">{tweede.tekst}</a>}
+      </div>
+    )}
+  </div>
+  {beeld && <Image src={beeld} alt={alt} widths={[480, 768, 1024]} sizes="(min-width: 1024px) 420px, 100vw" class="h-64 w-full rounded-lg object-cover sm:h-96 lg:h-full lg:min-h-[26rem]" style={`object-position:${positie}`} loading="eager" />}
+</section>

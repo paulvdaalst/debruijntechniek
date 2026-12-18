@@ -1,0 +1,29 @@
+---
+/*
+ * Eigen projectfilm als hero. Geen autoplay: de bezoeker start zelf (met geluid).
+ * Zonder JavaScript werken de gewone videoknoppen; met JavaScript ligt er een grote startknop over de poster.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: string; poster: ImageMetadata; staand: boolean; duur: string; titel: string; class?: string }
+const { src, poster, staand, duur, titel, class: cls = '' } = Astro.props;
+const p = await getImage({ src: poster, width: staand ? 720 : 1280, format: 'webp' });
+---
+<div class:list={['relative overflow-hidden rounded-lg bg-black', staand ? 'mx-auto aspect-[9/16] max-h-[62svh] w-auto max-w-full md:max-h-[78svh]' : 'aspect-video w-full', cls]} data-video>
+  <video class="size-full object-cover" src={src} poster={p.src} controls playsinline preload="none" aria-label={titel}></video>
+  <button type="button" class="absolute inset-0 hidden items-end justify-start bg-gradient-to-t from-black/55 via-transparent to-transparent p-4 text-left text-kalk [.js_&]:flex md:p-6" data-start>
+    <span class="flex items-center gap-3 rounded-full bg-kalk py-2 pl-2 pr-5 font-semibold text-inkt shadow-[0_4px_16px_rgba(0,0,0,.35)]">
+      <span class="flex size-10 items-center justify-center rounded-full bg-inkt text-kalk"><svg viewBox="0 0 24 24" class="ml-0.5 size-5" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+      <span>Bekijk de film <span class="num font-maat font-medium">· {duur}</span></span>
+    </span>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((el) => {
+    const video = el.querySelector('video')!;
+    const knop = el.querySelector<HTMLButtonElement>('[data-start]')!;
+    knop.addEventListener('click', () => { knop.remove(); video.play(); video.focus(); });
+    video.addEventListener('play', () => knop.isConnected && knop.remove());
+  });
+</script>
