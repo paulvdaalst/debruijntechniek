@@ -6,6 +6,7 @@ import Carrousel from '../components/Carrousel.astro';
 import Icoon from '../components/Icoon.astro';
 import torenspits from '../assets/fotos/08-torenspits-ui-windvaan.jpg';
 import pinakel from '../assets/fotos/03-pinakel-boven-marktplein.jpg';
+import monteur from '../assets/fotos/05-monteur-op-rieten-kap.jpg';
 import leien from '../assets/fotos/01-leien-dak-afleider-in-kilgoot.jpg';
 import riet from '../assets/fotos/04-rieten-kap-vanggeleiding.jpg';
 import { getImage } from 'astro:assets';
@@ -30,7 +31,7 @@ const doelgroepen = [
 
   <!-- 1. Hero (EXPERIMENT, Paul 22-12-2026): korte shots uit eigen projectfilms als bewegende achtergrond.
        Geen geluid, 14 s lus, 1,6 MB. Bij "minder beweging" of zonder JavaScript blijft de poster staan.
-       De bewaarde torendoorsnede staat nu in het rijtje eronder, op de plek van de derde foto. -->
+       De bewaarde torendoorsnede staat in een eigen blok onder de klantgroepen; de drie foto's staan onderaan. -->
   <section data-hero class="relative isolate overflow-hidden">
     <div class="absolute inset-0 -z-10" aria-hidden="true">
       <video class="size-full object-cover" src="/video/hero-shots.mp4" poster={heroPoster.src} muted loop playsinline preload="none" data-hero-video></video>
@@ -51,17 +52,6 @@ const doelgroepen = [
       <svg viewBox="0 0 24 24" class="ml-0.5 hidden size-5" fill="currentColor" aria-hidden="true" data-speel><path d="M8 5.5v13l11-6.5z" /></svg>
     </button>
   </section>
-
-  <div class="wrap pb-10 lg:pb-14">
-    <div class="grid grid-cols-3 gap-2 md:gap-4">
-      <Image src={torenspits} alt="Gerestaureerde torenspits met windvaan en bliksemleiding, rivier op de achtergrond" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" loading="eager" />
-      <Image src={pinakel} alt="Stenen torentje met bliksemleiding, hoog boven een marktplein" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" style="object-position:center 60%" loading="eager" />
-      <figure class="tekening-vak relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden p-2 md:p-4">
-        <PreservedSvg naam="index-1" scroll={false} class="h-full w-auto max-w-full [&_svg]:h-full [&_svg]:w-auto" />
-        <figcaption class="sr-only">Doorsnede van een kerktoren, van +45,05 haan tot 0,00 peil</figcaption>
-      </figure>
-    </div>
-  </div>
 
 <script>
   const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
@@ -127,6 +117,27 @@ const doelgroepen = [
     </div>
   </section>
 
+  <!-- 3b. Tekening als eigen blok (Paul, 22-12-2026): de bewaarde torendoorsnede, ongewijzigd, met links naar Keuring. -->
+  <section class="wrap pb-14 lg:pb-20">
+    <div class="grid items-center gap-8 border-t border-lijn pt-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-12 lg:pt-20">
+      <figure class="tekening-vak flex flex-col items-center justify-center px-3 py-6 md:order-2 md:px-8 md:py-8">
+        <PreservedSvg naam="index-1" class="w-full max-w-[11rem] md:max-w-[13rem] lg:max-w-[15rem]" />
+        <figcaption class="num mt-3 text-center font-maat text-[.8125rem] leading-snug text-steen">
+          Doorsnede van <span class="text-geel">+45,05</span> haan tot <span class="text-geel">0,00</span> peil
+        </figcaption>
+      </figure>
+      <div class="flex flex-col gap-4 md:order-1">
+        <p class="eyebrow"><span>Van haan tot peil</span></p>
+        <h2 class="text-[1.75rem] md:text-[2.125rem]">Zo werkt bliksembeveiliging</h2>
+        <p class="max-w-[52ch] text-zacht md:text-lg">Bovenop het gebouw vangt een staaf of leiding de bliksem op. Via een vaste route gaat de stroom naar beneden. In de grond verdwijnt hij veilig. Bij een keuring meten we of die hele weg nog goed werkt.</p>
+        <div class="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-6">
+          <a href="/keuring/#zo-werkt" class="tekstlink self-start">Hoe bliksembeveiliging werkt</a>
+          <a href="/keuring/" class="tekstlink self-start">Hoe een keuring gaat</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 4. Uitgelichte projecten -->
   <Carrousel kop="Werk op monumenten" />
 
@@ -165,4 +176,12 @@ const doelgroepen = [
     <h2 class="max-w-[22ch] text-[1.625rem] md:text-3xl">Wanneer is uw installatie voor het laatst gekeurd?</h2>
     <a href="/keuring/#aanvraag" class="knop self-start md:self-auto">Plan een keuring</a>
   </section>
+  <!-- 8. Eigen foto's onderaan (Paul, 22-12-2026) -->
+  <div class="wrap pt-14">
+    <div class="grid grid-cols-3 gap-2 md:gap-4">
+      <Image src={torenspits} alt="Gerestaureerde torenspits met windvaan en bliksemleiding, rivier op de achtergrond" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" />
+      <Image src={pinakel} alt="Stenen torentje met bliksemleiding, hoog boven een marktplein" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" style="object-position:center 60%" />
+      <Image src={monteur} alt="Monteur met valbeveiliging aan het werk op een rieten kap" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" style="object-position:center 30%" />
+    </div>
+  </div>
 </Base>
