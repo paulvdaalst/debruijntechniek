@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import PaginaKop from '../components/PaginaKop.astro';
 import Afsluiter from '../components/Afsluiter.astro';
 import portret from '../assets/fotos/02-portret-eigenaar-hoogwerker-toren.jpg';
+import VideoSpeler from '../components/VideoSpeler.astro';
+import promoPoster from '../assets/fotos/video-promo.jpg';
 
 const tijdlijn = [
   ['1961', 'Anton de Bruijn begint De Bruijn Bliksembeveiliging in Vught.'],
@@ -30,6 +32,17 @@ const tijdlijn = [
       <p class="max-w-[56ch] text-zacht md:text-lg">Opleiding en diploma's zijn de basis. De rest leer je in de praktijk. Hoe bevestig je iets in oud metselwerk? Hoe loop je over een leien dak? Hoe leg je een leiding zo dat hij bij het gebouw past? Dat staat in geen enkele norm.</p>
       <p class="max-w-[56ch] text-zacht md:text-lg">Die kennis is sinds 1961 opgebouwd en wordt binnen het bedrijf doorgegeven.</p>
       <p class="max-w-[56ch] text-zacht md:text-lg">U heeft met één persoon te maken: van de eerste opname tot de keuring jaren later. Wie het ontwerp maakte, weet bij de keuring waar hij moet kijken.</p>
+    </div>
+  </section>
+
+  <!-- Promovideo (Paul, 22-12-2026; stond op de homepage van de vorige site) -->
+  <section id="film" class="wrap grid items-center gap-8 border-t border-lijn py-14 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-12 lg:grid-cols-[minmax(0,24rem)_1fr] lg:py-20">
+    <VideoSpeler src="/video/promo.mp4" poster={promoPoster} staand={true} duur="0:41" titel="MB Techniek in beeld: 40 seconden op het dak" />
+    <div class="flex flex-col gap-4">
+      <p class="eyebrow"><span>MB Techniek in beeld</span></p>
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Op het dak, aan het werk</h2>
+      <p class="max-w-[52ch] text-zacht md:text-lg">Kastelen, kerktorens, rieten kappen en bedrijfsdaken. In 40 seconden ziet u waar we werken en hoe. Van de leiding op de nok tot de leiding langs oud metselwerk naar beneden.</p>
+      <a href="/projecten/" class="tekstlink self-start">Bekijk ons werk</a>
     </div>
   </section>
 
