@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import PaginaKop from '../components/PaginaKop.astro';
 import Ontbreekt from '../components/Ontbreekt.astro';
 import Icoon from '../components/Icoon.astro';
-import { bedrijf } from '../data/site';
+import { bedrijf, vacatureMail } from '../data/site';
 import monteur from '../assets/fotos/05-monteur-op-rieten-kap.jpg';
 
-const mail = 'vacature@debruijntechniek.nl';
+const mail = vacatureMail;
 const vacatures = [
   {
     id: 'monteur', titel: 'Monteur bliksembeveiliging', uren: '32 tot 40 uur',

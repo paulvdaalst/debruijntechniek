@@ -58,4 +58,10 @@ export const menus: Menu[] = [
   },
 ];
 
-export const email = 'contact@debruijntechniek.nl';
+export const email = 'contact@debruijntechniek.nl';      // algemene vragen
+export const aanvraagMail = 'aanvraag@debruijntechniek.nl'; // formulier Plan een keuring
+export const vacatureMail = 'vacature@debruijntechniek.nl'; // sollicitaties
+export const sociaal = [
+  { naam: 'LinkedIn', href: 'https://www.linkedin.com/company/mbtechniek' },
+  { naam: 'Instagram', href: 'https://www.instagram.com/mb_techniek/' },
+];

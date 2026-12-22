@@ -1,5 +1,5 @@
 ---
-import { bedrijf } from '../data/site';
+import { bedrijf, aanvraagMail } from '../data/site';
 import Ontbreekt from './Ontbreekt.astro';
 const gebouwtypen = ['Kerk of kapel', 'Toren', 'Kasteel', 'Ander monument', 'Woning met rieten kap', 'Andere woning', 'Bedrijf of industrie', 'Agrarisch'];
 const laatste = ['Weet ik niet', 'Minder dan 2 jaar geleden', '2 tot 4 jaar geleden', 'Langer dan 4 jaar geleden', 'Nooit gekeurd'];
@@ -16,7 +16,10 @@ const label = 'mb-1.5 block font-semibold';
     </div>
 
     <div>
-      <form class="flex flex-col gap-8" data-aanvraag novalidate>
+      <form class="flex flex-col gap-8" data-aanvraag novalidate action="/keuring-aanvraag.php" method="post" enctype="multipart/form-data">
+        <!-- Tegen spam: verborgen veld (moet leeg blijven) en starttijd. -->
+        <div class="hidden" aria-hidden="true"><label>Website <input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+        <input type="hidden" name="t" value="" data-start />
         <fieldset class="flex flex-col gap-5">
           <legend class="mb-4 font-kop text-xl"><span class="num font-maat text-base font-semibold text-inkt-zacht">1.</span> Het gebouw</legend>
           <div>
@@ -84,8 +87,9 @@ const label = 'mb-1.5 block font-semibold';
 
         <div class="flex flex-col gap-4 border-t border-[#cfc6b4] pt-8">
           <p class="hidden rounded-md border border-[#9b2c1f] bg-[#fbeae6] p-3 text-[#7a1f14]" role="alert" data-fout>Vul de velden met * in.</p>
-          <button type="submit" class="knop w-full md:w-auto md:self-start">Verstuur aanvraag</button>
-          <Ontbreekt>koppeling voor verzenden (formulierdienst of e-mail). Dit formulier verstuurt nog niets.</Ontbreekt>
+          <p class="hidden rounded-md border border-[#9b2c1f] bg-[#fbeae6] p-3 text-[#7a1f14]" role="alert" tabindex="-1" data-verzendfout></p>
+          <button type="submit" class="knop w-full md:w-auto md:self-start" data-knop>Verstuur aanvraag</button>
+          <p class="text-sm text-inkt-zacht">Uw aanvraag gaat naar {aanvraagMail}. Foto's en pdf, samen maximaal 20 MB.</p>
         </div>
       </form>
 
@@ -100,11 +104,30 @@ const label = 'mb-1.5 block font-semibold';
 </section>
 
 <script>
+  // Verstuurt naar /keuring-aanvraag.php (PHP op Strato; aanvraag.php is het bestaande script van de huidige site en blijft ongemoeid). Op previews (Netlify, claude.ai) bestaat dat script niet:
+  // daar tonen we alleen de bevestiging, met de melding dat er niets is verstuurd.
   const form = document.querySelector<HTMLFormElement>('[data-aanvraag]');
   const bevestiging = document.querySelector<HTMLElement>('[data-bevestiging]');
   const fout = document.querySelector<HTMLElement>('[data-fout]');
-  form?.addEventListener('submit', (e) => {
+  const verzendfout = document.querySelector<HTMLElement>('[data-verzendfout]');
+  const knop = document.querySelector<HTMLButtonElement>('[data-knop]');
+  const start = form?.querySelector<HTMLInputElement>('[data-start]');
+  if (start) start.value = String(Date.now());
+  const live = /(^|\.)debruijntechniek\.nl$/.test(location.hostname);
+
+  function toonBevestiging(preview = false) {
+    if (!form || !bevestiging) return;
+    form.classList.add('hidden');
+    bevestiging.classList.remove('hidden');
+    bevestiging.classList.add('flex');
+    if (preview) bevestiging.insertAdjacentHTML('beforeend', '<p class="ontbreekt"><strong>PREVIEW:</strong> er is niets verstuurd. Dat werkt pas op de live site.</p>');
+    bevestiging.focus();
+  }
+  if (new URLSearchParams(location.search).get('aanvraag') === 'verzonden') toonBevestiging();
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    verzendfout?.classList.add('hidden');
     if (!form.checkValidity()) {
       fout?.classList.remove('hidden');
       const eerste = form.querySelector<HTMLElement>(':invalid');
@@ -112,10 +135,21 @@ const label = 'mb-1.5 block font-semibold';
       form.querySelectorAll<HTMLInputElement>('[required]').forEach((v) => v.setAttribute('aria-invalid', String(!v.checkValidity())));
       return;
     }
-    // ONTBREEKT: verzenden. Tot die koppeling er is, tonen we alleen het bevestigingsscherm.
-    form.classList.add('hidden');
-    bevestiging?.classList.remove('hidden');
-    bevestiging?.classList.add('flex');
-    bevestiging?.focus();
+    fout?.classList.add('hidden');
+    if (!live) return toonBevestiging(true);
+    if (knop) { knop.disabled = true; knop.textContent = 'Bezig met versturen…'; }
+    try {
+      const antwoord = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const data = await antwoord.json().catch(() => ({ ok: false, melding: '' }));
+      if (antwoord.ok && data.ok) return toonBevestiging();
+      throw new Error(data.melding || 'Versturen lukte niet.');
+    } catch (err) {
+      if (verzendfout) {
+        verzendfout.textContent = (err instanceof Error ? err.message : 'Versturen lukte niet.') + ' Bel ons gerust, of probeer het zonder foto\'s.';
+        verzendfout.classList.remove('hidden');
+        verzendfout.focus?.();
+      }
+      if (knop) { knop.disabled = false; knop.textContent = 'Verstuur aanvraag'; }
+    }
   });
 </script>

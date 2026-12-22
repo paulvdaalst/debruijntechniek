@@ -4,7 +4,7 @@ import Kruimel from '../components/Kruimel.astro';
 import Ontbreekt from '../components/Ontbreekt.astro';
 import Faq from '../components/Faq.astro';
 import Icoon from '../components/Icoon.astro';
-import { bedrijf, email } from '../data/site';
+import { bedrijf, email, sociaal } from '../data/site';
 ---
 <Base titel="Contact MB Techniek" beschrijving="Bel, mail of kom langs bij MB Techniek in 's-Hertogenbosch. We werken binnen ongeveer 100 km.">
   <section data-hero class="wrap grid gap-10 pt-6 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
@@ -18,6 +18,7 @@ import { bedrijf, email } from '../data/site';
       <div class="grid gap-1 border-b border-lijn py-4 sm:grid-cols-[8rem_1fr]"><dt class="text-steen">Telefoon</dt><dd><a href={bedrijf.tel} class="num font-maat text-xl font-semibold no-underline hover:underline">{bedrijf.telefoon}</a></dd></div>
       <div class="grid gap-1 border-b border-lijn py-4 sm:grid-cols-[8rem_1fr]"><dt class="text-steen">E-mail</dt><dd><a href={`mailto:${email}`} class="tekstlink break-all">{email}</a></dd></div>
       <div class="grid gap-1 border-b border-lijn py-4 sm:grid-cols-[8rem_1fr]"><dt class="text-steen">Adres</dt><dd><address class="not-italic">{bedrijf.adres[0]}<br />{bedrijf.adres[1]}</address></dd></div>
+      <div class="grid gap-1 border-b border-lijn py-4 sm:grid-cols-[8rem_1fr]"><dt class="text-steen">Volg ons</dt><dd class="flex flex-wrap gap-x-5">{sociaal.map((s) => <a href={s.href} class="tekstlink" rel="noopener" target="_blank">{s.naam}</a>)}</dd></div>
       <div class="grid gap-1 border-b border-lijn py-4 sm:grid-cols-[8rem_1fr]"><dt class="text-steen">KvK</dt><dd class="num font-maat">{bedrijf.kvk}</dd></div>
       <div class="grid gap-1 border-b border-lijn py-4 sm:grid-cols-[8rem_1fr]"><dt class="text-steen">Bereikbaar</dt><dd><Ontbreekt>openingstijden of wanneer u ons het best kunt bellen</Ontbreekt></dd></div>
     </dl>

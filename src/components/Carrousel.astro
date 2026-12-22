@@ -29,7 +29,6 @@ const totaal = String(projecten.length).padStart(2, '0');
           <h3 class="text-xl md:text-[1.75rem] lg:text-[2rem]">{p.titel}</h3>
           <p class="text-[.9375rem] text-zacht">{p.type}{p.plaats && ` · ${p.plaats}`}</p>
           <p class="hidden text-zacht md:block">{p.tekst}</p>
-          <div class="ontbreekt hidden md:block"><strong>ONTBREEKT:</strong> {p.ontbreekt}</div>
           <a href={`/projecten/${p.slug}/`} class="tekstlink self-start">Lees het project<span class="sr-only">: {p.titel}</span></a>
         </div>
       </li>
@@ -39,7 +38,6 @@ const totaal = String(projecten.length).padStart(2, '0');
   <div class="mt-5 flex gap-1.5" aria-hidden="true" data-stippen>
     {projecten.map((_, i) => <i class:list={['block h-1 rounded-sm transition-all', i === 0 ? 'w-7 bg-kalk' : 'w-2.5 bg-lijn']}></i>)}
   </div>
-  <div class="ontbreekt mt-5 max-w-xl"><strong>ONTBREEKT:</strong> een project bij een woning en een bij een bedrijf, zodat de carrousel alle drie de doelgroepen laat zien.</div>
 </section>
 
 <script>

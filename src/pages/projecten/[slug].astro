@@ -4,7 +4,6 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Kruimel from '../../components/Kruimel.astro';
 import VideoSpeler from '../../components/VideoSpeler.astro';
-import Ontbreekt from '../../components/Ontbreekt.astro';
 import Afsluiter from '../../components/Afsluiter.astro';
 import Icoon from '../../components/Icoon.astro';
 import { projecten, type Project } from '../../data/projecten';
@@ -14,13 +13,14 @@ export function getStaticPaths() {
 }
 const { p, volgende } = Astro.props as { p: Project; volgende: Project };
 const staand = p.video?.staand;
-const gegevens: [string, string | null][] = [
+const alleGegevens: [string, string | null][] = [
   ['Gebouw', p.type],
   ['Plaats', p.plaats || null],
   ['Werk', p.werk],
   ['Beschermingsklasse', p.klasse ? `Klasse ${p.klasse}` : null],
-  ['Jaar', null],
 ];
+const gegevens = alleGegevens.filter((g): g is [string, string] => g[1] !== null);
+// Klantnamen, reviews en projectgegevens die nog ontbreken laten we weg (Paul, 22-12-2026).
 ---
 <Base titel={`${p.titel}: bliksembeveiliging`} beschrijving={p.tekst}>
 
@@ -35,34 +35,32 @@ const gegevens: [string, string | null][] = [
     {p.video ? (
       <VideoSpeler {...p.video} />
     ) : (
-      <div class="relative">
-        <Image src={p.beeld} alt={p.alt} widths={[640, 1024, 1600]} sizes="(min-width: 1280px) 1200px, 100vw" class="aspect-video w-full rounded-lg object-cover" style={`object-position:${p.positie}`} loading="eager" />
-        <Ontbreekt class="absolute bottom-3 left-3 right-3 sm:right-auto">film van dit project</Ontbreekt>
-      </div>
+      <Image src={p.beeld} alt={p.alt} widths={[640, 1024, 1600]} sizes="(min-width: 1280px) 1200px, 100vw" class="aspect-video w-full rounded-lg object-cover" style={`object-position:${p.positie}`} loading="eager" />
     )}
   </section>
 
   <!-- 2. Kerngegevens -->
   <section aria-label="Kerngegevens" class="wrap">
-    <dl class="grid grid-cols-2 border-y border-lijn md:grid-cols-5">
-      {gegevens.map(([k, v], i) => (
-        <div class:list={['flex flex-col gap-1 border-lijn p-4 lg:px-6', i % 2 === 0 && 'border-r', i < 4 && 'border-b md:border-b-0', 'md:border-r md:last:border-r-0']}>
+    <dl class="flex flex-wrap border-y border-lijn">
+      {gegevens.map(([k, v]) => (
+        <div class="flex min-w-[50%] flex-1 flex-col gap-1 border-lijn p-4 md:min-w-0 md:border-r md:last:border-r-0 lg:px-6">
           <dt class="text-sm text-steen">{k}</dt>
-          <dd class="font-semibold">{v ?? <span class="ontbreekt !inline-block !px-2 !py-0.5 text-sm"><strong>ONTBREEKT</strong></span>}</dd>
+          <dd class="font-semibold">{v}</dd>
         </div>
       ))}
     </dl>
   </section>
 
   <!-- 3. De opgave en de aanpak -->
-  <section class="wrap grid gap-12 py-14 md:grid-cols-2 lg:gap-16 lg:py-20">
+  <section class:list={['wrap grid gap-12 py-14 lg:gap-16 lg:py-20', p.aanpak && 'md:grid-cols-2']}>
     <div class="flex flex-col gap-4">
       <h2 class="text-[1.75rem] md:text-[2.125rem]">De opgave</h2>
       {p.opgave.map((t) => <p class="max-w-[60ch] text-zacht md:text-lg">{t}</p>)}
     </div>
+    {p.aanpak && (
     <div class="flex flex-col gap-4">
       <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat we deden</h2>
-      {p.aanpak ? (
+      {
         <ol class="border-t border-lijn">
           {p.aanpak.map((a, i) => (
             <li class="grid grid-cols-[2.25rem_1fr] gap-2 border-b border-lijn py-3.5">
@@ -70,12 +68,9 @@ const gegevens: [string, string | null][] = [
             </li>
           ))}
         </ol>
-      ) : (
-        <Ontbreekt class="self-start">de aanpak in 3 tot 5 stappen: wat lag er, wat hebben we aangelegd en hoe?</Ontbreekt>
-      )}
-      <h3 class="mt-6 text-2xl">Resultaat</h3>
-      <Ontbreekt class="self-start">{p.ontbreekt}</Ontbreekt>
+      }
     </div>
+    )}
   </section>
 
   <!-- 4. Beelden uit de film -->
@@ -91,11 +86,6 @@ const gegevens: [string, string | null][] = [
       </ul>
     </section>
   )}
-
-  <!-- 5. Quote van de opdrachtgever -->
-  <section class="wrap pb-14">
-    <Ontbreekt>quote van de opdrachtgever, met naam en functie (en toestemming om die te tonen)</Ontbreekt>
-  </section>
 
   <!-- 6. Volgend project -->
   <section class="wrap border-t border-lijn py-10">

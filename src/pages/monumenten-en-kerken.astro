@@ -132,7 +132,6 @@ const sintJan = projecten.find((p) => p.slug === 'sint-janskathedraal')!;
         <p class="eyebrow"><span>Uitgelicht · 's-Hertogenbosch</span></p>
         <h3 class="text-[1.75rem] md:text-[2.125rem]">Gewerkt aan de Sint-Jan</h3>
         <p class="max-w-[58ch] text-zacht">De Sint-Janskathedraal is het hoogste en rijkst versierde gebouw van de stad. Daardoor is het ook het moeilijkste om te beveiligen. De installatie moet aan de norm voldoen, maar het monument mag er niet op achteruitgaan. Het werk aan de kathedraal loopt nog.</p>
-        <Ontbreekt class="self-start">{sintJan.ontbreekt}</Ontbreekt>
         <a href={`/projecten/${sintJan.slug}/`} class="tekstlink self-start">Lees het project</a>
       </div>
     </article>
@@ -142,7 +141,6 @@ const sintJan = projecten.find((p) => p.slug === 'sint-janskathedraal')!;
           <Image src={p.beeld} alt={p.alt} widths={[400, 640]} sizes="(min-width: 768px) 33vw, 100vw" class="aspect-[4/3] w-full rounded-md object-cover" style={`object-position:${p.positie}`} />
           <h3 class="text-xl md:text-[1.375rem]">{p.titel}</h3>
           <p class="text-[.9375rem] text-zacht">{p.tekst}</p>
-          <Ontbreekt>{p.ontbreekt}</Ontbreekt>
           <a href={`/projecten/${p.slug}/`} class="tekstlink self-start">Lees het project<span class="sr-only">: {p.titel}</span></a>
         </li>
       ))}
