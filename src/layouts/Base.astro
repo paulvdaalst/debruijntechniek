@@ -32,7 +32,7 @@ const organisatie = {
   areaServed: { '@type': 'GeoCircle', geoMidpoint: { '@type': 'GeoCoordinates', latitude: 51.6978, longitude: 5.3037 }, geoRadius: '100000' },
   knowsAbout: ['bliksembeveiliging', 'bliksemafleider', 'keuring bliksembeveiliging', 'inspectie bliksembeveiliging', 'aarding', 'overspanningsbeveiliging', 'NEN-EN-IEC 62305', 'NEN 1014', 'bliksembeveiliging kerktoren', 'bliksembeveiliging rijksmonument', 'bliksembeveiliging rieten kap', 'bliksembeveiliging zonnepanelen'],
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Wat we doen', itemListElement: [
-    'Keuring en inspectie van bliksembeveiliging', 'Ontwerp, aanleg en herstel van bliksembeveiliging', 'Onderhoud en inspectiecontract', 'Risicoanalyse', 'Bliksembeveiliging bij zonnepanelen',
+    'Keuring en inspectie van bliksembeveiliging', 'Ontwerp, aanleg en herstel van bliksembeveiliging', 'Onderhoud en inspectiecontract', 'Bliksembeveiliging bij zonnepanelen',
   ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })) },
   sameAs: sociaal.map((s) => s.href),
 };

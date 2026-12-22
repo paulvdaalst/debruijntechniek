@@ -28,7 +28,6 @@ export const menus: Menu[] = [
       { titel: 'Keuring', sub: 'Ook wel inspectie: meten en rapport', href: '/keuring/' },
       { titel: 'Aanleg en herstel', sub: 'Ontwerp, tekening, uitvoering', href: '/aanleg-en-herstel/' },
       { titel: 'Onderhoud en inspectiecontract', sub: 'Vaste keuringen, ook voor meerdere gebouwen', href: '/onderhoud/' },
-      { titel: 'Risicoanalyse', sub: 'Is beveiliging nodig? Wij rekenen het uit', href: '/risicoanalyse/' },
       { titel: 'Zonnepanelen gelegd?', sub: 'Controle na plaatsing', href: '/zonnepanelen/' },
       { titel: 'Normen uitgelegd', sub: 'Welke regels gelden, en hoeveel bescherming nodig is', href: '/normen/' },
     ],

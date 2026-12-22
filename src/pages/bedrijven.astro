@@ -9,14 +9,13 @@ import Icoon from '../components/Icoon.astro';
 import platdak from '../assets/fotos/09-plat-dak-zonnepanelen-opvangstaaf.jpg';
 
 const diensten = [
-  { kop: 'Risicoanalyse', tekst: 'We rekenen uit of uw gebouw beveiliging nodig heeft, en welk beschermingsniveau.', href: '/risicoanalyse/' },
   { kop: 'Keuring', tekst: 'We meten de hele installatie door. U krijgt een rapport met alle meetwaarden.', href: '/keuring/' },
   { kop: 'Aanleg en herstel', tekst: 'Nieuwbouw, vervanging of uitbreiding, vanaf de tekening.', href: '/aanleg-en-herstel/' },
   { kop: 'Inspectiecontract', tekst: 'Al uw gebouwen in één contract, met een prijs per gebouw.', href: '/onderhoud/' },
 ];
 ---
-<Base titel="Bliksembeveiliging voor bedrijven en industrie" beschrijving="Bliksembeveiliging voor bedrijfshallen, kantoren en agrarische gebouwen: risicoanalyse, keuring, aanleg en één inspectiecontract voor al uw locaties.">
-  <PaginaKop kruimel={[['Voor wie'], ['Bedrijven']]} titel="Eén aanspreekpunt voor al uw gebouwen" intro="Voor bedrijfshallen, kantoren, scholen, zorginstellingen en agrarische gebouwen. We rekenen uit wat nodig is, keuren, leggen aan en houden alles bij in één contract." beeld={platdak} alt="Plat bedrijfsdak met zonnepanelen en een staaf die de bliksem opvangt" />
+<Base titel="Bliksembeveiliging voor bedrijven en industrie" beschrijving="Bliksembeveiliging voor bedrijfshallen, kantoren en agrarische gebouwen: keuring, aanleg en één inspectiecontract voor al uw locaties.">
+  <PaginaKop kruimel={[['Voor wie'], ['Bedrijven']]} titel="Eén aanspreekpunt voor al uw gebouwen" intro="Voor bedrijfshallen, kantoren, scholen, zorginstellingen en agrarische gebouwen. We keuren, leggen aan en houden alles bij in één contract." beeld={platdak} alt="Plat bedrijfsdak met zonnepanelen en een staaf die de bliksem opvangt" />
 
   <section class="wrap border-t border-lijn py-14 lg:py-20">
     <h2 class="mb-6 text-[1.75rem] md:text-[2.125rem]">Wat we voor bedrijven doen</h2>
@@ -55,7 +54,7 @@ const diensten = [
   </section>
 
   <Faq vragen={[
-    { v: 'Is bliksembeveiliging verplicht voor een bedrijfspand?', a: 'Niet voor elk gebouw. Vaak eist de verzekeraar het, of de gemeente bij een vergunning. Of een berekening laat zien dat het risico te groot is. Die berekening heet een risicoanalyse, en die maken we voor u.' },
+    { v: 'Is bliksembeveiliging verplicht voor een bedrijfspand?', a: 'Niet voor elk gebouw. Vaak eist de verzekeraar het, of de gemeente bij een vergunning. Of een berekening laat zien dat het risico te groot is.' },
     { v: 'Hoe vaak moet het gekeurd worden?', a: 'Dat hangt af van uw verzekeraar en van het gebouw. Meestal is het elke één tot vier jaar. Wat voor u geldt, zetten we in het contract.' },
     { v: 'Kunnen jullie keuren zonder dat ons bedrijf stilligt?', a: 'Ja. We werken vooral op het dak, langs de gevel en in de meterkast. Uw werk kan meestal gewoon doorgaan. Vooraf spreken we af wanneer we komen, hoe we op het dak komen en welke veiligheidsregels er bij u gelden.' },
   ]} />
