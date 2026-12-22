@@ -21,7 +21,7 @@ Er zit geen wachtwoord in de zip. Dat vul je zelf in bij stap 5.
 2. Bestaat hij niet? Maak hem aan.
 3. Noteer het wachtwoord van deze mailbox. Dat heb je nodig bij stap 5.
 
-### Stap 2. Gegevens om bestanden te uploaden (SFTP)
+### Stap 2. Gegevens om bestanden te uploaden (SFTP, alleen nodig voor de reserveroute)
 1. Ga naar het pakket van debruijntechniek.nl en zoek **SFTP** of **SSH/SFTP-toegang**.
 2. Noteer: de **server** (servernaam), de **gebruikersnaam** en het **wachtwoord**. De poort is **22**.
 3. Kijk welke **map** bij debruijntechniek.nl hoort (onder **Domeinen**, "doel" of "map"). Daar staan nu de bestanden van de huidige site, zoals `index.html` en `contact.html`.
@@ -33,20 +33,36 @@ Zoek **PHP-versie** bij het pakket en zet die op **8.1 of hoger** (de hoogste is
 
 ## Deel B: uploaden
 
-Kies één manier: **B1** met Claude, of **B2** zelf met FileZilla.
+Hoofdroute: **B1, met de Strato-connector in Claude** (zoals je de huidige site ook online hebt gezet).
+Reserve: **B2, zelf met FileZilla**, als de connector iets niet kan.
 
-### B1. Met Claude
-Open Claude (een versie die bestanden op je computer en het internet kan gebruiken, zoals Claude Code of de desktop-app) en plak deze opdracht. Vul de gegevens uit stap 2 zelf in als Claude erom vraagt, niet in de chat met anderen.
+### B1. Met de Strato-connector in Claude
+Open Claude, zet de Strato-connector aan en plak deze opdracht. Voeg de zip toe aan het gesprek (ongeveer 27 MB). Weigert Claude de zip omdat hij te groot is, pak hem dan uit en geef Claude de map.
 
-> Ik wil mijn website live zetten bij Strato via SFTP (poort 22). De zip staat hier: [pad naar de zip].
-> 1. Pak de zip uit.
-> 2. Maak verbinding met mijn Strato-webspace en download eerst **alles** uit de map van debruijntechniek.nl naar een map `backup-oude-site` op mijn computer. Ook verborgen bestanden zoals `.htaccess`.
-> 3. Upload daarna de **inhoud** van de map `website` naar die map op de server. Bestaande bestanden met dezelfde naam mogen overschreven worden. Vergeet het verborgen bestand `.htaccess` niet.
-> 4. Verwijder op de server niets anders.
-> 5. Stond er al een `.htaccess` op de server? Vergelijk dan de oude met de nieuwe en vertel me wat er verschilt voordat je verder gaat.
-> 6. Help me daarna met stap 5 uit LEESMIJ.md (het bestand `aanvraag-config.php`).
+> Ik wil de nieuwe website van debruijntechniek.nl live zetten via de Strato-connector. De zip zit bij dit bericht. Werk in deze volgorde en stop als iets niet lukt:
+>
+> **1. Eerst controleren, nog niets veranderen.** Zoek uit en vertel me of de connector dit allemaal kan:
+> - een volledige back-up downloaden van de map van debruijntechniek.nl, inclusief verborgen bestanden zoals `.htaccess`;
+> - verborgen bestanden uploaden (de nieuwe site heeft een `.htaccess`);
+> - afbeeldingen (`.jpg`, `.png`, `.webp`), lettertypen (`.woff2`) en `.php`-bestanden uploaden;
+> - grote bestanden uploaden: de map `video` bevat filmpjes tot ongeveer 9 MB per stuk;
+> - mappen aanmaken (de nieuwe site heeft submappen zoals `keuring/` en `_astro/`).
+>
+> **Kan één van deze dingen niet? Stop dan hier en verander niets op de server.** Zeg welk onderdeel niet lukt. Dan gebruik ik FileZilla (B2 in LEESMIJ.md).
+>
+> **2. Back-up.** Download alles uit de map van debruijntechniek.nl naar mijn computer, in een map `backup-oude-site`. Laat me zien hoeveel bestanden het zijn.
+>
+> **3. Uploaden.** Pak de zip uit. Upload de **inhoud** van de map `website` (niet de map zelf) naar de map van debruijntechniek.nl. Bestanden met dezelfde naam mogen overschreven worden. Verwijder niets anders.
+>
+> **4. Oude `.htaccess`?** Stond er al een `.htaccess` op de server, vertel me dan vóór het overschrijven wat er in de oude stond.
+>
+> **5. Controle.** Vergelijk de lijst bestanden op de server met de map `website` en meld wat ontbreekt.
+>
+> **6.** Help me daarna met stap 5 uit LEESMIJ.md (het bestand `aanvraag-config.php`). Vraag het wachtwoord pas op het moment dat het nodig is, en zet het nergens anders neer.
 
-### B2. Zelf met FileZilla
+### B2. Reserve: zelf met FileZilla
+Gebruik dit als de connector bij stap 1 iets niet kan. Je hebt de SFTP-gegevens uit stap 2 nodig.
+
 1. Installeer FileZilla (filezilla-project.org, de gratis "Client").
 2. Pak de zip uit op je computer.
 3. In FileZilla: **Bestand → Sitebeheer → Nieuwe site**. Protocol **SFTP**, server, poort 22, gebruikersnaam en wachtwoord uit stap 2. Klik **Verbinden**.
