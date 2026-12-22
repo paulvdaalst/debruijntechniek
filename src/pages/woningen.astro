@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Tekening from '../components/Tekening.astro';
+import Lijst from '../components/Lijst.astro';
+import Faq from '../components/Faq.astro';
+import Afsluiter from '../components/Afsluiter.astro';
+import riet from '../assets/fotos/04-rieten-kap-vanggeleiding.jpg';
+import monteur from '../assets/fotos/05-monteur-op-rieten-kap.jpg';
+
+const waarom = [
+  ['Riet vat vlam en blijft branden', 'Droog riet vat bij een inslag bijna meteen vlam. Het vuur trekt over het hele dak en zit onder de bovenkant van het riet, waar niemand bij kan.'],
+  ['Het huis staat vaak vrij', 'Boerderijen en landhuizen staan meestal in het open veld. Dan is het huis zelf het hoogste punt in de omgeving.'],
+  ['De brandweer redt zelden het dak', 'Bij een rietbrand probeert de brandweer vooral de muren en de inboedel te redden. Het dak is meestal verloren.'],
+  ['Vaak niet te vervangen', 'Veel rieten daken liggen op een monument of zijn met de hand gemaakt. Opnieuw bouwen is niet hetzelfde als herstellen.'],
+] as [string, string][];
+const ontwerp = [
+  'De leiding ligt vrij boven het riet, op steunen. Zo zit er lucht tussen de leiding en het riet, en raakt een vonk het riet niet.',
+  'Geen metaal in of vlak onder het riet. Metaal dat te dicht bij de leiding zit, kan een vonk laten overslaan.',
+  'Extra aandacht voor de nok en de hoeken van het dak. Daar slaat de bliksem het eerst in.',
+  'Meerdere leidingen naar beneden langs de gevel, ook vrij van het riet, naar staven in de grond rond het huis.',
+  'Schoorsteen, dakkapel en zonwering bekijken we apart. Die steken door het riet en vragen een eigen oplossing.',
+];
+---
+<Base titel="Bliksembeveiliging voor woningen met een rieten kap" beschrijving="Bliksembeveiliging voor woningen, villa's en boerderijen met een rieten kap. De leiding ligt vrij boven het riet. Ook bescherming van uw dure apparatuur.">
+  <PaginaKop kruimel={[['Voor wie'], ['Woningen']]} titel="Uw rieten kap veilig, ook bij onweer" intro="Voor woningen, villa's, boerderijen en landhuizen met een rieten kap. Bij riet bepaalt een inslag niet alleen of er schade is, maar of er nog een huis overblijft." beeld={riet} alt="Bliksemleiding op beugels, vrij boven een rieten kap" tweede={{ tekst: 'Zo leggen we het aan', href: '#ontwerp' }} />
+
+  <section class="wrap border-t border-lijn py-14 lg:py-20">
+    <h2 class="mb-8 text-[1.75rem] md:text-[2.125rem]">Waarom een rieten kap anders is</h2>
+    <Lijst items={waarom} class="md:columns-2 md:gap-12 [&>li]:break-inside-avoid" />
+  </section>
+
+  <section id="ontwerp" class="border-y border-lijn bg-diep py-14 lg:py-20">
+    <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-16">
+      <div class="flex flex-col gap-5">
+        <h2 class="text-[1.75rem] md:text-[2.125rem]">Zo leggen we het aan</h2>
+        <p class="max-w-[60ch] text-zacht md:text-lg">Op een pannendak mag een leiding gewoon op de pannen liggen. Op riet wilt u dat juist niet: een leiding die stroom voert, in materiaal dat kan branden.</p>
+        <Lijst items={ontwerp} />
+      </div>
+      <Tekening naam="rieten-kap-1" bijschrift="Doorsnede: de leiding ligt vrij boven het riet en loopt langs de gevel de grond in. Tekening van de huidige site, ongewijzigd." />
+    </div>
+  </section>
+
+  <section class="wrap grid gap-10 py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center lg:gap-16 lg:py-20">
+    <Image src={monteur} alt="Monteur met valbeveiliging aan het werk op een rieten kap" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" class="aspect-[4/3] w-full rounded-lg object-cover" style="object-position:center 30%" />
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <h2 class="text-[1.75rem] md:text-[2.125rem]">Het beste moment: als het riet vernieuwd wordt</h2>
+        <p class="text-zacht">Dan staat de steiger er en ligt het dak open. Dat is het goedkoopste en mooiste moment om bliksembeveiliging aan te leggen of te vernieuwen.</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 class="text-xl md:text-2xl">Samen met de rietdekker</h3>
+        <p class="text-zacht">Wij maken de tekening, de rietdekker weet hoe het dak wordt opgebouwd. Samen bepalen we waar de bevestigingen komen, voordat het riet erop gaat.</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 class="text-xl md:text-2xl">Daarna keuren</h3>
+        <p class="text-zacht">Een deel van de installatie op riet zit uit het zicht. Een vaste keuring is hier dus geen formaliteit. Waar nodig zetten we een drone in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap grid gap-8 border-t border-lijn py-14 md:grid-cols-2 lg:py-20">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Ook uw apparatuur beschermd</h2>
+      <p class="max-w-[52ch] text-zacht">Een inslag in de buurt kan een stroompiek geven op het stroomnet, de kabel of de antenne. Dure audio, computers en domotica kunnen daar kapot van gaan. Bescherming tegen stroompieken in de meterkast helpt daartegen.</p>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat vraagt uw verzekeraar?</h2>
+      <p class="max-w-[52ch] text-zacht">Bij een rieten dak stellen verzekeraars vaker eisen dan bij andere huizen. Vraag het na voordat u begint. Dat voorkomt discussie achteraf.</p>
+    </div>
+  </section>
+
+  <Faq vragen={[
+    { v: 'Is bliksembeveiliging verplicht op een rieten dak?', a: 'Er is geen algemene wet die het verplicht. Toch is het vaak wel nodig. Uw verzekeraar kan het eisen, of de gemeente vraagt erom bij een vergunning. Bij een rieten dak stellen verzekeraars vaker eisen. Vraag het daarom na voordat u begint.' },
+    { v: 'Wat kost bliksembeveiliging voor een rieten kap?', a: 'Dat verschilt per woning. Het hangt af van de grootte van het dak en hoe we erbij kunnen. U krijgt vooraf een offerte. We proberen altijd een eerlijke prijs te rekenen.' },
+    { v: 'Kan het ook als het riet er al ligt?', a: 'Ja. De leiding komt vrij boven het riet te liggen, op steunen. Zo zit er lucht tussen leiding en riet. Het beste moment is wel als het dak opnieuw wordt gedekt. Dan staat de steiger er al en ligt het riet open.' },
+  ]} />
+
+  <Afsluiter kop="Wanneer is uw rieten kap voor het laatst gekeurd?" />
+</Base>

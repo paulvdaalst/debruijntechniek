@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Onderbalk from '../components/Onderbalk.astro';
+
+interface Props { titel: string; beschrijving: string }
+const { titel, beschrijving } = Astro.props;
+const volledigeTitel = Astro.url.pathname === '/' ? titel : `${titel} | MB Techniek bliksembeveiliging`;
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{volledigeTitel}</title>
+    <meta name="description" content={beschrijving} />
+    <meta name="theme-color" content="#1b262c" />
+    <!-- Ontwerpversie: niet indexeren tot de eigenaar akkoord geeft. -->
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/icoon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icoon-180.png" />
+    <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body class="min-h-svh">
+    <Header />
+    <main id="inhoud">
+      <slot />
+    </main>
+    <Footer />
+    <Onderbalk />
+    <script>
+      import { startTekenen } from '../scripts/teken';
+      startTekenen();
+    </script>
+  </body>
+</html>

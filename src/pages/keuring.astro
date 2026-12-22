@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PreservedSvg from '../components/PreservedSvg.astro';
+import Faq from '../components/Faq.astro';
+import Aanvraag from '../components/Aanvraag.astro';
+import Icoon from '../components/Icoon.astro';
+import trafo from '../assets/fotos/00-trafo-ruimte-potentiaalvereffening.jpg';
+
+const metingen = [
+  'We meten de aarding: de staven in de grond die de stroom afvoeren',
+  'We meten de leidingen die de stroom naar beneden brengen',
+  'We controleren of metalen delen in het gebouw goed met elkaar verbonden zijn, en of stroomnet en apparaten beschermd zijn tegen een stroompiek',
+  'We bekijken de leidingen op het dak en aan de gevel, zo nodig met een drone',
+  'U krijgt een rapport met alle meetwaarden. Is er iets veranderd, dan ook een bijgewerkte tekening',
+];
+const aanleidingen = [
+  'De termijn uit uw contract is voorbij',
+  'U heeft verbouwd of het dak vernieuwd',
+  'Het gebouw krijgt een ander gebruik',
+  'Er zijn zonnepanelen gelegd',
+];
+const keten = [
+  { n: '1', kop: 'Opvangen', sub: 'Waar kan de bliksem inslaan?', tekst: 'We laten in gedachten een grote bol over het gebouw rollen. Overal waar de bol het gebouw raakt, kan de bliksem inslaan. Daar komt een staaf of leiding die de bliksem opvangt. Vakmensen noemen dit de rollende bol.', svg: 'klassen-1' as const },
+  { n: '2', kop: 'Naar beneden', sub: 'Een vaste route', tekst: 'Op een plat dak ligt een net van leidingen. Op elke hoek gaat een leiding naar beneden. Bij elke installatie op het dak staat een staaf die de bliksem opvangt.', svg: 'aanleg-1' as const },
+  { n: '3', kop: 'De grond in', sub: 'Hoe goed gaat de stroom weg?', tekst: 'Onder aan de leiding meten we hoe goed de stroom de grond in gaat. Daarvoor zetten we een extra staaf in de grond. De uitkomst (in ohm, Ω) komt in het rapport.', svg: 'inspectie-1' as const },
+];
+---
+<Base titel="Bliksemafleider laten keuren" beschrijving="Keuring (inspectie) van bliksembeveiliging: we meten de hele installatie door. U krijgt een rapport met alle meetwaarden.">
+
+  <!-- 1. Hero -->
+  <section data-hero class="wrap grid gap-6 pt-6 pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
+    <div class="flex flex-col gap-5 lg:justify-end lg:rounded-[10px] lg:bg-vlak lg:p-10">
+      <nav aria-label="Kruimelpad" class="text-sm text-steen"><a href="/" class="hover:text-kalk">Home</a> <span aria-hidden="true">›</span> Wat we doen <span aria-hidden="true">›</span> <span class="text-kalk">Keuring</span></nav>
+      <h1 class="text-[2.25rem] leading-[1.06] md:text-5xl lg:text-[3.25rem]">Bliksemafleider laten keuren</h1>
+      <p class="max-w-[52ch] text-[1.0625rem] text-zacht md:text-lg">Een installatie die er goed uitziet, werkt niet altijd. Een losse verbinding of een kapotte aarding in de grond ziet u niet. Wij meten alles door en leggen het vast in een rapport. Een keuring heet ook wel inspectie: het is hetzelfde.</p>
+      <a href="#aanvraag" class="knop self-stretch sm:self-start">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
+    </div>
+    <Image src={trafo} alt="Koperen rail in een stroomruimte, waarop metalen delen van het gebouw zijn aangesloten" widths={[480, 768, 1024]} sizes="(min-width: 1024px) 450px, 100vw" class="h-72 w-full rounded-lg object-cover sm:h-96 lg:h-full lg:min-h-[28rem]" loading="eager" />
+  </section>
+
+  <!-- 2. Wat we meten + wanneer opnieuw -->
+  <section class="wrap grid gap-12 border-t border-lijn py-14 md:grid-cols-2 lg:py-20">
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat we meten</h2>
+      <ol class="border-t border-lijn">
+        {metingen.map((m, i) => (
+          <li class="grid grid-cols-[2.25rem_1fr] gap-2 border-b border-lijn py-3.5">
+            <span class="num font-maat font-semibold text-zand">{String(i + 1).padStart(2, '0')}</span><span>{m}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wanneer opnieuw keuren?</h2>
+      <ul class="border-t border-lijn">
+        {aanleidingen.map((a) => (
+          <li class="flex items-start gap-3 border-b border-lijn py-3.5"><span class="mt-[.7em] h-0.5 w-3 shrink-0 bg-zand" aria-hidden="true"></span>{a}</li>
+        ))}
+      </ul>
+      <p class="text-zacht">Is uw installatie al oud? Dan keuren we volgens de norm die gold toen hij werd aangelegd (vaak de oude norm <span class="num whitespace-nowrap">NEN 1014</span>).</p>
+      <a href="/normen/" class="tekstlink self-start">Meer over de normen</a>
+    </div>
+  </section>
+
+  <!-- 3. Zo werkt bliksembeveiliging: de keten met de bewaarde tekeningen -->
+  <section class="border-y border-lijn bg-diep py-14 lg:py-20">
+    <div class="wrap">
+      <div class="mb-10 max-w-[60ch]">
+        <h2 class="mb-4 text-[1.75rem] md:text-[2.125rem]">Zo werkt bliksembeveiliging</h2>
+        <p class="text-zacht md:text-lg">Slaat de bliksem in, dan vangt de installatie hem op. De stroom gaat via een vaste route naar beneden en verdwijnt veilig in de grond. Bij een keuring meten we elk deel van die route.</p>
+      </div>
+      <!-- Torendoorsnede hier weggelaten: die staat al op Home (Paul, 16-12-2026). -->
+        <ol class="flex flex-col gap-14 lg:gap-16">
+          {keten.map((k) => (
+            <li class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_30rem] lg:items-center lg:gap-16">
+              <div class="flex flex-col gap-2">
+                <p class="num font-maat text-sm font-semibold text-zand">Stap {k.n}</p>
+                <h3 class="text-2xl md:text-[1.75rem]">{k.kop}: <span class="text-zacht">{k.sub}</span></h3>
+                <p class="max-w-[56ch] text-zacht">{k.tekst}</p>
+              </div>
+              <!-- 320 px viewBox: vanaf 427 px breed zijn de labels ≥ 12 px -->
+              <div class="-mx-5 md:mx-0">
+                <div class="tekening-vak rounded-none border-x-0 py-4 pr-3 md:max-w-[30rem] md:rounded-lg md:border-x md:px-4">
+                  <PreservedSvg naam={k.svg} />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      <p class="mt-10 text-sm text-steen">Tekeningen van de huidige site, ongewijzigd ingebed.</p>
+    </div>
+  </section>
+
+  <!-- 4. Kosten en inspectiecontract -->
+  <section class="wrap grid gap-10 py-14 md:grid-cols-2 lg:py-20">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Kosten</h2>
+      <p class="max-w-[52ch] text-zacht">U betaalt per locatie. Kunnen we meerdere gebouwen achter elkaar keuren, dan wordt het goedkoper. Vinden we iets dat kapot is? Dan mag u dat ook door een ander laten maken. We proberen altijd een eerlijke prijs te rekenen.</p>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Inspectiecontract</h2>
+      <p class="max-w-[52ch] text-zacht">Heeft u meerdere gebouwen? Dan zetten we ze in één contract, met een prijs per gebouw. We spreken af hoe vaak we keuren. U krijgt vanzelf bericht als de volgende keuring nodig is.</p>
+      <a href="/onderhoud/" class="tekstlink self-start">Over het inspectiecontract</a>
+    </div>
+  </section>
+
+  <Aanvraag />
+
+  <Faq vragen={[
+    { v: 'Is bliksembeveiliging verplicht?', a: 'Niet voor elk gebouw. Toch is het vaak wel nodig. Uw verzekeraar kan het eisen, of de gemeente bij een vergunning. Of een berekening laat zien dat het risico te groot is. Die berekening heet een risicoanalyse (volgens de norm NEN-EN-IEC 62305-2). Die maken we voor u.' },
+    { v: 'Hoe vaak moet bliksembeveiliging gekeurd worden?', a: 'Dat hangt af van uw verzekeraar en van het gebouw. Meestal is het elke één tot vier jaar. Wat voor u geldt, zetten we in het contract.' },
+    { v: 'Hoe lang duurt een keuring, en moet ik erbij zijn?', a: 'Dat hangt af van de grootte van het gebouw. U hoeft er niet de hele tijd bij te zijn. We moeten wel bij de meterkast kunnen, en zo nodig op het dak of in de toren. Spreek af wie ons binnenlaat.' },
+  ]} />
+</Base>

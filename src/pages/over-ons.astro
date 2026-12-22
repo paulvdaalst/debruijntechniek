@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Afsluiter from '../components/Afsluiter.astro';
+import portret from '../assets/fotos/02-portret-eigenaar-hoogwerker-toren.jpg';
+
+const tijdlijn = [
+  ['1961', 'Anton de Bruijn begint De Bruijn Bliksembeveiliging in Vught.'],
+  ['1991', 'Zijn zoon Theo neemt het bedrijf over. Hij werkt er dan al jaren.'],
+  ['2008', 'Martijn de Bruijn komt als derde generatie in het vak.'],
+  ['2023', 'Martijn begint MB Techniek en richt zich op monumenten. Hij neemt ook het werk van firma Habraken over.'],
+];
+---
+<Base titel="Over MB Techniek: derde generatie bliksembeveiliging" beschrijving="MB Techniek is de derde generatie van een familiebedrijf in bliksembeveiliging, sinds 1961. Gespecialiseerd in monumenten.">
+  <PaginaKop kruimel={[['Meer'], ['Over ons']]} titel="Het vak zit in de familie" intro="MB Techniek is de derde generatie van een familiebedrijf. Sinds 1961 staan de De Bruijns op daken en torens. Martijn de Bruijn zet dat werk voort, met de focus op monumenten." beeld={portret} alt="Martijn de Bruijn met helm op een hoogwerker bij een kerktoren in de steigers" positie="center 30%" tweede={{ tekst: 'Bekijk ons werk', href: '/projecten/' }} />
+
+  <section class="wrap grid gap-12 border-t border-lijn py-14 md:grid-cols-2 lg:py-20">
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Sinds <span class="num">1961</span></h2>
+      <ol class="border-t border-lijn">
+        {tijdlijn.map(([jaar, t]) => (
+          <li class="grid grid-cols-[4rem_1fr] gap-3 border-b border-lijn py-4"><span class="num font-maat text-lg font-semibold text-zand">{jaar}</span><span>{t}</span></li>
+        ))}
+      </ol>
+      <p class="text-zacht">De samenwerking met Theo de Bruijn loopt nog altijd door.</p>
+    </div>
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat niet in de norm staat</h2>
+      <p class="max-w-[56ch] text-zacht md:text-lg">Opleiding en diploma's zijn de basis. De rest leer je in de praktijk. Hoe bevestig je iets in oud metselwerk? Hoe loop je over een leien dak? Hoe leg je een leiding zo dat hij bij het gebouw past? Dat staat in geen enkele norm.</p>
+      <p class="max-w-[56ch] text-zacht md:text-lg">Die kennis is sinds 1961 opgebouwd en wordt binnen het bedrijf doorgegeven.</p>
+      <p class="max-w-[56ch] text-zacht md:text-lg">U heeft met één persoon te maken: van de eerste opname tot de keuring jaren later. Wie het ontwerp maakte, weet bij de keuring waar hij moet kijken.</p>
+    </div>
+  </section>
+
+  <section class="wrap flex flex-col gap-6 border-t border-lijn py-14 lg:py-20">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wie u spreekt</h2>
+      <p class="max-w-[56ch] text-zacht md:text-lg">Martijn de Bruijn staat sinds 2008 zelf op de daken. In 2023 begon hij MB Techniek, met monumenten als specialiteit. In datzelfde jaar nam hij het werk van firma Habraken over.</p>
+      <p class="max-w-[56ch] text-zacht md:text-lg">Hij werkt nog altijd samen met zijn vader, Theo de Bruijn. Zo blijft de kennis van drie generaties in het bedrijf.</p>
+    </div>
+  </section>
+
+  <Afsluiter kop="Kennismaken? Begin met een keuring." />
+</Base>

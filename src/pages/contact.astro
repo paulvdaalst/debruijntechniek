@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Kruimel from '../components/Kruimel.astro';
+import Faq from '../components/Faq.astro';
+import Icoon from '../components/Icoon.astro';
+import { bedrijf, email, sociaal } from '../data/site';
+---
+<Base titel="Contact MB Techniek" beschrijving="Bel, mail of kom langs bij MB Techniek in 's-Hertogenbosch. We werken binnen ongeveer 100 km.">
+  <section data-hero class="wrap grid gap-10 pt-6 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+    <div class="flex flex-col gap-5">
+      <Kruimel pad={[['Meer'], ['Contact']]} />
+      <h1 class="text-[2.125rem] leading-[1.06] md:text-5xl lg:text-[3.25rem]">Contact</h1>
+      <p class="max-w-[52ch] text-[1.0625rem] text-zacht md:text-lg">Vertel om welk gebouw het gaat en wat u nodig heeft. Foto's van het dak helpen ons veel.</p>
+      <a href="/keuring/#aanvraag" class="knop self-stretch sm:self-start">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
+    </div>
+    <dl class="grid self-end border-t border-lijn">
+      <div class="grid gap-1 border-b border-lijn py-4 sm:grid-cols-[8rem_1fr]"><dt class="text-steen">Telefoon</dt><dd><a href={bedrijf.tel} class="num font-maat text-xl font-semibold no-underline hover:underline">{bedrijf.telefoon}</a></dd></div>
+      <div class="grid gap-1 border-b border-lijn py-4 sm:grid-cols-[8rem_1fr]"><dt class="text-steen">E-mail</dt><dd><a href={`mailto:${email}`} class="tekstlink break-all">{email}</a></dd></div>
+      <div class="grid gap-1 border-b border-lijn py-4 sm:grid-cols-[8rem_1fr]"><dt class="text-steen">Adres</dt><dd><address class="not-italic">{bedrijf.adres[0]}<br />{bedrijf.adres[1]}</address></dd></div>
+      <div class="grid gap-1 border-b border-lijn py-4 sm:grid-cols-[8rem_1fr]"><dt class="text-steen">Volg ons</dt><dd class="flex flex-wrap gap-x-5">{sociaal.map((s) => <a href={s.href} class="tekstlink" rel="noopener" target="_blank">{s.naam}</a>)}</dd></div>
+      <div class="grid gap-1 border-b border-lijn py-4 sm:grid-cols-[8rem_1fr]"><dt class="text-steen">KvK</dt><dd class="num font-maat">{bedrijf.kvk}</dd></div>
+      <div class="grid gap-1 border-b border-lijn py-4 sm:grid-cols-[8rem_1fr]"><dt class="text-steen">Bereikbaar</dt><dd class="text-zacht">Bel of mail gerust. Zitten we op een dak, dan bellen we u zo snel mogelijk terug.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap border-t border-lijn py-14 lg:py-20">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Waar we werken</h2>
+      <p class="max-w-[52ch] text-zacht">Vanuit 's-Hertogenbosch, binnen ongeveer 100 km. Dat is heel Noord-Brabant, en verder Gelderland, Utrecht, Zeeland, het noorden van Limburg en een deel van Zuid- en Noord-Holland.</p>
+    </div>
+  </section>
+
+  <Faq vragen={[
+    { v: 'Wat kost bliksembeveiliging?', a: 'Dat verschilt sterk per gebouw. Vaak kost niet het materiaal het meest, maar het bereiken van het dak: met een steiger, hoogwerker of touwtechniek. Daarom rekenen we dat vooraf uit en zetten we het apart in de offerte. Zo ziet u waar het geld heen gaat. We proberen altijd een eerlijke prijs te rekenen.' },
+    { v: 'Hoe snel krijg ik antwoord?', a: 'Zo snel mogelijk. Zitten we op een dak, dan reageren we als we weer beneden zijn. Heeft u haast? Bel dan 073 - 208 91 94.' },
+  ]} />
+</Base>

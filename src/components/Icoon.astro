@@ -1,0 +1,13 @@
+---
+/* Eén kleine lijn-iconenset, geen emoji. */
+interface Props { naam: 'telefoon' | 'chevron' | 'pijl-links' | 'pijl-rechts' | 'neer' | 'sluit'; class?: string }
+const { naam, class: cls = 'size-5' } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {naam === 'telefoon' && <path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" />}
+  {naam === 'chevron' && <path d="m9 6 6 6-6 6" />}
+  {naam === 'pijl-links' && <path d="M19 12H5m6-6-6 6 6 6" />}
+  {naam === 'pijl-rechts' && <path d="M5 12h14m-6-6 6 6-6 6" />}
+  {naam === 'neer' && <path d="m6 9 6 6 6-6" />}
+  {naam === 'sluit' && <path d="M6 6l12 12M18 6 6 18" />}
+</svg>

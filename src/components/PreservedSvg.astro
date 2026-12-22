@@ -1,0 +1,22 @@
+---
+/**
+ * Embedt een bewaarde SVG uit src/assets/preserved/ INLINE en byte-voor-byte
+ * ongewijzigd (?raw), zodat de CSS-classes en de animatie uit animations.css
+ * blijven werken. Nooit vervangen door <img> of een geoptimaliseerde versie.
+ * Controle: npm run check:svg
+ */
+const bestanden = import.meta.glob('../assets/preserved/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+interface Props {
+  naam: 'index-1' | 'klassen-1' | 'rijksmonumenten-1' | 'inspectie-1' | 'aanleg-1' | 'rieten-kap-1' | 'zonnepanelen-1';
+  class?: string;
+  /** Pauzeer de lijnanimatie tot de tekening in beeld komt. */
+  scroll?: boolean;
+}
+const { naam, class: cls = '', scroll = true } = Astro.props;
+const svg = bestanden[`../assets/preserved/${naam}.svg`];
+if (!svg) throw new Error(`Bewaarde SVG niet gevonden: ${naam}`);
+---
+<div class:list={['bewaard', cls]} data-bewaard={naam} data-teken={scroll ? '' : undefined}>
+  <Fragment set:html={svg} />
+</div>

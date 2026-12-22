@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Tekening from '../components/Tekening.astro';
+import Lijst from '../components/Lijst.astro';
+import Afsluiter from '../components/Afsluiter.astro';
+import lantaarn from '../assets/fotos/06-torenlantaarn-koperen-leiding-a.jpg';
+
+const stappen = [
+  ['Opname', 'We komen langs en bekijken het gebouw. Ligt er al een installatie, dan meten we die door.'],
+  ['Uitgangspunten', 'We bepalen welk beschermingsniveau nodig is. Zo nodig rekenen we dat uit met een risicoanalyse.'],
+  ['Ontwerp en offerte', 'U krijgt een tekening met de route van de leidingen. In de offerte staat wat er wel en niet in zit. De offerte is 90 dagen geldig.'],
+  ['Uitvoering', 'In overleg met u, of in het tempo van de bouw.'],
+  ['Oplevering', 'U krijgt een bijgewerkte tekening en een rapport met de gemeten waarden van de aarding.'],
+  ['Daarna', 'We keuren de installatie op vaste momenten. U krijgt vanzelf bericht als de volgende keuring nodig is.'],
+] as [string, string][];
+---
+<Base titel="Bliksembeveiliging aanleggen en herstellen" beschrijving="Nieuwe bliksembeveiliging, vervanging of uitbreiding: van tekening tot oplevering, met één aanspreekpunt.">
+  <PaginaKop kruimel={[['Wat we doen'], ['Aanleg en herstel']]} titel="Aanleg en herstel" intro="Een nieuwe installatie, een oude vervangen of een bestaande uitbreiden. U heeft met één persoon te maken: van de eerste opname tot de keuring jaren later." beeld={lantaarn} alt="Koperen leiding langs de kolommen van een torenlantaarn" />
+
+  <section class="wrap grid gap-12 border-t border-lijn py-14 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-16 lg:py-20">
+    <div class="flex flex-col gap-5">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat we aanleggen</h2>
+      <Lijst items={[
+        'Staven en leidingen op het dak die de bliksem opvangen. Waar ze komen, bepalen we met een vast raster of met de rollende bol. Dat hangt af van de vorm van het gebouw.',
+        'Leidingen van koper of aluminium, strak en netjes gemonteerd.',
+        'Opvangstaven bij ventilatoren, lichtkoepels, schoorstenen en andere installaties op het dak.',
+        'Bij oplevering: een bijgewerkte tekening en een rapport met de meetwaarden.',
+      ]} />
+      <p class="max-w-[60ch] text-zacht">Wie het ontwerp maakte, weet bij de keuring waar hij moet kijken. Daarom doen we het liefst alles zelf: ontwerp, aanleg en keuring.</p>
+    </div>
+    <Tekening naam="klassen-1" bijschrift="De rollende bol: overal waar de bol het gebouw raakt, komt beveiliging. Tekening van de huidige site, ongewijzigd." />
+  </section>
+
+  <section class="border-y border-lijn bg-diep py-14 lg:py-20">
+    <div class="wrap">
+      <h2 class="mb-8 text-[1.75rem] md:text-[2.125rem]">Zo verloopt een opdracht</h2>
+      <Lijst items={stappen} class="md:columns-2 md:gap-12 [&>li]:break-inside-avoid" />
+    </div>
+  </section>
+
+  <section class="wrap grid gap-8 py-14 md:grid-cols-2 lg:py-20">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Ligt er al een installatie?</h2>
+      <p class="max-w-[52ch] text-zacht">Dan keuren we die volgens de norm die gold toen hij werd aangelegd. Een oude installatie hoeft dus niet zomaar vervangen te worden. Wilt u wel naar de huidige norm? Dan rekenen we uit wat dat betekent en wat het kost.</p>
+      <a href="/normen/" class="tekstlink self-start">Meer over de oude en de nieuwe norm</a>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Garantie en kosten</h2>
+      <p class="max-w-[52ch] text-zacht">De garantie hangt af van de materialen. Wat voor u geldt, staat in de offerte. Vaak kost het bereiken van het dak het meest, met een steiger, hoogwerker of touwtechniek. Dat zetten we apart in de offerte, zodat u ziet waar het geld heen gaat. We proberen altijd een eerlijke prijs te rekenen.</p>
+    </div>
+  </section>
+
+  <Afsluiter kop="Begint u met een keuring van wat er nu ligt?" />
+</Base>

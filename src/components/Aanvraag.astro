@@ -1,0 +1,153 @@
+---
+import { bedrijf, aanvraagMail } from '../data/site';
+const gebouwtypen = ['Kerk of kapel', 'Toren', 'Kasteel', 'Ander monument', 'Woning met rieten kap', 'Andere woning', 'Bedrijf of industrie', 'Agrarisch'];
+const laatste = ['Weet ik niet', 'Minder dan 2 jaar geleden', '2 tot 4 jaar geleden', 'Langer dan 4 jaar geleden', 'Nooit gekeurd'];
+const veld = 'block w-full min-h-12 rounded-md border border-[#8a8170] bg-white px-3.5 py-2.5 text-base text-inkt placeholder:text-[#6b6455] focus:border-inkt focus:outline-2 focus:outline-offset-1 focus:outline-inkt';
+const label = 'mb-1.5 block font-semibold';
+---
+<!-- Aanvraagformulier: één pagina, drie groepen, "weet ik niet" waar het kan. -->
+<section id="aanvraag" data-verberg-balk class="wrap scroll-mt-20 py-14 lg:py-20">
+  <div class="op-papier -mx-5 bg-papier px-5 py-10 text-inkt md:mx-0 md:rounded-xl md:px-10 lg:grid lg:grid-cols-[18rem_1fr] lg:gap-12 lg:px-12 lg:py-12">
+    <div class="mb-8 flex flex-col gap-3 lg:mb-0">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Plan een keuring</h2>
+      <p class="text-inkt-zacht">Velden met * zijn verplicht. Weet u iets niet? Kies dan "weet ik niet".</p>
+      <p class="text-inkt-zacht">Liever bellen? <a href={bedrijf.tel} class="num font-semibold text-inkt underline">{bedrijf.telefoon}</a></p>
+    </div>
+
+    <div>
+      <form class="flex flex-col gap-8" data-aanvraag novalidate action="/keuring-aanvraag.php" method="post" enctype="multipart/form-data">
+        <!-- Tegen spam: verborgen veld (moet leeg blijven) en starttijd. -->
+        <div class="hidden" aria-hidden="true"><label>Website <input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+        <input type="hidden" name="t" value="" data-start />
+        <fieldset class="flex flex-col gap-5">
+          <legend class="mb-4 font-kop text-xl"><span class="num font-maat text-base font-semibold text-inkt-zacht">1.</span> Het gebouw</legend>
+          <div>
+            <label for="adres" class={label}>Adres *</label>
+            <input id="adres" name="adres" required autocomplete="street-address" class={veld} placeholder="Straat, huisnummer, plaats" />
+          </div>
+          <div>
+            <label for="gebouwtype" class={label}>Gebouwtype *</label>
+            <select id="gebouwtype" name="gebouwtype" required class={veld}>
+              <option value="">Kies een type</option>
+              {gebouwtypen.map((t) => <option>{t}</option>)}
+            </select>
+          </div>
+          <fieldset>
+            <legend class={label}>Zonnepanelen op het dak? <span class="font-normal text-inkt-zacht">(optioneel)</span></legend>
+            <div class="flex flex-wrap gap-2">
+              {['Nee', 'Ja', 'Weet ik niet'].map((o) => (
+                <label class="flex min-h-12 cursor-pointer items-center gap-2 rounded-md border border-[#8a8170] bg-white px-4 has-checked:border-inkt has-checked:outline-2 has-checked:outline-inkt">
+                  <input type="radio" name="zonnepanelen" value={o} class="size-5 accent-inkt" />{o}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <fieldset class="flex flex-col gap-5 border-t border-[#cfc6b4] pt-8">
+          <legend class="float-left mb-4 w-full font-kop text-xl"><span class="num font-maat text-base font-semibold text-inkt-zacht">2.</span> De installatie</legend>
+          <div class="clear-left">
+            <label for="laatste" class={label}>Laatste keuring <span class="font-normal text-inkt-zacht">(optioneel)</span></label>
+            <select id="laatste" name="laatste_keuring" class={veld}>
+              {laatste.map((t) => <option>{t}</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="rapport" class={label}>Vorig rapport <span class="font-normal text-inkt-zacht">(optioneel, pdf of foto)</span></label>
+            <input id="rapport" name="rapport" type="file" accept=".pdf,image/*" class="block w-full text-base file:mr-3 file:min-h-12 file:rounded-md file:border file:border-inkt file:bg-transparent file:px-4 file:font-semibold file:text-inkt" />
+          </div>
+          <div>
+            <label for="fotos" class={label}>Foto's van het dak <span class="font-normal text-inkt-zacht">(optioneel)</span></label>
+            <input id="fotos" name="fotos" type="file" accept="image/*" multiple class="block w-full text-base file:mr-3 file:min-h-12 file:rounded-md file:border file:border-inkt file:bg-transparent file:px-4 file:font-semibold file:text-inkt" />
+            <p class="mt-1.5 text-sm text-inkt-zacht">Op een telefoon kunt u direct de camera openen.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="flex flex-col gap-5 border-t border-[#cfc6b4] pt-8">
+          <legend class="float-left mb-4 w-full font-kop text-xl"><span class="num font-maat text-base font-semibold text-inkt-zacht">3.</span> Contact</legend>
+          <div class="clear-left grid gap-5 md:grid-cols-2">
+            <div class="md:col-span-2">
+              <label for="naam" class={label}>Naam of organisatie *</label>
+              <input id="naam" name="naam" required autocomplete="name" class={veld} />
+            </div>
+            <div>
+              <label for="email" class={label}>E-mail *</label>
+              <input id="email" name="email" type="email" inputmode="email" required autocomplete="email" class={veld} />
+            </div>
+            <div>
+              <label for="telefoon" class={label}>Telefoon <span class="font-normal text-inkt-zacht">(optioneel)</span></label>
+              <input id="telefoon" name="telefoon" type="tel" inputmode="tel" autocomplete="tel" class={veld} />
+            </div>
+          </div>
+          <label class="flex min-h-12 cursor-pointer items-center gap-3">
+            <input type="checkbox" name="terugbellen" class="size-5 accent-inkt" /> Bel mij liever terug
+          </label>
+        </fieldset>
+
+        <div class="flex flex-col gap-4 border-t border-[#cfc6b4] pt-8">
+          <p class="hidden rounded-md border border-[#9b2c1f] bg-[#fbeae6] p-3 text-[#7a1f14]" role="alert" data-fout>Vul de velden met * in.</p>
+          <p class="hidden rounded-md border border-[#9b2c1f] bg-[#fbeae6] p-3 text-[#7a1f14]" role="alert" tabindex="-1" data-verzendfout></p>
+          <button type="submit" class="knop w-full md:w-auto md:self-start" data-knop>Verstuur aanvraag</button>
+          <p class="text-sm text-inkt-zacht">Uw aanvraag gaat naar {aanvraagMail}. Foto's en pdf, samen maximaal 20 MB.</p>
+        </div>
+      </form>
+
+      <div class="hidden flex-col gap-4" data-bevestiging tabindex="-1">
+        <p class="eyebrow !text-inkt-zacht"><span>Bevestiging</span></p>
+        <h3 class="text-[1.75rem]">Bedankt, uw aanvraag is binnen.</h3>
+        <p class="text-inkt-zacht">Wij bekijken uw gegevens en foto's en nemen zo snel mogelijk contact op. Spoed? Bel <a href={bedrijf.tel} class="num font-semibold text-inkt underline">{bedrijf.telefoon}</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Verstuurt naar /keuring-aanvraag.php (PHP op Strato; aanvraag.php is het bestaande script van de huidige site en blijft ongemoeid). Op previews (Netlify, claude.ai) bestaat dat script niet:
+  // daar tonen we alleen de bevestiging, met de melding dat er niets is verstuurd.
+  const form = document.querySelector<HTMLFormElement>('[data-aanvraag]');
+  const bevestiging = document.querySelector<HTMLElement>('[data-bevestiging]');
+  const fout = document.querySelector<HTMLElement>('[data-fout]');
+  const verzendfout = document.querySelector<HTMLElement>('[data-verzendfout]');
+  const knop = document.querySelector<HTMLButtonElement>('[data-knop]');
+  const start = form?.querySelector<HTMLInputElement>('[data-start]');
+  if (start) start.value = String(Date.now());
+  const live = /(^|\.)debruijntechniek\.nl$/.test(location.hostname);
+
+  function toonBevestiging(preview = false) {
+    if (!form || !bevestiging) return;
+    form.classList.add('hidden');
+    bevestiging.classList.remove('hidden');
+    bevestiging.classList.add('flex');
+    if (preview) bevestiging.insertAdjacentHTML('beforeend', '<p class="ontbreekt"><strong>PREVIEW:</strong> er is niets verstuurd. Dat werkt pas op de live site.</p>');
+    bevestiging.focus();
+  }
+  if (new URLSearchParams(location.search).get('aanvraag') === 'verzonden') toonBevestiging();
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    verzendfout?.classList.add('hidden');
+    if (!form.checkValidity()) {
+      fout?.classList.remove('hidden');
+      const eerste = form.querySelector<HTMLElement>(':invalid');
+      eerste?.focus();
+      form.querySelectorAll<HTMLInputElement>('[required]').forEach((v) => v.setAttribute('aria-invalid', String(!v.checkValidity())));
+      return;
+    }
+    fout?.classList.add('hidden');
+    if (!live) return toonBevestiging(true);
+    if (knop) { knop.disabled = true; knop.textContent = 'Bezig met versturen…'; }
+    try {
+      const antwoord = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const data = await antwoord.json().catch(() => ({ ok: false, melding: '' }));
+      if (antwoord.ok && data.ok) return toonBevestiging();
+      throw new Error(data.melding || 'Versturen lukte niet.');
+    } catch (err) {
+      if (verzendfout) {
+        verzendfout.textContent = (err instanceof Error ? err.message : 'Versturen lukte niet.') + ' Bel ons gerust, of probeer het zonder foto\'s.';
+        verzendfout.classList.remove('hidden');
+        verzendfout.focus?.();
+      }
+      if (knop) { knop.disabled = false; knop.textContent = 'Verstuur aanvraag'; }
+    }
+  });
+</script>

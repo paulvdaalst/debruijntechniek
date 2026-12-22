@@ -1,0 +1,43 @@
+/* ==========================================================================
+   animations.css — BEWAARD uit de huidige site
+   --------------------------------------------------------------------------
+   Herkomst: stijl.css van debruijntechniek.nl, opgehaald 15-12-2026
+   (regels 78-89 en 227-232). De SVG's in src/assets/preserved/ hebben geen
+   eigen opmaak: kleur, lijndikte, font en de animatie komen uit deze classes.
+   Niet hernoemen, niet samenvoegen, niet "opschonen".
+
+   Enige inhoudelijke wijziging t.o.v. de bron: geen. De waarde van --flits
+   (gebruikt door .haan) is in global.css gezet op het logogeel #FAC02E
+   (besluit Paul, 15-12-2026). --kop wijst naar Archivo, zoals op de huidige
+   site (besluit: SVG-labels blijven Archivo).
+   ========================================================================== */
+
+.o{fill:none;stroke:#8d8371;stroke-width:1.4}
+.v{fill:#242c31;stroke:#8d8371;stroke-width:1.4}
+.m{stroke:#5f5849;stroke-width:.75;stroke-dasharray:3 4;fill:none}
+.p{fill:#9a9180;font-family:var(--kop);font-size:9px}
+.l{fill:none;stroke:var(--koperop);stroke-width:2.6;stroke-linecap:round;
+  stroke-linejoin:round;stroke-dasharray:640;stroke-dashoffset:640;
+  animation:trek 2.4s cubic-bezier(.4,0,.2,1) .3s forwards}
+.haan{fill:var(--flits)}
+@keyframes trek{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+  .l{animation:none;stroke-dashoffset:0}}
+
+.bol{fill:none;stroke:var(--zand);stroke-width:1.6}
+.bol.stip{stroke-dasharray:6 5}
+.pt{fill:var(--zand)}
+.vlak{fill:#242c31;stroke:#8d8371;stroke-width:1.4}
+.dun{fill:none;stroke:#8d8371;stroke-width:1}
+.pijl{stroke:#9a9180;stroke-width:.9;fill:none}
+
+/* ==========================================================================
+   TOEGEVOEGD (nieuw, 15-12-2026): scroll-trigger
+   --------------------------------------------------------------------------
+   De huidige site start de animatie bij het laden. Tekeningen onder de vouw
+   zijn dan al klaar voordat iemand ze ziet. Deze hook pauzeert de bestaande
+   animatie zolang de tekening buiten beeld is; src/scripts/teken.ts haalt
+   .teken-wacht weg zodra hij in beeld komt. Zonder JavaScript staat de class
+   er niet en gedraagt alles zich als op de huidige site.
+   ========================================================================== */
+.teken-wacht .l{animation-play-state:paused}

@@ -1,0 +1,31 @@
+<svg class="tekening" viewBox="0 0 320 330" role="img"
+  aria-label="Plattegrond van een plat dak met de vermazing van de vanginrichting, afleiders op de hoeken en een opvanger bij een dakinstallatie.">
+  <rect class="v" x="34" y="52" width="252" height="212"/>
+
+  <!-- vermazing -->
+  <g class="l">
+    <path d="M97 52 L97 264"/><path d="M160 52 L160 264"/><path d="M223 52 L223 264"/>
+    <path d="M34 123 L286 123"/><path d="M34 193 L286 193"/>
+    <path d="M34 52 L286 52 L286 264 L34 264 Z"/>
+  </g>
+
+  <!-- afleiders -->
+  <circle class="pt" cx="34" cy="52" r="5"/><circle class="pt" cx="286" cy="52" r="5"/>
+  <circle class="pt" cx="34" cy="264" r="5"/><circle class="pt" cx="286" cy="264" r="5"/>
+  <circle class="pt" cx="160" cy="52" r="5"/><circle class="pt" cx="160" cy="264" r="5"/>
+
+  <!-- dakinstallatie met opvanger -->
+  <rect class="vlak" x="188" y="140" width="52" height="38"/>
+  <circle class="pt" cx="245" cy="134" r="4"/>
+  <path class="l" d="M245 134 L245 159 L240 159"/>
+
+  <!-- maatvoering -->
+  <g class="pijl">
+    <line x1="97" y1="34" x2="160" y2="34"/>
+    <line x1="97" y1="29" x2="97" y2="39"/>
+    <line x1="160" y1="29" x2="160" y2="39"/>
+  </g>
+  <text class="p" x="104" y="26">maas 15 m</text>
+  <text class="p" x="34" y="292">afleider op elke hoek</text>
+  <text class="p" x="34" y="308">opvanger bij elke dakinstallatie</text>
+</svg>

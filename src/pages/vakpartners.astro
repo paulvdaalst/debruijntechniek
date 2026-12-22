@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Afsluiter from '../components/Afsluiter.astro';
+import Icoon from '../components/Icoon.astro';
+import { bedrijf, email } from '../data/site';
+import leien from '../assets/fotos/01-leien-dak-afleider-in-kilgoot.jpg';
+
+const partners = [
+  { kop: 'Restauratiearchitect', tekst: 'Wij leveren de tekening met de route van de leidingen voor de vergunning en de monumentencommissie. Zo weet u vooraf wat er zichtbaar wordt.' },
+  { kop: 'Rietdekker', tekst: 'Wij maken de tekening, u weet hoe het dak wordt opgebouwd. Samen bepalen we waar de bevestigingen komen, voordat het riet erop gaat.', link: { href: '/woningen/', tekst: 'Over bliksembeveiliging op riet' } },
+  { kop: 'Installateur van zonnepanelen', tekst: 'We kijken mee voordat de panelen gelegd worden: waar ze kunnen liggen, op welke afstand en wie wat aanlegt. Ook als we de panelen niet zelf leggen.', link: { href: '/zonnepanelen/', tekst: 'Over zonnepanelen en bliksembeveiliging' } },
+  { kop: 'Aannemer en restauratiebedrijf', tekst: 'Wij werken in het tempo van de bouw of de restauratie. Staat de steiger er al, dan is dat het beste moment om de beveiliging aan te leggen.' },
+];
+---
+<Base titel="Voor vakpartners: architect, rietdekker, installateur" beschrijving="Werkt u aan een monument, een rieten kap of een dak met zonnepanelen? Zo werken we samen met architecten, rietdekkers, installateurs en aannemers.">
+  <PaginaKop kruimel={[['Meer'], ['Voor vakpartners']]} titel="Samenwerken aan hetzelfde gebouw" intro="Bent u architect, rietdekker, installateur of aannemer? Dan komen we elkaar tegen op hetzelfde dak. Zo stemmen we af, zodat de bliksembeveiliging past in uw plan." beeld={leien} alt="Leien dak met siertorentjes. De bliksemleiding loopt mee in de goot tussen twee dakvlakken." actie={false} />
+
+  <section class="wrap border-t border-lijn py-14 lg:py-20">
+    <h2 class="mb-6 text-[1.75rem] md:text-[2.125rem]">Wat we voor u doen</h2>
+    <ul class="grid md:grid-cols-2">
+      {partners.map((p, i) => (
+        <li class:list={['flex flex-col gap-3 border-b border-lijn py-6', i % 2 === 0 ? 'md:border-r md:pr-8' : 'md:pl-8']}>
+          <h3 class="text-2xl">{p.kop}</h3>
+          <p class="text-zacht">{p.tekst}</p>
+          {p.link && <a href={p.link.href} class="tekstlink self-start">{p.link.tekst}</a>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap py-6">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Direct overleggen</h2>
+      <p class="max-w-[52ch] text-zacht">Bel of mail Martijn de Bruijn. Stuur gerust tekeningen of foto's mee.</p>
+      <div class="flex flex-col gap-2">
+        <a href={bedrijf.tel} class="tekstlink num self-start">{bedrijf.telefoon}</a>
+        <a href={`mailto:${email}`} class="tekstlink self-start">{email}</a>
+      </div>
+    </div>
+  </section>
+
+  <Afsluiter kop="Een gebouw dat nu gekeurd moet worden?" />
+</Base>

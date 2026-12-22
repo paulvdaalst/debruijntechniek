@@ -1,0 +1,12 @@
+---
+/* Bewaarde tekening (src/assets/preserved/) in een kader met bijschrift. 320 px viewBox: vanaf 427 px breed zijn de labels ≥ 12 px. */
+import PreservedSvg from './PreservedSvg.astro';
+interface Props { naam: 'klassen-1' | 'rijksmonumenten-1' | 'inspectie-1' | 'aanleg-1' | 'rieten-kap-1' | 'zonnepanelen-1'; bijschrift: string }
+const { naam, bijschrift } = Astro.props;
+---
+<figure class="-mx-5 md:mx-0">
+  <div class="tekening-vak rounded-none border-x-0 py-4 pr-3 md:max-w-[30rem] md:rounded-lg md:border-x md:px-4">
+    <PreservedSvg naam={naam} />
+  </div>
+  <figcaption class="mt-2 px-5 text-sm text-steen md:px-0">{bijschrift}</figcaption>
+</figure>

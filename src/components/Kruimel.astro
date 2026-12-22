@@ -1,0 +1,10 @@
+---
+interface Props { pad: [string, string?][] }
+const { pad } = Astro.props;
+---
+<nav aria-label="Kruimelpad" class="text-sm text-steen">
+  <a href="/" class="hover:text-kalk">Home</a>
+  {pad.map(([t, href], i) => (
+    <Fragment><span aria-hidden="true"> › </span>{i === pad.length - 1 ? <span class="text-kalk">{t}</span> : href ? <a href={href} class="hover:text-kalk">{t}</a> : t}</Fragment>
+  ))}
+</nav>

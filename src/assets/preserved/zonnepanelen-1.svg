@@ -1,0 +1,46 @@
+<svg class="tekening" viewBox="0 0 320 340" role="img"
+  aria-label="Doorsnede van een dak met zonnepanelen naast een vangstaaf, met de scheidingsafstand tussen beide aangegeven.">
+  <!-- gebouw -->
+  <rect class="v" x="20" y="196" width="280" height="66"/>
+  <line class="o" x1="20" y1="196" x2="300" y2="196"/>
+
+  <!-- maaiveld -->
+  <line class="m" style="stroke-dasharray:none" x1="0" y1="262" x2="320" y2="262"/>
+  <g class="m">
+    <line x1="8" y1="262" x2="2" y2="273"/><line x1="38" y1="262" x2="32" y2="273"/>
+    <line x1="128" y1="262" x2="122" y2="273"/><line x1="168" y1="262" x2="162" y2="273"/>
+    <line x1="208" y1="262" x2="202" y2="273"/><line x1="248" y1="262" x2="242" y2="273"/>
+    <line x1="288" y1="262" x2="282" y2="273"/>
+  </g>
+
+  <!-- vangstaaf met beschermde zone -->
+  <path class="l" d="M74 196 L74 86"/>
+  <path class="l" d="M70 86 L74 74 L78 86 z"/>
+  <path class="bol stip" d="M74 86 L232 196"/>
+  <text class="p" x="158" y="112">beschermde zone</text>
+
+  <!-- panelen -->
+  <g class="vlak">
+    <path d="M136 196 L182 196 L172 160 L126 160 z"/>
+    <path d="M190 196 L236 196 L226 160 L180 160 z"/>
+  </g>
+  <g class="dun">
+    <path d="M149 196 L139 160"/><path d="M203 196 L193 160"/>
+  </g>
+
+  <!-- scheidingsafstand -->
+  <g class="pijl">
+    <line x1="74" y1="142" x2="126" y2="142"/>
+    <path d="M74 142 l9 -4 v8 z" fill="#9a9180" stroke="none"/>
+    <path d="M126 142 l-9 -4 v8 z" fill="#9a9180" stroke="none"/>
+  </g>
+  <text class="p" x="96" y="135">s</text>
+
+  <!-- leiding naar aarde -->
+  <path class="l" d="M74 196 L74 262 L74 308"/>
+  <line class="l" x1="65" y1="276" x2="83" y2="276"/>
+  <line class="l" x1="68" y1="290" x2="80" y2="290"/>
+  <line class="l" x1="71" y1="302" x2="77" y2="302"/>
+
+  <text class="p" x="20" y="328">s = scheidingsafstand tussen vangstaaf en paneel</text>
+</svg>

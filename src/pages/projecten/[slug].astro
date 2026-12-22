@@ -1,0 +1,103 @@
+---
+/* Case-pagina per project: eigen film groot bovenaan, daarna opgave, aanpak, beelden en resultaat. */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Kruimel from '../../components/Kruimel.astro';
+import VideoSpeler from '../../components/VideoSpeler.astro';
+import Afsluiter from '../../components/Afsluiter.astro';
+import Icoon from '../../components/Icoon.astro';
+import { projecten, type Project } from '../../data/projecten';
+
+export function getStaticPaths() {
+  return projecten.map((p, i) => ({ params: { slug: p.slug }, props: { p, volgende: projecten[(i + 1) % projecten.length] } }));
+}
+const { p, volgende } = Astro.props as { p: Project; volgende: Project };
+const staand = p.video?.staand;
+const alleGegevens: [string, string | null][] = [
+  ['Gebouw', p.type],
+  ['Plaats', p.plaats || null],
+  ['Werk', p.werk],
+  ['Beschermingsklasse', p.klasse ? `Klasse ${p.klasse}` : null],
+];
+const gegevens = alleGegevens.filter((g): g is [string, string] => g[1] !== null);
+// Klantnamen, reviews en projectgegevens die nog ontbreken laten we weg (Paul, 22-12-2026).
+---
+<Base titel={`${p.titel}: bliksembeveiliging`} beschrijving={p.tekst}>
+
+  <!-- 1. Hero: de eigen film van het project (Paul, 18-12-2026) -->
+  <section data-hero class:list={['wrap pt-6 pb-10 lg:pb-14', staand && 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-center md:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16']}>
+    <div class="flex flex-col gap-4 pb-6 md:gap-5">
+      <Kruimel pad={[['Ons werk', '/projecten/'], [p.titel]]} />
+      <p class="eyebrow"><span>{p.type}{p.plaats && ` · ${p.plaats}`}</span></p>
+      <h1 class="text-[2.125rem] leading-[1.06] md:text-5xl lg:text-[3.5rem]">{p.titel}</h1>
+      <p class:list={['max-w-[52ch] text-[1.0625rem] text-zacht md:text-lg', !staand && 'lg:max-w-[60ch]']}>{p.tekst}</p>
+    </div>
+    {p.video ? (
+      <VideoSpeler {...p.video} />
+    ) : (
+      <Image src={p.beeld} alt={p.alt} widths={[640, 1024, 1600]} sizes="(min-width: 1280px) 1200px, 100vw" class="aspect-video w-full rounded-lg object-cover" style={`object-position:${p.positie}`} loading="eager" />
+    )}
+  </section>
+
+  <!-- 2. Kerngegevens -->
+  <section aria-label="Kerngegevens" class="wrap">
+    <dl class="flex flex-wrap border-y border-lijn">
+      {gegevens.map(([k, v]) => (
+        <div class="flex min-w-[50%] flex-1 flex-col gap-1 border-lijn p-4 md:min-w-0 md:border-r md:last:border-r-0 lg:px-6">
+          <dt class="text-sm text-steen">{k}</dt>
+          <dd class="font-semibold">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- 3. De opgave en de aanpak -->
+  <section class:list={['wrap grid gap-12 py-14 lg:gap-16 lg:py-20', p.aanpak && 'md:grid-cols-2']}>
+    <div class="flex flex-col gap-4">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">De opgave</h2>
+      {p.opgave.map((t) => <p class="max-w-[60ch] text-zacht md:text-lg">{t}</p>)}
+    </div>
+    {p.aanpak && (
+    <div class="flex flex-col gap-4">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat we deden</h2>
+      {
+        <ol class="border-t border-lijn">
+          {p.aanpak.map((a, i) => (
+            <li class="grid grid-cols-[2.25rem_1fr] gap-2 border-b border-lijn py-3.5">
+              <span class="num font-maat font-semibold text-zand">{String(i + 1).padStart(2, '0')}</span><span>{a}</span>
+            </li>
+          ))}
+        </ol>
+      }
+    </div>
+    )}
+  </section>
+
+  <!-- 4. Beelden uit de film -->
+  {p.stills && (
+    <section class="wrap border-t border-lijn py-14 lg:py-20">
+      <h2 class="mb-6 text-[1.75rem] md:text-[2.125rem]">Beelden uit de film</h2>
+      <ul class="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-4">
+        {p.stills.map((s, i) => (
+          <li class:list={[i === 0 && 'col-span-2 md:col-span-1']}>
+            <Image src={s.beeld} alt={s.alt} widths={[400, 640, 900]} sizes="(min-width: 768px) 33vw, 100vw" class="aspect-[4/3] w-full rounded-md object-cover" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <!-- 6. Volgend project -->
+  <section class="wrap border-t border-lijn py-10">
+    <a href={`/projecten/${volgende.slug}/`} class="group flex items-center gap-4 no-underline md:gap-6">
+      <Image src={volgende.beeld} alt="" widths={[240, 480]} sizes="160px" class="h-20 w-28 shrink-0 rounded-md object-cover md:h-28 md:w-40" style={`object-position:${volgende.positie}`} />
+      <span class="flex flex-1 flex-col gap-1">
+        <span class="text-sm text-steen">Volgend project</span>
+        <strong class="font-kop text-xl font-normal md:text-[1.75rem]">{volgende.titel}</strong>
+      </span>
+      <Icoon naam="chevron" class="size-6 shrink-0 text-steen transition-transform group-hover:translate-x-1" />
+    </a>
+  </section>
+
+  <Afsluiter kop="Een monument dat beveiligd moet worden?" />
+</Base>

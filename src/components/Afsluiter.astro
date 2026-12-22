@@ -1,0 +1,8 @@
+---
+interface Props { kop: string }
+const { kop } = Astro.props;
+---
+<section class="wrap flex flex-col gap-6 border-t border-lijn pt-14 md:flex-row md:items-center md:justify-between">
+  <h2 class="max-w-[24ch] text-[1.625rem] md:text-3xl">{kop}</h2>
+  <a href="/keuring/#aanvraag" class="knop self-start md:self-auto">Plan een keuring</a>
+</section>

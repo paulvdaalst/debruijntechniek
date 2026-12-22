@@ -1,0 +1,49 @@
+<svg class="tekening" viewBox="0 0 320 350" role="img"
+  aria-label="Doorsnede van een gebouw met rieten kap: de vanggeleiding ligt vrij boven het riet op afstandhouders en loopt langs de gevel naar de aardelektrode.">
+  <!-- maaiveld -->
+  <line class="m" style="stroke-dasharray:none" x1="0" y1="290" x2="320" y2="290"/>
+  <g class="m">
+    <line x1="8" y1="290" x2="2" y2="301"/><line x1="68" y1="290" x2="62" y2="301"/>
+    <line x1="128" y1="290" x2="122" y2="301"/><line x1="188" y1="290" x2="182" y2="301"/>
+    <line x1="248" y1="290" x2="242" y2="301"/><line x1="308" y1="290" x2="302" y2="301"/>
+  </g>
+
+  <!-- gevel -->
+  <rect class="v" x="62" y="205" width="196" height="85"/>
+  <rect class="o" x="140" y="238" width="40" height="52"/>
+
+  <!-- rieten kap -->
+  <path class="v" d="M40 205 L160 85 L280 205 z"/>
+  <path class="dun" d="M62 196 L160 98 L258 196"/>
+  <text class="p" x="132" y="170">riet</text>
+
+  <!-- vanggeleiding, vrij van de kap op afstandhouders -->
+  <g class="dun">
+    <path d="M80 165 L64 149"/><path d="M120 125 L104 109"/>
+    <path d="M240 165 L256 149"/><path d="M200 125 L216 109"/>
+    <path d="M160 85 L160 63"/>
+  </g>
+  <path class="l" d="M25 190 L160 63 L295 190"/>
+
+  <!-- maatvoering: afstand tot het riet -->
+  <g class="pijl">
+    <path d="M104 109 L120 125"/>
+    <path d="M104 109 l2 9 l7 -6 z" fill="#9a9180" stroke="none"/>
+    <path d="M120 125 l-2 -9 l-7 6 z" fill="#9a9180" stroke="none"/>
+  </g>
+  <line class="m" x1="112" y1="117" x2="66" y2="86"/>
+  <text class="p" x="4" y="82">afstand tot het riet</text>
+  <text class="p" x="196" y="60">vanggeleiding vrij</text>
+  <text class="p" x="196" y="72">van de kap</text>
+
+  <!-- afgaande leiding en aarding -->
+  <path class="l" d="M25 190 L46 208 L46 290 L46 336"/>
+  <line class="l" x1="37" y1="304" x2="55" y2="304"/>
+  <line class="l" x1="40" y1="318" x2="52" y2="318"/>
+  <line class="l" x1="43" y1="330" x2="49" y2="330"/>
+
+  <!-- tweede afleider aan de andere zijde -->
+  <path class="l" d="M295 190 L274 208 L274 290 L274 320"/>
+  <line class="l" x1="266" y1="302" x2="282" y2="302"/>
+  <line class="l" x1="269" y1="314" x2="279" y2="314"/>
+</svg>

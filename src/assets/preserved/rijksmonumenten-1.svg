@@ -1,0 +1,37 @@
+<svg class="tekening" viewBox="0 0 320 430" role="img"
+  aria-label="Tekening van de rollende-bolmethode: een bol van 45 meter raakt de torenspits en de dakrand, en die twee punten hebben een vanginrichting nodig.">
+  <line class="m" style="stroke-dasharray:none" x1="0" y1="370" x2="320" y2="370"/>
+  <g class="m">
+    <line x1="8" y1="370" x2="2" y2="382"/><line x1="38" y1="370" x2="32" y2="382"/>
+    <line x1="68" y1="370" x2="62" y2="382"/><line x1="98" y1="370" x2="92" y2="382"/>
+    <line x1="128" y1="370" x2="122" y2="382"/><line x1="158" y1="370" x2="152" y2="382"/>
+    <line x1="188" y1="370" x2="182" y2="382"/><line x1="218" y1="370" x2="212" y2="382"/>
+    <line x1="248" y1="370" x2="242" y2="382"/><line x1="278" y1="370" x2="272" y2="382"/>
+    <line x1="308" y1="370" x2="302" y2="382"/>
+  </g>
+
+  <!-- de bol raakt de spits en de dakrand: precies daar is vanginrichting nodig -->
+  <circle class="bol" cx="184" cy="125" r="95"/>
+  <line class="m" x1="184" y1="125" x2="279" y2="125"/>
+  <text class="p" x="200" y="118">r = 45 m</text>
+  <text class="p" x="200" y="132">klasse III</text>
+
+  <rect class="v" x="55" y="200" width="70" height="170"/>
+  <line class="o" x1="55" y1="300" x2="125" y2="300"/>
+  <line class="o" x1="55" y1="255" x2="125" y2="255"/>
+  <path class="o" d="M72 248 v-18 a7 7 0 0 1 14 0 v18 z"/>
+  <path class="o" d="M100 248 v-18 a7 7 0 0 1 14 0 v18 z"/>
+  <path class="v" d="M55 200 L125 200 L90 140 z"/>
+  <rect class="v" x="48" y="194" width="84" height="7"/>
+
+  <!-- raakpunten -->
+  <circle class="pt" cx="90" cy="140" r="5"/>
+  <circle class="pt" cx="125" cy="200" r="5"/>
+  <text class="p" x="16" y="136">spits</text>
+  <text class="p" x="6" y="196">dakrand</text>
+
+  <path class="l" d="M90 141 L90 152 L108 176 L125 202 L125 370 L125 412"/>
+  <line class="l" x1="115" y1="384" x2="135" y2="384"/>
+  <line class="l" x1="118" y1="397" x2="132" y2="397"/>
+  <line class="l" x1="121" y1="408" x2="129" y2="408"/>
+</svg>

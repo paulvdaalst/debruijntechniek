@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Tekening from '../components/Tekening.astro';
+import Lijst from '../components/Lijst.astro';
+import Faq from '../components/Faq.astro';
+import Afsluiter from '../components/Afsluiter.astro';
+import platdak from '../assets/fotos/09-plat-dak-zonnepanelen-opvangstaaf.jpg';
+
+const mis = [
+  ['Aangesloten op de verkeerde plek', 'Panelen die zomaar aan de aardleiding van de bliksembeveiliging worden gehangen. Dat beschermt niet, dat haalt de bliksem naar binnen.'],
+  ['Te weinig afstand', 'Liggen de panelen te dicht bij de leidingen, dan kan bij een inslag een vonk overslaan. Die afstand is uit te rekenen, en hoort dus uitgerekend te zijn.'],
+  ['Frames die het niet aankunnen', 'Een montageframe lijkt soms geschikt om bliksemstroom af te voeren. Meestal is het materiaal daar niet geschikt voor.'],
+  ['Panelen over de leiding heen', 'Liggen de panelen over de bestaande installatie, dan werkt die niet meer zoals bedoeld. Soms wordt de kans op schade zelfs groter.'],
+] as [string, string][];
+---
+<Base titel="Bliksembeveiliging bij zonnepanelen" beschrijving="Zonnepanelen gelegd of gepland? Wij kijken of uw bliksembeveiliging nog werkt, ook als we de panelen niet zelf plaatsen.">
+  <PaginaKop kruimel={[['Wat we doen'], ['Zonnepanelen']]} titel="Zonnepanelen op het dak? Laat de bliksembeveiliging meekijken" intro="Hoe meer panelen op een dak, hoe groter de kans dat de bliksem daar inslaat. Toch worden panelen vaak gelegd zonder dat iemand naar de bliksembeveiliging kijkt. Voor eigenaren en installateurs." beeld={platdak} alt="Plat dak met zonnepanelen en een staaf die de bliksem opvangt" />
+
+  <section class="wrap border-t border-lijn py-14 lg:py-20">
+    <h2 class="mb-4 text-[1.75rem] md:text-[2.125rem]">Wat er vaak misgaat</h2>
+    <p class="mb-8 max-w-[62ch] text-zacht md:text-lg">Een inslag laat panelen sneller verouderen, geeft schade en kost daarna opbrengst.</p>
+    <Lijst items={mis} class="md:columns-2 md:gap-12 [&>li]:break-inside-avoid" />
+  </section>
+
+  <section class="border-y border-lijn bg-diep py-14 lg:py-20">
+    <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-16">
+      <div class="flex flex-col gap-5">
+        <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat wel werkt</h2>
+        <Lijst items={[
+          'Bij nieuwbouw: de bliksembeveiliging en de zonnepanelen in één keer ontwerpen. Dat is goedkoper dan achteraf aanpassen.',
+          'Bij een bestaand gebouw: eerst kijken wat er ligt. Pas daarna bepalen waar de panelen kunnen komen.',
+          'Vooraf afspreken wie de bliksembeveiliging aanlegt en wie hem controleert. Dat wordt vaak vergeten.',
+          'Na het leggen opnieuw doormeten. Het dak is veranderd.',
+        ]} />
+        <p class="max-w-[60ch] text-zacht">Bent u installateur en wilt u dit goed regelen voor uw klant? We kijken graag mee, ook als we de panelen niet zelf leggen.</p>
+        <a href="/vakpartners/" class="tekstlink self-start">Voor installateurs en andere vakpartners</a>
+      </div>
+      <Tekening naam="zonnepanelen-1" bijschrift="Doorsnede: zonnepanelen naast een opvangstaaf, met de afstand die ertussen moet blijven. Tekening van de huidige site, ongewijzigd." />
+    </div>
+  </section>
+
+  <Faq vragen={[
+    { v: 'Moet ik iets regelen als er zonnepanelen op mijn dak komen?', a: 'Ja. Panelen vergroten de kans op een inslag. Ze kunnen een bestaande installatie ook onbruikbaar maken, bijvoorbeeld als ze eroverheen liggen of te dicht bij de leidingen. Laat het bekijken voordat de panelen gelegd worden. Achteraf aanpassen is duurder.' },
+    { v: 'Mijn panelen liggen er al. Wat nu?', a: 'Laat de installatie keuren. We meten door en kijken of de panelen op de goede afstand liggen. Is iets niet in orde, dan hoort u wat er nodig is.' },
+  ]} />
+
+  <Afsluiter kop="Panelen gelegd? Laat de installatie opnieuw keuren." />
+</Base>

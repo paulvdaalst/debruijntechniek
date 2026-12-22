@@ -1,0 +1,23 @@
+---
+/* Veelgestelde vragen op het papierkleurige leesvlak. Antwoord null = nog aan te leveren door de eigenaar. */
+interface Props { vragen: { v: string; a: string | null; ontbreekt?: string }[]; kop?: string }
+const { vragen, kop = 'Veelgestelde vragen' } = Astro.props;
+---
+<section class="wrap py-14 lg:py-20">
+  <div class="op-papier -mx-5 bg-papier px-5 py-10 text-inkt md:mx-0 md:rounded-xl md:px-10 lg:grid lg:grid-cols-[18rem_1fr] lg:gap-12 lg:px-12 lg:py-12">
+    <h2 class="mb-6 text-[1.75rem] md:text-[2.125rem] lg:mb-0">{kop}</h2>
+    <div class="border-t border-[#cfc6b4]">
+      {vragen.map((q) => (
+        <details class="group border-b border-[#cfc6b4]">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[1.0625rem] font-semibold [&::-webkit-details-marker]:hidden">
+            {q.v}
+            <svg class="size-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </summary>
+          <div class="max-w-[62ch] pb-5 text-inkt-zacht">
+            {q.a ? <p>{q.a}</p> : <div class="ontbreekt"><strong>ONTBREEKT:</strong> {q.ontbreekt ?? 'antwoord eigenaar'}</div>}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

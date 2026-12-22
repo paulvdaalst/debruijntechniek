@@ -1,0 +1,174 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PreservedSvg from '../components/PreservedSvg.astro';
+import Faq from '../components/Faq.astro';
+import Afsluiter from '../components/Afsluiter.astro';
+import Icoon from '../components/Icoon.astro';
+import { projecten } from '../data/projecten';
+import torenspits from '../assets/fotos/08-torenspits-ui-windvaan.jpg';
+import lantaarn from '../assets/fotos/06-torenlantaarn-koperen-leiding-a.jpg';
+import leien from '../assets/fotos/01-leien-dak-afleider-in-kilgoot.jpg';
+
+const waarom = [
+  { kop: 'Hoogte in plaats van oppervlak', tekst: 'Bij een plat dak kijken we vooral naar de oppervlakte. Bij een toren telt de hoogte. Daarom controleren we op een tekening van de zijkant, stap voor stap, waar de bliksem kan inslaan.', link: { href: '#rollende-bol', tekst: 'Wat is de rollende bol?' } },
+  { kop: 'Het past bij het gebouw', tekst: 'Waar de leiding loopt bepalen we vooraf op tekening, niet pas op het dak. We kiezen een route en materiaal die bij het gebouw passen: langs een hoek, of achter een uitspringende strook in de gevel. Het materiaal gaat lang mee.' },
+  { kop: 'Toestemming en tekening', tekst: 'Gemeente of monumentencommissie wil vooraf zien wat er gaat gebeuren. Daarvoor is een goede tekening nodig. Die maken we, en we helpen u bij de aanvraag.' },
+];
+const klassen = [
+  { k: 'I', bol: '20', maas: '5 × 5' },
+  { k: 'II', bol: '30', maas: '10 × 10' },
+  { k: 'III', bol: '45', maas: '15 × 15' },
+  { k: 'IV', bol: '60', maas: '20 × 20' },
+];
+const monumentProjecten = projecten.filter((p) => p.slug !== 'sint-janskathedraal');
+const sintJan = projecten.find((p) => p.slug === 'sint-janskathedraal')!;
+---
+<Base titel="Bliksembeveiliging voor monumenten en kerken" beschrijving="Bliksembeveiliging voor kerken, torens, kastelen en rijksmonumenten: ontwerp, aanleg en keuring, met de tekening die gemeente en monumentencommissie vragen.">
+
+  <!-- 1. Hero -->
+  <section data-hero class="wrap grid gap-6 pt-6 pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-stretch lg:gap-3 lg:pt-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]">
+    <div class="flex flex-col gap-5 lg:justify-end lg:rounded-[10px] lg:bg-vlak lg:p-10">
+      <nav aria-label="Kruimelpad" class="text-sm text-steen"><a href="/" class="hover:text-kalk">Home</a> <span aria-hidden="true">›</span> Voor wie <span aria-hidden="true">›</span> <span class="text-kalk">Monumenten en kerken</span></nav>
+      <h1 class="text-[2.25rem] leading-[1.06] md:text-5xl lg:text-[3.25rem]">Beveiligd, zonder dat het monument verandert</h1>
+      <p class="max-w-[52ch] text-[1.0625rem] text-zacht md:text-lg">Voor kerkbesturen, kasteeleigenaren en beheerders van rijksmonumenten. Wij ontwerpen de beveiliging, leggen hem aan en keuren hem. U krijgt ook de tekening die de gemeente vraagt.</p>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <a href="/keuring/#aanvraag" class="knop">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
+        <a href="#projecten" class="knop-rand sm:border-0 sm:px-0 sm:underline sm:decoration-zand sm:underline-offset-4 sm:hover:bg-transparent">Bekijk projecten</a>
+      </div>
+    </div>
+    <div class="relative">
+      <Image src={torenspits} alt="Gerestaureerde torenspits met ui en windvaan, met de rivier op de achtergrond" widths={[480, 768, 1024]} sizes="(min-width: 1024px) 480px, 100vw" class="h-80 w-full rounded-lg object-cover sm:h-[28rem] lg:h-full lg:min-h-[34rem]" style="object-position:center 25%" loading="eager" />
+    </div>
+  </section>
+
+  <!-- 2. Waarom monumenten anders zijn: genummerde lijst met haarlijnen, geen kaarten -->
+  <section class="wrap grid gap-10 border-t border-lijn py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16 lg:py-20">
+    <div>
+      <h2 class="mb-4 text-[1.75rem] md:text-[2.125rem]">Waarom monumenten anders zijn</h2>
+      <p class="mb-8 max-w-[62ch] text-zacht md:text-lg">De Rijksdienst voor het Cultureel Erfgoed heeft een eigen handleiding voor bliksembeveiliging op monumenten. Maar de regels zijn niet het moeilijkste. Het moeilijkste is dat u de installatie blijft zien. En wat eronder zit, is niet te vervangen.</p>
+      <ol class="border-t border-lijn">
+        {waarom.map((w, i) => (
+          <li class="grid gap-2 border-b border-lijn py-6 md:grid-cols-[3rem_1fr] md:gap-4">
+            <span class="num font-maat font-semibold text-zand">{String(i + 1).padStart(2, '0')}</span>
+            <div class="flex flex-col gap-2">
+              <h3 class="text-[1.375rem] md:text-2xl">{w.kop}</h3>
+              <p class="max-w-[62ch] text-zacht">{w.tekst}</p>
+              {w.link && <a href={w.link.href} class="tekstlink self-start">{w.link.tekst}</a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <figure class="flex flex-col gap-3 lg:pt-16">
+      <Image src={lantaarn} alt="Koperen leiding langs de loden kolommen van een torenlantaarn" widths={[400, 700]} sizes="(min-width: 1024px) 352px, 100vw" class="h-96 w-full rounded-lg object-cover lg:h-[32rem]" />
+      <figcaption class="text-sm text-steen">De koperen leiding volgt de kolommen van de torenlantaarn.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 3. De rollende bol: bewaarde tekening + klassentabel met tabulaire cijfers -->
+  <section id="rollende-bol" class="border-y border-lijn bg-diep py-14 lg:py-20">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_30rem] lg:items-center lg:gap-16">
+      <div class="flex flex-col gap-5">
+        <h2 class="text-[1.75rem] md:text-[2.125rem]">De rollende bol</h2>
+        <p class="max-w-[60ch] text-zacht md:text-lg">Een denkbeeldige bol rolt over het gebouw. Overal waar hij de toren of het dak raakt, kan de bliksem inslaan. Daar komt een staaf of leiding die de bliksem opvangt. Hoe lager het nummer van de klasse, hoe kleiner de bol. Een kleine bol raakt meer plekken, dus dan is meer beveiliging nodig.</p>
+        <div class="overflow-x-auto">
+          <table class="num w-full min-w-[20rem] border-collapse font-maat text-[.9375rem]">
+            <caption class="mb-3 text-left font-sans text-sm text-steen">Beschermingsklassen uit de norm. Maaswijdte is de afstand tussen de leidingen op een plat dak.</caption>
+            <thead>
+              <tr class="border-b border-kalk/60 text-left">
+                <th scope="col" class="py-2 pr-4 font-semibold">Klasse</th>
+                <th scope="col" class="py-2 pr-4 text-right font-semibold">Rollende bol</th>
+                <th scope="col" class="py-2 text-right font-semibold">Maaswijdte</th>
+              </tr>
+            </thead>
+            <tbody>
+              {klassen.map((r) => (
+                <tr class="border-b border-lijn">
+                  <th scope="row" class="py-2.5 pr-4 text-left font-semibold">{r.k}</th>
+                  <td class="py-2.5 pr-4 text-right">{r.bol} m</td>
+                  <td class="py-2.5 text-right">{r.maas} m</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[.9375rem] text-zacht">De kerktoren in Buren is ruim 45 meter hoog en ontworpen in klasse III. De bol van 45 meter raakt de spits en de dakrand. Precies daar is beveiliging nodig.</p>
+      </div>
+      <!-- 320 px viewBox: vanaf 427 px breed zijn de 9 px-labels ≥ 12 px. -->
+      <figure class="-mx-5 md:mx-0">
+        <div class="tekening-vak rounded-none border-x-0 py-4 pr-3 md:rounded-lg md:border-x md:px-4">
+          <PreservedSvg naam="rijksmonumenten-1" />
+        </div>
+        <figcaption class="mt-2 px-5 text-sm text-steen md:px-0">Bol met straal <span class="num font-maat">r = 45 m</span> (klasse III) over een toren. Tekening van de huidige site, ongewijzigd.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. Wat we voor uw monument doen: twee rijen, geen kaarten -->
+  <section class="wrap py-14 lg:py-20">
+    <h2 class="mb-6 text-[1.75rem] md:text-[2.125rem]">Wat we voor uw monument doen</h2>
+    <div class="grid border-t border-lijn md:grid-cols-2">
+      <a href="/keuring/" class="group flex items-start gap-4 border-b border-lijn py-6 no-underline md:border-r md:pr-8">
+        <div class="flex flex-1 flex-col gap-2"><h3 class="text-2xl">Keuring</h3><p class="text-zacht">We meten de hele installatie door. U krijgt een rapport met alle meetwaarden.</p></div>
+        <Icoon naam="chevron" class="mt-1 size-6 text-steen transition-transform group-hover:translate-x-1" />
+      </a>
+      <a href="/aanleg-en-herstel/" class="group flex items-start gap-4 border-b border-lijn py-6 no-underline md:pl-8">
+        <div class="flex flex-1 flex-col gap-2"><h3 class="text-2xl">Ontwerp en aanleg</h3><p class="text-zacht">Een nieuwe installatie of een verbetering van de oude. Passend bij het materiaal en de kleur van het monument.</p></div>
+        <Icoon naam="chevron" class="mt-1 size-6 text-steen transition-transform group-hover:translate-x-1" />
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. Projecten: Sint-Jan uitgelicht, daarna drie monumenten -->
+  <section id="projecten" class="wrap border-t border-lijn py-14 lg:py-20">
+    <h2 class="mb-8 text-[1.75rem] md:text-[2.125rem]">Monumenten waar we aan werkten</h2>
+    <article class="mb-10 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center lg:gap-12">
+      <Image src={sintJan.beeld} alt={sintJan.alt} widths={[480, 800, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="h-80 w-full rounded-lg object-cover md:h-[30rem]" style={`object-position:${sintJan.positie}`} />
+      <div class="flex flex-col gap-3">
+        <p class="eyebrow"><span>Uitgelicht · 's-Hertogenbosch</span></p>
+        <h3 class="text-[1.75rem] md:text-[2.125rem]">Gewerkt aan de Sint-Jan</h3>
+        <p class="max-w-[58ch] text-zacht">De Sint-Janskathedraal is het hoogste en rijkst versierde gebouw van de stad. Daardoor is het ook het moeilijkste om te beveiligen. De installatie moet aan de norm voldoen, maar het monument mag er niet op achteruitgaan. Het werk aan de kathedraal loopt nog.</p>
+        <a href={`/projecten/${sintJan.slug}/`} class="tekstlink self-start">Lees het project</a>
+      </div>
+    </article>
+    <ul class="grid gap-x-6 gap-y-10 md:grid-cols-3">
+      {monumentProjecten.map((p) => (
+        <li class="flex flex-col gap-3 border-t-2 border-zand pt-4">
+          <Image src={p.beeld} alt={p.alt} widths={[400, 640]} sizes="(min-width: 768px) 33vw, 100vw" class="aspect-[4/3] w-full rounded-md object-cover" style={`object-position:${p.positie}`} />
+          <h3 class="text-xl md:text-[1.375rem]">{p.titel}</h3>
+          <p class="text-[.9375rem] text-zacht">{p.tekst}</p>
+          <a href={`/projecten/${p.slug}/`} class="tekstlink self-start">Lees het project<span class="sr-only">: {p.titel}</span></a>
+        </li>
+      ))}
+    </ul>
+    <a href="/projecten/" class="knop-rand mt-10">Alle monumentenprojecten</a>
+  </section>
+
+  <!-- 6. Kosten (SIM-subsidie weggelaten: klanten gebruiken die niet, Martijn 22-12-2026) -->
+  <section class="wrap border-t border-lijn py-14 lg:py-20">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat kost het?</h2>
+      <p class="max-w-[52ch] text-zacht">Vaak kost het bereiken van het dak het meest. Die kosten staan apart in de offerte. We proberen altijd een eerlijke prijs te rekenen.</p>
+    </div>
+  </section>
+
+  <Faq vragen={[
+    { v: 'Mag bliksembeveiliging op een rijksmonument?', a: 'Ja, en het wordt juist aangeraden. Voor werk aan de buitenkant is meestal wel toestemming van de gemeente nodig. Daar hoort een tekening bij waarop staat waar de leidingen komen te lopen. Die maken we, en we helpen u bij de aanvraag.' },
+    { v: 'Hoe vaak moet een kerk gekeurd worden?', a: 'Dat hangt af van uw verzekeraar en van het gebouw. Meestal is het eens in de één tot vier jaar. Wat voor u geldt, leggen we vast. U krijgt vanzelf bericht als de volgende keuring nodig is.' },
+    { v: 'Wat moeten wij als kerkbestuur regelen voor de keuring?', a: 'Zorg dat we in de toren en bij de meterkast kunnen. Spreek af wie ons binnenlaat. Is er een hoogwerker of steiger nodig, dan staat dat vooraf apart in de offerte.' },
+    { v: 'Wat vraagt onze verzekeraar?', a: 'Dat verschilt per verzekeraar. Sommige eisen bliksembeveiliging, een zwaardere klasse of een keuring op vaste momenten. Vraag het na voordat u begint. Wij rekenen dan uit wat er nodig is om aan de eis te voldoen.' },
+  ]} />
+
+  <!-- 7. Verwijzing vakpartners -->
+  <section class="wrap">
+    <div class="grid items-center gap-6 rounded-lg border border-lijn p-5 md:grid-cols-[12rem_1fr_auto] md:p-6">
+      <Image src={leien} alt="" widths={[384]} sizes="192px" class="hidden h-32 w-full rounded-md object-cover md:block" />
+      <p class="text-zacht"><strong class="text-kalk">Restauratiearchitect?</strong> Voorbeeldtekening, berekening en werkwijze staan op de pagina voor vakpartners.</p>
+      <a href="/vakpartners/" class="tekstlink">Naar Voor vakpartners</a>
+    </div>
+  </section>
+
+  <div class="h-14"></div>
+  <Afsluiter kop="Staat de keuring van uw kerk of kasteel weer gepland?" />
+</Base>

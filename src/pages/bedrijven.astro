@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Tekening from '../components/Tekening.astro';
+import Lijst from '../components/Lijst.astro';
+import Faq from '../components/Faq.astro';
+import Afsluiter from '../components/Afsluiter.astro';
+import Icoon from '../components/Icoon.astro';
+import platdak from '../assets/fotos/09-plat-dak-zonnepanelen-opvangstaaf.jpg';
+
+const diensten = [
+  { kop: 'Risicoanalyse', tekst: 'We rekenen uit of uw gebouw beveiliging nodig heeft, en welk beschermingsniveau.', href: '/risicoanalyse/' },
+  { kop: 'Keuring', tekst: 'We meten de hele installatie door. U krijgt een rapport met alle meetwaarden.', href: '/keuring/' },
+  { kop: 'Aanleg en herstel', tekst: 'Nieuwbouw, vervanging of uitbreiding, vanaf de tekening.', href: '/aanleg-en-herstel/' },
+  { kop: 'Inspectiecontract', tekst: 'Al uw gebouwen in één contract, met een prijs per gebouw.', href: '/onderhoud/' },
+];
+---
+<Base titel="Bliksembeveiliging voor bedrijven en industrie" beschrijving="Bliksembeveiliging voor bedrijfshallen, kantoren en agrarische gebouwen: risicoanalyse, keuring, aanleg en één inspectiecontract voor al uw locaties.">
+  <PaginaKop kruimel={[['Voor wie'], ['Bedrijven']]} titel="Eén aanspreekpunt voor al uw gebouwen" intro="Voor bedrijfshallen, kantoren, scholen, zorginstellingen en agrarische gebouwen. We rekenen uit wat nodig is, keuren, leggen aan en houden alles bij in één contract." beeld={platdak} alt="Plat bedrijfsdak met zonnepanelen en een staaf die de bliksem opvangt" />
+
+  <section class="wrap border-t border-lijn py-14 lg:py-20">
+    <h2 class="mb-6 text-[1.75rem] md:text-[2.125rem]">Wat we voor bedrijven doen</h2>
+    <div class="grid md:grid-cols-2">
+      {diensten.map((d, i) => (
+        <a href={d.href} class:list={['group flex items-start gap-4 border-b border-lijn py-6 no-underline', i % 2 === 0 ? 'md:border-r md:pr-8' : 'md:pl-8']}>
+          <div class="flex flex-1 flex-col gap-2"><h3 class="text-2xl">{d.kop}</h3><p class="text-zacht">{d.tekst}</p></div>
+          <Icoon naam="chevron" class="mt-1 size-6 text-steen transition-transform group-hover:translate-x-1" />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-y border-lijn bg-diep py-14 lg:py-20">
+    <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-16">
+      <div class="flex flex-col gap-5">
+        <h2 class="text-[1.75rem] md:text-[2.125rem]">Een plat dak, in vakken verdeeld</h2>
+        <p class="max-w-[60ch] text-zacht md:text-lg">Op een plat bedrijfsdak leggen we een net van leidingen. Hoe kleiner de vakken, hoe beter de bescherming. Bij klasse III zijn de vakken 15 bij 15 meter. Bedrijfsdaken vallen vaak in klasse III of IV.</p>
+        <Lijst items={[
+          'Op elke hoek gaat een leiding naar beneden.',
+          'Bij elke installatie op het dak staat een staaf die de bliksem opvangt: ventilatoren, lichtkoepels, luchtbehandeling.',
+          'Liggen er zonnepanelen? Dan moeten die binnen het beschermde gebied liggen, op voldoende afstand van de leidingen.',
+        ]} />
+        <a href="/normen/" class="tekstlink self-start">Meer over de klassen</a>
+      </div>
+      <Tekening naam="aanleg-1" bijschrift="Bovenaanzicht van een plat dak: een net van leidingen, met een leiding naar beneden op elke hoek. Tekening van de huidige site, ongewijzigd." />
+    </div>
+  </section>
+
+  <section class="wrap py-14 lg:py-20">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Meerdere locaties</h2>
+      <p class="max-w-[52ch] text-zacht">Al uw gebouwen gaan in één contract, met een prijs per gebouw. Kunnen we ze achter elkaar keuren, dan wordt het goedkoper. U krijgt vanzelf bericht als de volgende keuring nodig is.</p>
+      <a href="/onderhoud/" class="tekstlink self-start">Over het inspectiecontract</a>
+    </div>
+  </section>
+
+  <Faq vragen={[
+    { v: 'Is bliksembeveiliging verplicht voor een bedrijfspand?', a: 'Niet voor elk gebouw. Vaak eist de verzekeraar het, of de gemeente bij een vergunning. Of een berekening laat zien dat het risico te groot is. Die berekening heet een risicoanalyse, en die maken we voor u.' },
+    { v: 'Hoe vaak moet het gekeurd worden?', a: 'Dat hangt af van uw verzekeraar en van het gebouw. Meestal is het elke één tot vier jaar. Wat voor u geldt, zetten we in het contract.' },
+    { v: 'Kunnen jullie keuren zonder dat ons bedrijf stilligt?', a: 'Ja. We werken vooral op het dak, langs de gevel en in de meterkast. Uw werk kan meestal gewoon doorgaan. Vooraf spreken we af wanneer we komen, hoe we op het dak komen en welke veiligheidsregels er bij u gelden.' },
+  ]} />
+
+  <Afsluiter kop="Wanneer is uw bedrijfspand voor het laatst gekeurd?" />
+</Base>

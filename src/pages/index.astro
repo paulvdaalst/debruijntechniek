@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PreservedSvg from '../components/PreservedSvg.astro';
+import Carrousel from '../components/Carrousel.astro';
+import Icoon from '../components/Icoon.astro';
+import torenspits from '../assets/fotos/08-torenspits-ui-windvaan.jpg';
+import pinakel from '../assets/fotos/03-pinakel-boven-marktplein.jpg';
+import monteur from '../assets/fotos/05-monteur-op-rieten-kap.jpg';
+import leien from '../assets/fotos/01-leien-dak-afleider-in-kilgoot.jpg';
+import riet from '../assets/fotos/04-rieten-kap-vanggeleiding.jpg';
+import platdak from '../assets/fotos/09-plat-dak-zonnepanelen-opvangstaaf.jpg';
+import portret from '../assets/fotos/02-portret-eigenaar-hoogwerker-toren.jpg';
+
+const stappen = [
+  ['Aanvraag met foto\'s', 'Adres, gebouwtype en een paar dakfoto\'s.'],
+  ['Meten op locatie', 'We meten de aarding in de grond, de verbindingen en het dak. Zo nodig met een drone.'],
+  ['Rapport', 'U krijgt alle meetwaarden. Is er iets veranderd, dan ook een bijgewerkte tekening.'],
+  ['Herstel of aanleg', 'Alleen als het nodig is. U kiest zelf wie het werk doet.'],
+];
+const doelgroepen = [
+  { titel: 'Bedrijven', tekst: 'We rekenen uit of beveiliging nodig is, keuren en regelen één contract voor al uw gebouwen.', href: '/bedrijven/', beeld: platdak, alt: 'Plat bedrijfsdak met zonnepanelen en een staaf die de bliksem opvangt' },
+  { titel: 'Woningen', tekst: 'Rieten kap, villa of ander waardevol huis. De leiding loopt vrij boven het riet, en we beschermen ook uw dure apparatuur.', href: '/woningen/', beeld: riet, alt: 'Bliksemleiding op beugels, vrij boven een rieten kap' },
+];
+---
+<Base titel="Bliksembeveiliging voor monumenten, bedrijven en woningen | MB Techniek" beschrijving="Bliksembeveiliging voor kerken, rijksmonumenten, bedrijven en woningen volgens de norm voor bliksembeveiliging. Keuring (inspectie), ontwerp en aanleg vanuit 's-Hertogenbosch.">
+
+  <!-- 1. Hero: tekst, bewaarde torendoorsnede, eigen foto's -->
+  <section data-hero class="pt-6 pb-10 md:pt-8 lg:pb-14">
+    <!-- Hero in twee helften: tekst en knoppen links, kader met de tekening rechts (Paul, 15-12-2026).
+         Op mobiel staat het kader bovenaan over de volle breedte, daarboven niets (Paul, 18-12-2026).
+         De labels in de SVG worden kleiner dan 12 px; de SVG zelf blijft ongewijzigd. -->
+    <div class="wrap flow-root md:grid md:grid-cols-2 md:gap-8 lg:gap-12">
+      <figure class="tekening-vak mb-6 flex w-full flex-col items-center justify-center px-3 py-4 md:col-start-2 md:row-start-1 md:m-0 md:w-auto md:px-8 md:py-8">
+        <PreservedSvg naam="index-1" scroll={false} class="w-full max-w-[8.5rem] md:max-w-[12rem] lg:max-w-[14rem]" />
+        <figcaption class="num mt-3 hidden text-center font-maat text-[.8125rem] leading-snug text-steen sm:block">
+          Doorsnede van <span class="text-geel">+45,05</span> haan tot <span class="text-geel">0,00</span> peil
+        </figcaption>
+      </figure>
+      <div class="md:col-start-1 md:row-start-1 md:flex md:flex-col md:justify-center md:py-6">
+        <p class="eyebrow mt-1"><span>Derde generatie, sinds <span class="num">1961</span></span></p>
+        <h1 class="mt-4 text-[1.875rem] leading-[1.06] sm:text-[2.125rem] md:mt-5 md:text-5xl lg:text-[3.5rem]">Bliksembeveiliging voor monumenten, bedrijven en woningen</h1>
+        <p class="mt-4 max-w-[46ch] text-[1.0625rem] text-zacht md:mt-5 md:text-lg">Van haan tot peil: wij keuren, ontwerpen en leggen aan. Monumenten zijn onze specialiteit. We werken met materiaal dat lang meegaat, en de installatie past bij het gebouw. Ze voldoet aan de norm voor bliksembeveiliging.</p>
+        <div class="mt-6 flex flex-col gap-3 max-sm:clear-both sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+          <a href="/keuring/#aanvraag" class="knop">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
+          <a href="/monumenten-en-kerken/" class="knop-rand sm:border-0 sm:px-0 sm:underline sm:decoration-zand sm:underline-offset-4 sm:hover:bg-transparent">Bekijk monumentenprojecten</a>
+        </div>
+      </div>
+      <div class="clear-both grid grid-cols-3 gap-2 pt-6 md:col-span-2 md:gap-4 md:pt-0">
+        <Image src={torenspits} alt="Gerestaureerde torenspits met windvaan en bliksemleiding, rivier op de achtergrond" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" loading="eager" />
+        <Image src={pinakel} alt="Stenen torentje met bliksemleiding, hoog boven een marktplein" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" style="object-position:center 60%" loading="eager" />
+        <Image src={monteur} alt="Monteur met valbeveiliging aan het werk op een rieten kap" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" style="object-position:center 30%" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Vertrouwen: cijferstrook met haarlijnen -->
+  <section aria-label="Kerngegevens" class="wrap">
+    <dl class="grid grid-cols-2 border-y border-lijn lg:grid-cols-3">
+      <div class="border-b border-r border-lijn p-4 lg:border-b-0 lg:px-6">
+        <dt class="text-sm text-steen">Familiebedrijf sinds</dt>
+        <dd class="num font-maat text-2xl font-semibold">1961</dd>
+      </div>
+      <div class="border-b border-lijn p-4 lg:border-r lg:border-b-0 lg:px-6">
+        <dt class="text-sm text-steen">Werkgebied rond 's-Hertogenbosch</dt>
+        <dd class="num font-maat text-2xl font-semibold">ca. 100 km</dd>
+      </div>
+      <div class="col-span-2 p-4 lg:col-span-1 lg:px-6">
+        <dt class="text-sm text-steen">Specialiteit</dt>
+        <dd class="font-maat text-2xl font-semibold">Monumenten</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- 3. Drie ingangen per doelgroep: Monumenten groot (prioriteit 1) -->
+  <section class="wrap flex flex-col gap-6 py-14 lg:gap-7 lg:py-20">
+    <h2 class="text-[1.75rem] md:text-[2.125rem]">Voor welk gebouw zoekt u bescherming?</h2>
+    <div class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <a href="/monumenten-en-kerken/" class="group col-span-2 flex flex-col overflow-hidden rounded-lg border border-lijn bg-vlak no-underline hover:border-steen lg:col-span-1">
+        <Image src={leien} alt="Leien dak met siertorentjes. De bliksemleiding loopt mee in de goot tussen twee dakvlakken" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 600px, 100vw" class="h-48 w-full object-cover md:h-72 lg:h-[27.5rem]" />
+        <div class="flex items-start gap-3 p-4 md:p-5">
+          <div class="flex flex-1 flex-col gap-1.5">
+            <strong class="font-kop text-[1.375rem] font-normal md:text-[1.75rem]">Monumenten en kerken</strong>
+            <span class="text-[.9375rem] text-zacht md:text-base">Beveiliging die het uiterlijk van het gebouw niet aantast. Met de tekening voor gemeente en monumentencommissie.</span>
+          </div>
+          <Icoon naam="chevron" class="mt-1 size-6 shrink-0 text-steen transition-transform group-hover:translate-x-1" />
+        </div>
+      </a>
+      {doelgroepen.map((d) => (
+        <a href={d.href} class="group flex flex-col overflow-hidden rounded-lg border border-lijn bg-vlak no-underline hover:border-steen">
+          <Image src={d.beeld} alt={d.alt} widths={[320, 480, 640]} sizes="(min-width: 1024px) 300px, 50vw" class="h-32 w-full object-cover md:h-56 lg:h-[27.5rem]" />
+          <div class="flex flex-1 items-start gap-2 p-3 md:p-5">
+            <div class="flex flex-1 flex-col gap-1.5">
+              <strong class="font-kop text-lg font-normal md:text-[1.375rem]">{d.titel}</strong>
+              <span class="hidden text-[.9375rem] text-zacht md:block md:text-base">{d.tekst}</span>
+            </div>
+            <Icoon naam="chevron" class="mt-0.5 size-5 shrink-0 text-steen transition-transform group-hover:translate-x-1" />
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. Uitgelichte projecten -->
+  <Carrousel kop="Werk op monumenten" />
+
+  <!-- 5. Werkwijze in een donkerder kader -->
+  <section class="wrap">
+    <div class="-mx-5 flex flex-col gap-6 bg-hover px-5 py-9 md:mx-0 md:rounded-xl md:px-10 md:py-12 lg:px-12">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Zo werkt een keuring</h2>
+      <ol class="grid gap-0 lg:grid-cols-4 lg:gap-8">
+        {stappen.map(([titel, tekst], i) => (
+          <li class="grid grid-cols-[2.25rem_1fr] gap-3 border-t border-lijn py-4 lg:flex lg:flex-col lg:gap-2 lg:border-t-2 lg:border-kalk lg:pt-4">
+            <span class="num font-maat font-semibold text-zand">{String(i + 1).padStart(2, '0')}</span>
+            <div class="flex flex-col gap-1"><strong class="text-lg font-semibold">{titel}</strong><span class="text-[.9375rem] text-zacht">{tekst}</span></div>
+          </li>
+        ))}
+      </ol>
+      <div class="flex flex-col gap-4 border-t border-[#4a5a63] pt-6 md:flex-row md:flex-wrap md:items-center md:gap-6">
+        <a href="/keuring/#aanvraag" class="knop">Plan een keuring</a>
+        <a href="/keuring/" class="tekstlink">Meer over de keuring</a>
+        <p class="text-zacht md:ml-auto">We proberen altijd een eerlijke prijs te rekenen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Herkomst -->
+  <section class="wrap grid items-center gap-6 py-14 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-12 lg:py-20">
+    <Image src={portret} alt="Martijn de Bruijn met helm op een hoogwerker bij een kerktoren in de steigers" widths={[400, 640]} sizes="(min-width: 768px) 320px, 100vw" class="h-80 w-full rounded-lg object-cover md:h-[25rem]" style="object-position:center 30%" />
+    <div class="flex flex-col gap-4">
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Derde generatie, sinds <span class="num">1961</span></h2>
+      <p class="max-w-[60ch] text-zacht md:text-lg">Martijn de Bruijn zet het familievak voort dat in 1961 in Vught begon. De kennis die niet in de norm staat, wordt binnen de familie doorgegeven.</p>
+      <a href="/over-ons/" class="tekstlink self-start">Over MB Techniek</a>
+    </div>
+  </section>
+
+  <!-- 7. Afsluiter -->
+  <section class="wrap flex flex-col gap-6 border-t border-lijn pt-14 md:flex-row md:items-center md:justify-between">
+    <h2 class="max-w-[22ch] text-[1.625rem] md:text-3xl">Wanneer is uw installatie voor het laatst gekeurd?</h2>
+    <a href="/keuring/#aanvraag" class="knop self-start md:self-auto">Plan een keuring</a>
+  </section>
+</Base>
