@@ -69,7 +69,7 @@ export const projecten: Project[] = [
     tekst: 'Bij de restauratie van dit rijksmonument hebben we de bliksembeveiliging aangelegd. Materiaal, kleur en bevestiging passen bij het kasteel.',
     opgave: [
       'Kasteel Gemert is een rijksmonument met veel daken, torens en schoorstenen. Tijdens de restauratie stond het kasteel in de steigers. Dat was het moment om de bliksembeveiliging aan te leggen.',
-      'Het ontwerp voldoet aan de norm voor bliksembeveiliging. Tegelijk moest de installatie passen bij het monument: zo min mogelijk zichtbaar en zonder schade aan het metselwerk.',
+      'Het ontwerp voldoet aan de norm voor bliksembeveiliging. Tegelijk moest de installatie passen bij het monument: passend bij het monument en zonder schade aan het metselwerk.',
     ],
     aanpak: [
       'Leidingen over de nokken, de dakranden, de torens en de schoorstenen.',
@@ -93,10 +93,10 @@ export const projecten: Project[] = [
     plaats: '',
     type: 'Monument',
     werk: 'Uitwendige bliksembeveiliging',
-    tekst: 'Een groot monument met een onregelmatig dak. De leidingen volgen de lijnen van het gebouw, zodat u ze bijna niet ziet.',
+    tekst: 'Een groot monument met een onregelmatig dak. De leidingen volgen de lijnen van het gebouw, zodat ze bij het monument passen.',
     opgave: [
       'Kasteel Henkenshage is een groot monument met een onregelmatig dak. Er zijn veel hoeken, torentjes en verschillende dakvlakken.',
-      'De leidingen volgen de lijnen van het gebouw. Zo vallen ze weg in het geheel en ziet u ze bijna niet.',
+      'De leidingen volgen de lijnen van het gebouw. Zo passen ze bij het gebouw.',
     ],
     beeld: henkenshage,
     alt: 'Dronebeeld van Kasteel Henkenshage in de steigers, omringd door bomen en water',
@@ -116,10 +116,10 @@ export const projecten: Project[] = [
     type: 'Monument',
     werk: 'Uitwendige bliksembeveiliging',
     klasse: 'II',
-    tekst: 'Een kleine kapel met een slanke toren. Door het gebruik van het gebouw is toch een hoog beschermingsniveau nodig (klasse II). De uitdaging: de leiding naar beneden zo laten lopen dat hij niet opvalt.',
+    tekst: 'Een kleine kapel met een slanke toren. Door het gebruik van het gebouw is toch een hoog beschermingsniveau nodig (klasse II). De uitdaging: de leiding naar beneden zo laten lopen dat hij bij de kapel past.',
     opgave: [
       'Een kleine kapel met een slanke toren. Toch is een hoog beschermingsniveau nodig: klasse II. Dat komt niet door de grootte, maar door het gebruik van het gebouw.',
-      'De uitdaging zat dus niet in de omvang. De uitdaging was de leiding naar beneden zo te laten lopen dat hij niet opvalt.',
+      'De uitdaging zat dus niet in de omvang. De uitdaging was de leiding naar beneden zo te laten lopen dat hij bij de kapel past.',
     ],
     beeld: biezenmortel1,
     alt: 'Dronebeeld van de kapel in Biezenmortel met leien dak en slanke toren',

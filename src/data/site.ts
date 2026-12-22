@@ -17,15 +17,15 @@ export const menus: Menu[] = [
     label: 'Voor wie',
     items: [
       { titel: 'Monumenten en kerken', sub: 'Kerken, torens, kastelen, rijksmonumenten', href: '/monumenten-en-kerken/' },
-      { titel: 'Woningen', sub: "Rieten kap, villa's, waardevol vastgoed", href: '/woningen/' },
       { titel: 'Bedrijven', sub: 'Industrie, kantoren, agrarisch', href: '/bedrijven/' },
+      { titel: 'Woningen', sub: "Rieten kap, villa's, waardevol vastgoed", href: '/woningen/' },
     ],
   },
   {
     id: 'diensten',
     label: 'Wat we doen',
     items: [
-      { titel: 'Keuring', sub: 'Meten en rapport', href: '/keuring/' },
+      { titel: 'Keuring', sub: 'Ook wel inspectie: meten en rapport', href: '/keuring/' },
       { titel: 'Aanleg en herstel', sub: 'Ontwerp, tekening, uitvoering', href: '/aanleg-en-herstel/' },
       { titel: 'Onderhoud en inspectiecontract', sub: 'Vaste keuringen, ook voor meerdere gebouwen', href: '/onderhoud/' },
       { titel: 'Risicoanalyse', sub: 'Is beveiliging nodig? Wij rekenen het uit', href: '/risicoanalyse/' },

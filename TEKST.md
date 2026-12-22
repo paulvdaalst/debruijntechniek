@@ -38,3 +38,13 @@ Geldt voor koppen, broodtekst, menu-subteksten, knoppen, FAQ, alt-teksten en met
 Zoek vóór elke pull request op de termen uit de linkerkolom in `src/` (de SVG's in
 `src/assets/preserved/` en bestandsnamen tellen niet mee) en meld de uitkomst in de PR.
 Uitzondering: "bliksemafleider" mag, omdat bezoekers daarop zoeken.
+
+## Antwoorden eigenaar (Martijn, 22-12-2026)
+- Volgorde doelgroepen overal: monumenten, bedrijven, woningen. Monumenten zijn de specialiteit.
+- Keuring en inspectie zijn hetzelfde. "Keuring" blijft het hoofdwoord; noem "inspectie" erbij waar het helpt.
+- Boodschap: kwaliteit van materiaal, lange levensduur, en de installatie past bij het gebouw. Niet "onzichtbaar" of "valt niet op".
+- Geen certificaat noemen of suggereren: MB Techniek is niet BRL 1201-gecertificeerd.
+- Geen prijzen. Hooguit: "We proberen altijd een eerlijke prijs te rekenen."
+- Geen klantnamen of logo's (ook niet Bavaria) zonder toestemming van die klant.
+- SIM-subsidie niet als argument gebruiken.
+- Reviews, klantquotes en projectgegevens volgen misschien later: niets verzinnen, ONTBREEKT laten staan.

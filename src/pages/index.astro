@@ -20,11 +20,11 @@ const stappen = [
   ['Herstel of aanleg', 'Alleen als het nodig is. U kiest zelf wie het werk doet.'],
 ];
 const doelgroepen = [
-  { titel: 'Woningen', tekst: 'Rieten kap, villa of ander waardevol huis. De leiding loopt vrij boven het riet, en we beschermen ook uw dure apparatuur.', href: '/woningen/', beeld: riet, alt: 'Bliksemleiding op beugels, vrij boven een rieten kap' },
   { titel: 'Bedrijven', tekst: 'We rekenen uit of beveiliging nodig is, keuren en regelen één contract voor al uw gebouwen.', href: '/bedrijven/', beeld: platdak, alt: 'Plat bedrijfsdak met zonnepanelen en een staaf die de bliksem opvangt' },
+  { titel: 'Woningen', tekst: 'Rieten kap, villa of ander waardevol huis. De leiding loopt vrij boven het riet, en we beschermen ook uw dure apparatuur.', href: '/woningen/', beeld: riet, alt: 'Bliksemleiding op beugels, vrij boven een rieten kap' },
 ];
 ---
-<Base titel="Bliksembeveiliging voor monumenten, woningen en bedrijven | MB Techniek" beschrijving="Bliksembeveiliging voor kerken, rijksmonumenten, woningen en bedrijven volgens de norm voor bliksembeveiliging. Keuring, ontwerp en aanleg vanuit 's-Hertogenbosch.">
+<Base titel="Bliksembeveiliging voor monumenten, bedrijven en woningen | MB Techniek" beschrijving="Bliksembeveiliging voor kerken, rijksmonumenten, bedrijven en woningen volgens de norm voor bliksembeveiliging. Keuring (inspectie), ontwerp en aanleg vanuit 's-Hertogenbosch.">
 
   <!-- 1. Hero: tekst, bewaarde torendoorsnede, eigen foto's -->
   <section data-hero class="pt-6 pb-10 md:pt-8 lg:pb-14">
@@ -40,8 +40,8 @@ const doelgroepen = [
       </figure>
       <div class="md:col-start-1 md:row-start-1 md:flex md:flex-col md:justify-center md:py-6">
         <p class="eyebrow mt-1"><span>Derde generatie, sinds <span class="num">1961</span></span></p>
-        <h1 class="mt-4 text-[1.875rem] leading-[1.06] sm:text-[2.125rem] md:mt-5 md:text-5xl lg:text-[3.5rem]">Bliksembeveiliging voor monumenten, woningen en bedrijven</h1>
-        <p class="mt-4 max-w-[46ch] text-[1.0625rem] text-zacht md:mt-5 md:text-lg">Van haan tot peil: wij keuren, ontwerpen en leggen aan. Onze installaties voldoen aan de norm voor bliksembeveiliging. De leidingen volgen de lijnen van het gebouw, zodat ze weinig opvallen.</p>
+        <h1 class="mt-4 text-[1.875rem] leading-[1.06] sm:text-[2.125rem] md:mt-5 md:text-5xl lg:text-[3.5rem]">Bliksembeveiliging voor monumenten, bedrijven en woningen</h1>
+        <p class="mt-4 max-w-[46ch] text-[1.0625rem] text-zacht md:mt-5 md:text-lg">Van haan tot peil: wij keuren, ontwerpen en leggen aan. Monumenten zijn onze specialiteit. We werken met materiaal dat lang meegaat, en de installatie past bij het gebouw. Ze voldoet aan de norm voor bliksembeveiliging.</p>
         <div class="mt-6 flex flex-col gap-3 max-sm:clear-both sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
           <a href="/keuring/#aanvraag" class="knop">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
           <a href="/monumenten-en-kerken/" class="knop-rand sm:border-0 sm:px-0 sm:underline sm:decoration-zand sm:underline-offset-4 sm:hover:bg-transparent">Bekijk monumentenprojecten</a>
@@ -66,8 +66,11 @@ const doelgroepen = [
         <dt class="text-sm text-steen">Werkgebied rond 's-Hertogenbosch</dt>
         <dd class="num font-maat text-2xl font-semibold">ca. 100 km</dd>
       </div>
-      <div class="border-r border-lijn p-4 lg:px-6"><Ontbreekt>certificaat (BRL 1201 / VCA?)</Ontbreekt></div>
-      <div class="p-4 lg:px-6"><Ontbreekt>korte klantquote</Ontbreekt></div>
+      <div class="border-r border-lijn p-4 lg:px-6">
+        <dt class="text-sm text-steen">Specialiteit</dt>
+        <dd class="font-maat text-2xl font-semibold">Monumenten</dd>
+      </div>
+      <div class="p-4 lg:px-6"><Ontbreekt>korte klantquote (volgt later)</Ontbreekt></div>
     </dl>
   </section>
 
@@ -98,7 +101,6 @@ const doelgroepen = [
         </a>
       ))}
     </div>
-    <Ontbreekt label="OPEN" class="self-start">label "Woningen" checken bij de eigenaar</Ontbreekt>
   </section>
 
   <!-- 4. Uitgelichte projecten -->
@@ -119,7 +121,7 @@ const doelgroepen = [
       <div class="flex flex-col gap-4 border-t border-[#4a5a63] pt-6 md:flex-row md:flex-wrap md:items-center md:gap-6">
         <a href="/keuring/#aanvraag" class="knop">Plan een keuring</a>
         <a href="/keuring/" class="tekstlink">Meer over de keuring</a>
-        <Ontbreekt class="md:ml-auto">prijsindicatie (vanaf € … per locatie)</Ontbreekt>
+        <p class="text-zacht md:ml-auto">We proberen altijd een eerlijke prijs te rekenen.</p>
       </div>
     </div>
   </section>

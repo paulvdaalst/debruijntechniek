@@ -27,14 +27,14 @@ const keten = [
   { n: '3', kop: 'De grond in', sub: 'Hoe goed gaat de stroom weg?', tekst: 'Onder aan de leiding meten we hoe goed de stroom de grond in gaat. Daarvoor zetten we een extra staaf in de grond. De uitkomst (in ohm, Ω) komt in het rapport.', svg: 'inspectie-1' as const },
 ];
 ---
-<Base titel="Bliksemafleider laten keuren" beschrijving="Keuring van bliksembeveiliging: we meten de hele installatie door. U krijgt een rapport met alle meetwaarden.">
+<Base titel="Bliksemafleider laten keuren" beschrijving="Keuring (inspectie) van bliksembeveiliging: we meten de hele installatie door. U krijgt een rapport met alle meetwaarden.">
 
   <!-- 1. Hero -->
   <section data-hero class="wrap grid gap-6 pt-6 pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
     <div class="flex flex-col gap-5 lg:justify-end lg:rounded-[10px] lg:bg-vlak lg:p-10">
       <nav aria-label="Kruimelpad" class="text-sm text-steen"><a href="/" class="hover:text-kalk">Home</a> <span aria-hidden="true">›</span> Wat we doen <span aria-hidden="true">›</span> <span class="text-kalk">Keuring</span></nav>
       <h1 class="text-[2.25rem] leading-[1.06] md:text-5xl lg:text-[3.25rem]">Bliksemafleider laten keuren</h1>
-      <p class="max-w-[52ch] text-[1.0625rem] text-zacht md:text-lg">Een installatie die er goed uitziet, werkt niet altijd. Een losse verbinding of een kapotte aarding in de grond ziet u niet. Wij meten alles door en leggen het vast in een rapport.</p>
+      <p class="max-w-[52ch] text-[1.0625rem] text-zacht md:text-lg">Een installatie die er goed uitziet, werkt niet altijd. Een losse verbinding of een kapotte aarding in de grond ziet u niet. Wij meten alles door en leggen het vast in een rapport. Een keuring heet ook wel inspectie: het is hetzelfde.</p>
       <a href="#aanvraag" class="knop self-stretch sm:self-start">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
     </div>
     <Image src={trafo} alt="Koperen rail in een stroomruimte, waarop metalen delen van het gebouw zijn aangesloten" widths={[480, 768, 1024]} sizes="(min-width: 1024px) 450px, 100vw" class="h-72 w-full rounded-lg object-cover sm:h-96 lg:h-full lg:min-h-[28rem]" loading="eager" />
@@ -98,8 +98,7 @@ const keten = [
   <section class="wrap grid gap-10 py-14 md:grid-cols-2 lg:py-20">
     <div class="flex flex-col gap-3">
       <h2 class="text-[1.75rem] md:text-[2.125rem]">Kosten</h2>
-      <p class="max-w-[52ch] text-zacht">U betaalt per locatie. Kunnen we meerdere gebouwen achter elkaar keuren, dan wordt het goedkoper. Vinden we iets dat kapot is? Dan mag u dat ook door een ander laten maken.</p>
-      <Ontbreekt class="self-start">keuring vanaf € … per locatie</Ontbreekt>
+      <p class="max-w-[52ch] text-zacht">U betaalt per locatie. Kunnen we meerdere gebouwen achter elkaar keuren, dan wordt het goedkoper. Vinden we iets dat kapot is? Dan mag u dat ook door een ander laten maken. We proberen altijd een eerlijke prijs te rekenen.</p>
     </div>
     <div class="flex flex-col gap-3">
       <h2 class="text-[1.75rem] md:text-[2.125rem]">Inspectiecontract</h2>
