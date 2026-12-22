@@ -24,6 +24,8 @@ Astro 5 + Tailwind CSS 4, statisch. Taal van de site: Nederlands, u-vorm.
 - Controle: `npm run build && npm run check:svg` (vergelijkt met `src/assets/preserved/CHECKSUMS.json`).
 
 ## Niet doen
+- Geen Netlify-specifieke functies (Netlify Forms, redirects in netlify.toml, functions). De live site komt bij Strato
+  als gewone statische bestanden uit `dist/`; Netlify is alleen voor previews van pull requests.
 - Niets uitrollen naar of wijzigen op de live site debruijntechniek.nl.
 - Geen stockfoto's of gegenereerde beelden; alleen eigen foto's uit `src/assets/fotos/`.
 - `noindex` in `src/layouts/Base.astro` pas weghalen als de eigenaar akkoord is.
