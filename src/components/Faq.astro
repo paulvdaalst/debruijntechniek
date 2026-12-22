@@ -2,7 +2,11 @@
 /* Veelgestelde vragen op het papierkleurige leesvlak. Antwoord null = nog aan te leveren door de eigenaar. */
 interface Props { vragen: { v: string; a: string | null; ontbreekt?: string }[]; kop?: string }
 const { vragen, kop = 'Veelgestelde vragen' } = Astro.props;
+import Ld from './Ld.astro';
+const beantwoord = vragen.filter((q) => q.a);
+const faqLd = { '@type': 'FAQPage', mainEntity: beantwoord.map((q) => ({ '@type': 'Question', name: q.v, acceptedAnswer: { '@type': 'Answer', text: q.a } })) };
 ---
+{beantwoord.length > 0 && <Ld data={faqLd} />}
 <section class="wrap py-14 lg:py-20">
   <div class="op-papier -mx-5 bg-papier px-5 py-10 text-inkt md:mx-0 md:rounded-xl md:px-10 lg:grid lg:grid-cols-[18rem_1fr] lg:gap-12 lg:px-12 lg:py-12">
     <h2 class="mb-6 text-[1.75rem] md:text-[2.125rem] lg:mb-0">{kop}</h2>

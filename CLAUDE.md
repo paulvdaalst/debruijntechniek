@@ -28,4 +28,4 @@ Astro 5 + Tailwind CSS 4, statisch. Taal van de site: Nederlands, u-vorm.
   als gewone statische bestanden uit `dist/`; Netlify is alleen voor previews van pull requests.
 - Niets uitrollen naar of wijzigen op de live site debruijntechniek.nl.
 - Geen stockfoto's of gegenereerde beelden; alleen eigen foto's uit `src/assets/fotos/`.
-- `noindex` in `src/layouts/Base.astro` pas weghalen als de eigenaar akkoord is.
+- `noindex` staat in alle gewone builds (previews). Alleen `npm run build:live` / `zip:live` (LIVE=1) laat hem weg; zie strato/LEESMIJ.md.

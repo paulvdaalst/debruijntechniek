@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import PaginaKop from '../components/PaginaKop.astro';
 import Lijst from '../components/Lijst.astro';
 import Faq from '../components/Faq.astro';
-import Afsluiter from '../components/Afsluiter.astro';
 import trafo from '../assets/fotos/00-trafo-ruimte-potentiaalvereffening.jpg';
 ---
-<Base titel="Risicoanalyse bliksembeveiliging" beschrijving="Heeft uw gebouw bliksembeveiliging nodig, en welk beschermingsniveau? Wij rekenen het uit volgens de norm.">
-  <PaginaKop kruimel={[['Wat we doen'], ['Risicoanalyse']]} titel="Is beveiliging nodig? Wij rekenen het uit" intro="Een risicoanalyse is een berekening. Die laat zien of uw gebouw bliksembeveiliging nodig heeft, en hoeveel bescherming. Uw verzekeraar of de gemeente kan erom vragen." beeld={trafo} alt="Koperen rail in een stroomruimte, waarop metalen delen van het gebouw zijn aangesloten" />
+<Base titel="Wat is een risicoanalyse voor bliksembeveiliging?" beschrijving="Uitleg: met een risicoanalyse bepaalt u of een gebouw bliksembeveiliging nodig heeft, en hoeveel bescherming.">
+  <!-- Neutrale uitleg, niet actief aanbieden (Martijn, 22-12-2026). Niet in het menu; link vanaf Normen. -->
+  <PaginaKop kruimel={[['Normen', '/normen/'], ['Risicoanalyse']]} titel="Wat is een risicoanalyse?" intro="Een risicoanalyse is een berekening. Die laat zien of een gebouw bliksembeveiliging nodig heeft, en hoeveel bescherming. Soms vraagt een verzekeraar of de gemeente erom." beeld={trafo} alt="Koperen rail in een stroomruimte, waarop metalen delen van het gebouw zijn aangesloten" />
 
   <section class="wrap grid gap-12 border-t border-lijn py-14 md:grid-cols-2 lg:py-20">
     <div class="flex flex-col gap-5">
@@ -28,9 +28,7 @@ import trafo from '../assets/fotos/00-trafo-ruimte-potentiaalvereffening.jpg';
   </section>
 
   <Faq vragen={[
-    { v: 'Wanneer heb ik een risicoanalyse nodig?', a: 'Als uw verzekeraar of de gemeente erom vraagt. Of als u wilt weten of uw gebouw beveiliging nodig heeft. Ook als het gebouw een ander gebruik krijgt, kan een nieuwe berekening nodig zijn.' },
-    { v: 'Moeten jullie daarvoor langskomen?', a: 'Meestal wel. We bekijken het gebouw en de omgeving. Voor de berekening telt ook wat er binnen gebeurt en hoeveel mensen er komen. Heeft u tekeningen of foto\'s? Stuur die gerust vooraf mee.' },
+    { v: 'Wanneer heb ik een risicoanalyse nodig?', a: 'Meestal alleen als uw verzekeraar of de gemeente erom vraagt. Ook als een gebouw een ander gebruik krijgt, kan een nieuwe berekening nodig zijn. Twijfelt u? Bel ons gerust.' },
   ]} />
 
-  <Afsluiter kop="Wilt u weten welke klasse uw gebouw nodig heeft?" />
 </Base>

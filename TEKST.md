@@ -48,3 +48,7 @@ Uitzondering: "bliksemafleider" mag, omdat bezoekers daarop zoeken.
 - Geen klantnamen of logo's (ook niet Bavaria) zonder toestemming van die klant.
 - SIM-subsidie niet als argument gebruiken.
 - Reviews, klantquotes en projectgegevens volgen misschien later: niets verzinnen, ONTBREEKT laten staan.
+
+## Feedback eigenaar (Martijn, 22-12-2026)
+- Risicoanalyse niet actief aanbieden: niet in menu, geen blokken, knoppen of "die maken we voor u". Alleen een korte, neutrale uitlegpagina, gelinkt vanaf Normen.
+- Zonnepanelen: meer panelen = grotere schade bij een inslag (niet: grotere kans op inslag).
