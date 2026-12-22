@@ -18,7 +18,6 @@ import henkenshage3 from '../assets/fotos/video-kasteel-henkenshage-3.jpg';
 /*
  * Projecten ("Ons werk"). Teksten komen van de huidige site, herschreven op B1-niveau (TEKST.md).
  * Video's: eigen films van de huidige site (public/video/), stills daaruit in src/assets/fotos/video-*.
- * Wat de eigenaar nog moet aanleveren staat in `ontbreekt` en wordt op de pagina als ONTBREEKT getoond.
  */
 export type Beeld = { beeld: ImageMetadata; alt: string; positie?: string };
 export type Project = {
@@ -39,7 +38,6 @@ export type Project = {
   positie: string;
   video?: { src: string; poster: ImageMetadata; staand: boolean; duur: string; titel: string };
   stills?: Beeld[];
-  ontbreekt: string;
 };
 
 export const projecten: Project[] = [
@@ -58,7 +56,6 @@ export const projecten: Project[] = [
     beeld: sintJan,
     alt: "De Sint-Janskathedraal in 's-Hertogenbosch",
     positie: 'center 30%',
-    ontbreekt: 'film of foto\'s van het werk, omvang, planning en een quote van de opdrachtgever',
   },
   {
     slug: 'kasteel-gemert',
@@ -85,7 +82,6 @@ export const projecten: Project[] = [
       { beeld: gemert3, alt: 'Leiding langs de dakrand van het kasteel, met bomen en water beneden' },
       { beeld: gemert1, alt: 'Het leien dak met dakkapellen en schoorstenen' },
     ],
-    ontbreekt: 'jaar, beschermingsklasse en een quote van de opdrachtgever',
   },
   {
     slug: 'kasteel-henkenshage',
@@ -107,7 +103,6 @@ export const projecten: Project[] = [
       { beeld: henkenshage2, alt: 'Bevestigen van de leiding aan het metselwerk' },
       { beeld: henkenshage3, alt: 'De torenspits van het kasteel van bovenaf' },
     ],
-    ontbreekt: 'plaats, jaar, beschermingsklasse en resultaat',
   },
   {
     slug: 'kapel-biezenmortel',
@@ -130,7 +125,6 @@ export const projecten: Project[] = [
       { beeld: biezenmortel3, alt: 'Het leien dak van de kapel van dichtbij' },
       { beeld: biezenmortel1, alt: 'De kapel van bovenaf, tussen de bomen' },
     ],
-    ontbreekt: 'jaar, opdrachtgever en resultaat',
   },
   {
     slug: 'kerktoren-buren',
@@ -148,7 +142,6 @@ export const projecten: Project[] = [
     beeld: buren,
     alt: 'Kerktoren in Buren',
     positie: 'center 35%',
-    ontbreekt: 'film of foto\'s, oplevering en resultaat',
   },
   {
     slug: 'kerk-helenaveen',
@@ -171,6 +164,5 @@ export const projecten: Project[] = [
       { beeld: helenaveen3, alt: 'Het pannendak met zonnepanelen' },
       { beeld: helenaveen1, alt: 'Zonnepanelen op het dak van de kerk' },
     ],
-    ontbreekt: 'jaar, nieuwe functie van het gebouw en resultaat',
   },
 ];

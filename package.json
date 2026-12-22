@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check:svg": "node scripts/check-preserved-svg.mjs",
-    "build:live": "LIVE=1 astro build && node scripts/check-preserved-svg.mjs",
+    "build:live": "LIVE=1 astro build && node scripts/check-preserved-svg.mjs && node scripts/check-live.mjs",
     "zip:live": "npm run build:live && node scripts/maak-zip.mjs"
   },
   "dependencies": {

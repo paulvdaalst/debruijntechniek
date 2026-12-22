@@ -118,7 +118,7 @@ const label = 'mb-1.5 block font-semibold';
     form.classList.add('hidden');
     bevestiging.classList.remove('hidden');
     bevestiging.classList.add('flex');
-    if (preview) bevestiging.insertAdjacentHTML('beforeend', '<p class="ontbreekt"><strong>PREVIEW:</strong> er is niets verstuurd. Dat werkt pas op de live site.</p>');
+    if (preview) bevestiging.insertAdjacentHTML('beforeend', '<p class="preview-melding"><strong>PREVIEW:</strong> er is niets verstuurd. Dat werkt pas op de live site.</p>');
     bevestiging.focus();
   }
   if (new URLSearchParams(location.search).get('aanvraag') === 'verzonden') toonBevestiging();

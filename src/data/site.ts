@@ -7,7 +7,7 @@ export const bedrijf = {
   werkgebied: "ca. 100 km rond 's-Hertogenbosch",
 };
 
-export type MenuItem = { titel: string; sub: string; href: string; ontbreekt?: boolean };
+export type MenuItem = { titel: string; sub: string; href: string };
 export type Menu = { id: string; label: string; items: MenuItem[] };
 
 /* Navigatie volgens canvas "Navigatie" (Paul, 15-12-2026, voorlopig). */

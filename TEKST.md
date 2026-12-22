@@ -47,7 +47,7 @@ Uitzondering: "bliksemafleider" mag, omdat bezoekers daarop zoeken.
 - Geen prijzen. Hooguit: "We proberen altijd een eerlijke prijs te rekenen."
 - Geen klantnamen of logo's (ook niet Bavaria) zonder toestemming van die klant.
 - SIM-subsidie niet als argument gebruiken.
-- Reviews, klantquotes en projectgegevens volgen misschien later: niets verzinnen, ONTBREEKT laten staan.
+- Reviews, klantquotes en projectgegevens volgen misschien later. Tot dan weglaten (Paul, 22-12-2026): niets verzinnen en ook geen ONTBREEKT-vak.
 
 ## Feedback eigenaar (Martijn, 22-12-2026)
 - Risicoanalyse niet actief aanbieden: niet in menu, geen blokken, knoppen of "die maken we voor u". Alleen een korte, neutrale uitlegpagina, gelinkt vanaf Normen.
