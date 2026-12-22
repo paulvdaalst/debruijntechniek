@@ -4,6 +4,7 @@ import PaginaKop from '../components/PaginaKop.astro';
 import Icoon from '../components/Icoon.astro';
 import { bedrijf, vacatureMail } from '../data/site';
 import monteur from '../assets/fotos/05-monteur-op-rieten-kap.jpg';
+import Ld from '../components/Ld.astro';
 
 const mail = vacatureMail;
 const vacatures = [
@@ -22,10 +23,23 @@ const vacatures = [
     bieden: ['Salaris volgens de cao Metaal en Techniek.', 'Uren en dagen in overleg.', 'Bedrijfsauto, werkkleding, gereedschap en meetapparatuur.', 'Werk op kerken, kastelen en molens, in een klein team.'],
   },
 ];
+const adres = { '@type': 'PostalAddress', streetAddress: bedrijf.adres[0], postalCode: '5223 VN', addressLocality: "'s-Hertogenbosch", addressRegion: 'Noord-Brabant', addressCountry: 'NL' };
+const vacatureLd = vacatures.map((v) => ({
+  '@type': 'JobPosting',
+  title: v.titel,
+  description: [v.kort, ...v.doen, ...v.vragen, ...v.bieden].join(' '),
+  datePosted: '2026-12-14',
+  employmentType: v.id === 'monteur' ? ['FULL_TIME', 'PART_TIME'] : ['PART_TIME'],
+  hiringOrganization: { '@type': 'Organization', '@id': 'https://debruijntechniek.nl/#bedrijf', name: 'MB Techniek', sameAs: 'https://debruijntechniek.nl/', logo: 'https://debruijntechniek.nl/logo.png' },
+  jobLocation: { '@type': 'Place', address: adres },
+  ...(v.id === 'monteur' ? { baseSalary: { '@type': 'MonetaryAmount', currency: 'EUR', value: { '@type': 'QuantitativeValue', minValue: 2600, maxValue: 3700, unitText: 'MONTH' } } } : {}),
+  directApply: false,
+}));
 ---
-<Base titel="Werken bij MB Techniek: vacatures" beschrijving="Vacatures bij MB Techniek: monteur en inspecteur bliksembeveiliging, regio 's-Hertogenbosch. Werk op kerken, kastelen en monumenten.">
+<Base titel="Werken bij: vacatures monteur en inspecteur" beschrijving="Vacatures bij MB Techniek: monteur en inspecteur bliksembeveiliging, regio 's-Hertogenbosch. Werk op kerken, kastelen en monumenten.">
   <PaginaKop kruimel={[['Meer'], ['Werken bij']]} titel="Werken op plekken waar anderen alleen op bezoek komen" intro="Een klein bedrijf met korte lijnen en veel eigen verantwoordelijkheid. De ene dag sta je aan een kerktoren, de volgende op een bedrijfsdak. Binnen ongeveer 100 km rond 's-Hertogenbosch." beeld={monteur} alt="Monteur met valbeveiliging aan het werk op een rieten kap" positie="center 30%" actie={false} tweede={{ tekst: 'Bekijk de vacatures', href: '#vacatures' }} />
 
+  {vacatureLd.map((d) => <Ld data={d} />)}
   <section id="vacatures" class="wrap border-t border-lijn py-14 lg:py-20">
     <div class="mb-6 flex flex-col gap-3">
       <h2 class="text-[1.75rem] md:text-[2.125rem]">Vacatures</h2>

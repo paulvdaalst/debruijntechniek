@@ -1,0 +1,25 @@
+# MB Techniek: instellingen voor de Strato-server (Apache).
+
+# Oude adressen van de vorige site sturen we blijvend door naar de nieuwe pagina's.
+# Zo blijven links en Google-resultaten werken.
+RedirectMatch 301 ^/aanleg\.html$                /aanleg-en-herstel/
+RedirectMatch 301 ^/contact\.html$               /contact/
+RedirectMatch 301 ^/inspectie\.html$             /keuring/
+RedirectMatch 301 ^/klassen\.html$               /normen/
+RedirectMatch 301 ^/over\.html$                  /over-ons/
+RedirectMatch 301 ^/privacy\.html$               /privacy/
+RedirectMatch 301 ^/projecten\.html$             /projecten/
+RedirectMatch 301 ^/rieten-kap\.html$            /woningen/
+RedirectMatch 301 ^/rijksmonumenten\.html$       /monumenten-en-kerken/
+RedirectMatch 301 ^/vacatures\.html$             /werken-bij/
+RedirectMatch 301 ^/vacature-inspecteur\.html$   /werken-bij/
+RedirectMatch 301 ^/vacature-monteur\.html$      /werken-bij/
+RedirectMatch 301 ^/zonnepanelen\.html$          /zonnepanelen/
+
+# Pagina die niet bestaat
+ErrorDocument 404 /404.html
+
+# Het instellingenbestand van het formulier nooit tonen
+<Files "aanvraag-config.php">
+  Require all denied
+</Files>

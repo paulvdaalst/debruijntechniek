@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check:svg": "node scripts/check-preserved-svg.mjs"
+    "check:svg": "node scripts/check-preserved-svg.mjs",
+    "build:live": "LIVE=1 astro build && node scripts/check-preserved-svg.mjs",
+    "zip:live": "npm run build:live && node scripts/maak-zip.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.1",

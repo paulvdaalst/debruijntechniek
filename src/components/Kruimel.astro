@@ -1,7 +1,12 @@
 ---
 interface Props { pad: [string, string?][] }
 const { pad } = Astro.props;
+import Ld from './Ld.astro';
+const site = Astro.site!;
+const items = [['Home', '/'] as [string, string?], ...pad.slice(0, -1).filter(([, h]) => h), [pad[pad.length - 1][0], Astro.url.pathname] as [string, string?]];
+const kruimelLd = { '@type': 'BreadcrumbList', itemListElement: items.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(href!, site).href })) };
 ---
+<Ld data={kruimelLd} />
 <nav aria-label="Kruimelpad" class="text-sm text-steen">
   <a href="/" class="hover:text-kalk">Home</a>
   {pad.map(([t, href], i) => (

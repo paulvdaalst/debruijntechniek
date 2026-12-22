@@ -3,10 +3,39 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Onderbalk from '../components/Onderbalk.astro';
+import { live } from '../data/live';
+import Ld from '../components/Ld.astro';
+import { bedrijf, email, sociaal } from '../data/site';
 
 interface Props { titel: string; beschrijving: string }
 const { titel, beschrijving } = Astro.props;
-const volledigeTitel = Astro.url.pathname === '/' ? titel : `${titel} | MB Techniek bliksembeveiliging`;
+const volledigeTitel = Astro.url.pathname === '/' ? titel : `${titel} | MB Techniek`;
+const url = new URL(Astro.url.pathname, Astro.site);
+const ogBeeld = new URL('/og.jpg', Astro.site);
+// Bedrijfsgegevens voor zoekmachines en AI-assistenten (overgenomen van de vorige site, bijgewerkt
+// naar de antwoorden van de eigenaar: geen prijzen, certificaten of reviews).
+const organisatie = {
+  '@type': 'ElectricalContractor',
+  '@id': 'https://debruijntechniek.nl/#bedrijf',
+  name: bedrijf.naam,
+  alternateName: 'MB Techniek Bliksembeveiliging',
+  description: 'Keuring (inspectie), ontwerp en aanleg van bliksembeveiliging. Specialist in kerken, torens, kastelen en rijksmonumenten, ook voor bedrijven en woningen. Familiebedrijf sinds 1961.',
+  url: 'https://debruijntechniek.nl/',
+  logo: 'https://debruijntechniek.nl/logo.png',
+  image: ogBeeld.href,
+  telephone: '+31732089194',
+  email,
+  vatID: 'NL004827324B69',
+  foundingDate: '2023',
+  founder: { '@type': 'Person', name: 'Martijn de Bruijn' },
+  address: { '@type': 'PostalAddress', streetAddress: bedrijf.adres[0], postalCode: '5223 VN', addressLocality: "'s-Hertogenbosch", addressRegion: 'Noord-Brabant', addressCountry: 'NL' },
+  areaServed: { '@type': 'GeoCircle', geoMidpoint: { '@type': 'GeoCoordinates', latitude: 51.6978, longitude: 5.3037 }, geoRadius: '100000' },
+  knowsAbout: ['bliksembeveiliging', 'bliksemafleider', 'keuring bliksembeveiliging', 'inspectie bliksembeveiliging', 'aarding', 'overspanningsbeveiliging', 'NEN-EN-IEC 62305', 'NEN 1014', 'bliksembeveiliging kerktoren', 'bliksembeveiliging rijksmonument', 'bliksembeveiliging rieten kap', 'bliksembeveiliging zonnepanelen'],
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Wat we doen', itemListElement: [
+    'Keuring en inspectie van bliksembeveiliging', 'Ontwerp, aanleg en herstel van bliksembeveiliging', 'Onderhoud en inspectiecontract', 'Risicoanalyse', 'Bliksembeveiliging bij zonnepanelen',
+  ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })) },
+  sameAs: sociaal.map((s) => s.href),
+};
 ---
 <!doctype html>
 <html lang="nl">
@@ -16,8 +45,20 @@ const volledigeTitel = Astro.url.pathname === '/' ? titel : `${titel} | MB Techn
     <title>{volledigeTitel}</title>
     <meta name="description" content={beschrijving} />
     <meta name="theme-color" content="#1b262c" />
-    <!-- Ontwerpversie: niet indexeren tot de eigenaar akkoord geeft. -->
-    <meta name="robots" content="noindex" />
+    <!-- Previews niet indexeren; alleen de livegangversie (LIVE=1) mag in Google. -->
+    {!live && <meta name="robots" content="noindex" />}
+    {live && <link rel="canonical" href={url} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MB Techniek" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:title" content={volledigeTitel} />
+    <meta property="og:description" content={beschrijving} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={ogBeeld} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Ld data={organisatie} />
     <link rel="icon" href="/icoon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/icoon-180.png" />
     <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
