@@ -11,6 +11,7 @@ Astro 5 + Tailwind CSS 4, statisch. Taal van de site: Nederlands, u-vorm.
   tikdoelen ≥ 44 × 44 px, labels in de tekeningen ≥ 12 px waar het kan.
 - Ontbrekende content verzin je niet: gebruik `<Ontbreekt>` (zichtbaar vak "ONTBREEKT: …").
   Geen verzonnen getallen, quotes, klantlogo's of certificaten.
+  Zo'n vak is alleen voor previews: `npm run build:live` stopt zolang er nog één zichtbaar is.
 - Eén hoofdactie per pagina, overal hetzelfde label: "Plan een keuring".
 - Alle teksten op B1-niveau volgens TEKST.md: korte zinnen, gewone woorden, geen normnummers
   in koppen of intro's, vaktermen alleen met uitleg erbij (besluit Paul, 15-12-2026).
@@ -26,6 +27,7 @@ Astro 5 + Tailwind CSS 4, statisch. Taal van de site: Nederlands, u-vorm.
 ## Niet doen
 - Geen Netlify-specifieke functies (Netlify Forms, redirects in netlify.toml, functions). De live site komt bij Strato
   als gewone statische bestanden uit `dist/`; Netlify is alleen voor previews van pull requests.
-- Niets uitrollen naar of wijzigen op de live site debruijntechniek.nl.
+- Niets uitrollen naar de live site debruijntechniek.nl, behalve als de eigenaar (Martijn) dat zelf vraagt.
+  Volg dan strato/LEESMIJ.md en bouw met `npm run build:live` (niet `npm run build`).
 - Geen stockfoto's of gegenereerde beelden; alleen eigen foto's uit `src/assets/fotos/`.
 - `noindex` staat in alle gewone builds (previews). Alleen `npm run build:live` / `zip:live` (LIVE=1) laat hem weg; zie strato/LEESMIJ.md.

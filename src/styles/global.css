@@ -84,11 +84,12 @@
   .eyebrow::before{content:"";width:1.25rem;height:2px;background:var(--color-zand)}
 
   /* Zichtbaar vak voor content die de eigenaar nog moet leveren. */
-  .ontbreekt{border:1px dashed #6b7a83;background:var(--color-hover);color:var(--color-zacht);
+  /* .preview-melding: zelfde vak, alleen in previews na het versturen van het formulier. */
+  .ontbreekt,.preview-melding{border:1px dashed #6b7a83;background:var(--color-hover);color:var(--color-zacht);
     padding:.625rem .875rem;font-size:.875rem;line-height:1.45}
-  .ontbreekt strong{color:var(--color-kalk);font-weight:650}
-  .op-papier .ontbreekt{background:#e4ddcf;border-color:#8a8170;color:var(--color-inkt-zacht)}
-  .op-papier .ontbreekt strong{color:var(--color-inkt)}
+  .ontbreekt strong,.preview-melding strong{color:var(--color-kalk);font-weight:650}
+  .op-papier .ontbreekt,.op-papier .preview-melding{background:#e4ddcf;border-color:#8a8170;color:var(--color-inkt-zacht)}
+  .op-papier .ontbreekt strong,.op-papier .preview-melding strong{color:var(--color-inkt)}
 
   /* Bewaarde tekening: altijd op de achtergrondkleur, zodat labels 4,95:1 halen. */
   .tekening-vak{background:var(--color-bg);border:1px solid var(--color-lijn);border-radius:8px}

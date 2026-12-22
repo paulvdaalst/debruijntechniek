@@ -1,6 +1,6 @@
 ---
-/* Veelgestelde vragen op het papierkleurige leesvlak. Antwoord null = nog aan te leveren door de eigenaar. */
-interface Props { vragen: { v: string; a: string | null; ontbreekt?: string }[]; kop?: string }
+/* Veelgestelde vragen op het papierkleurige leesvlak. Elke vraag heeft een antwoord. */
+interface Props { vragen: { v: string; a: string }[]; kop?: string }
 const { vragen, kop = 'Veelgestelde vragen' } = Astro.props;
 import Ld from './Ld.astro';
 const beantwoord = vragen.filter((q) => q.a);
@@ -18,7 +18,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: beantwoord.map((q) => ({ '@type'
             <svg class="size-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
           </summary>
           <div class="max-w-[62ch] pb-5 text-inkt-zacht">
-            {q.a ? <p>{q.a}</p> : <div class="ontbreekt"><strong>ONTBREEKT:</strong> {q.ontbreekt ?? 'antwoord eigenaar'}</div>}
+            <p>{q.a}</p>
           </div>
         </details>
       ))}
