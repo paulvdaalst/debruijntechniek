@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PreservedSvg from '../components/PreservedSvg.astro';
-import Ontbreekt from '../components/Ontbreekt.astro';
 import Faq from '../components/Faq.astro';
 import Afsluiter from '../components/Afsluiter.astro';
 import Icoon from '../components/Icoon.astro';
@@ -13,7 +12,7 @@ import leien from '../assets/fotos/01-leien-dak-afleider-in-kilgoot.jpg';
 
 const waarom = [
   { kop: 'Hoogte in plaats van oppervlak', tekst: 'Bij een plat dak kijken we vooral naar de oppervlakte. Bij een toren telt de hoogte. Daarom controleren we op een tekening van de zijkant, stap voor stap, waar de bliksem kan inslaan.', link: { href: '#rollende-bol', tekst: 'Wat is de rollende bol?' } },
-  { kop: 'Het past bij het gebouw', tekst: 'Waar de leiding loopt bepalen we vooraf op tekening, niet pas op het dak. We kiezen een route en materiaal die bij het gebouw passen: langs een hoek, of achter een uitspringende strook in de gevel. Het materiaal gaat lang mee.', ontbreekt: 'voorbeeldtekening (route van de leiding)' },
+  { kop: 'Het past bij het gebouw', tekst: 'Waar de leiding loopt bepalen we vooraf op tekening, niet pas op het dak. We kiezen een route en materiaal die bij het gebouw passen: langs een hoek, of achter een uitspringende strook in de gevel. Het materiaal gaat lang mee.' },
   { kop: 'Toestemming en tekening', tekst: 'Gemeente of monumentencommissie wil vooraf zien wat er gaat gebeuren. Daarvoor is een goede tekening nodig. Die maken we, en we helpen u bij de aanvraag.' },
 ];
 const klassen = [
@@ -40,7 +39,6 @@ const sintJan = projecten.find((p) => p.slug === 'sint-janskathedraal')!;
     </div>
     <div class="relative">
       <Image src={torenspits} alt="Gerestaureerde torenspits met ui en windvaan, met de rivier op de achtergrond" widths={[480, 768, 1024]} sizes="(min-width: 1024px) 480px, 100vw" class="h-80 w-full rounded-lg object-cover sm:h-[28rem] lg:h-full lg:min-h-[34rem]" style="object-position:center 25%" loading="eager" />
-      <Ontbreekt class="absolute bottom-3 left-3 right-3 sm:right-auto">dronevideo als stille loop (5 tot 10 s), met pauzeknop</Ontbreekt>
     </div>
   </section>
 
@@ -57,7 +55,6 @@ const sintJan = projecten.find((p) => p.slug === 'sint-janskathedraal')!;
               <h3 class="text-[1.375rem] md:text-2xl">{w.kop}</h3>
               <p class="max-w-[62ch] text-zacht">{w.tekst}</p>
               {w.link && <a href={w.link.href} class="tekstlink self-start">{w.link.tekst}</a>}
-              {w.ontbreekt && <Ontbreekt class="self-start">{w.ontbreekt}</Ontbreekt>}
             </div>
           </li>
         ))}
@@ -158,9 +155,9 @@ const sintJan = projecten.find((p) => p.slug === 'sint-janskathedraal')!;
 
   <Faq vragen={[
     { v: 'Mag bliksembeveiliging op een rijksmonument?', a: 'Ja, en het wordt juist aangeraden. Voor werk aan de buitenkant is meestal wel toestemming van de gemeente nodig. Daar hoort een tekening bij waarop staat waar de leidingen komen te lopen. Die maken we, en we helpen u bij de aanvraag.' },
-    { v: 'Hoe vaak moet een kerk gekeurd worden?', a: null },
-    { v: 'Wat moeten wij als kerkbestuur regelen voor de keuring?', a: null, ontbreekt: 'toegang toren, hoogwerker, aanwezigheid' },
-    { v: 'Wat vraagt onze verzekeraar?', a: null },
+    { v: 'Hoe vaak moet een kerk gekeurd worden?', a: 'Dat hangt af van uw verzekeraar en van het gebouw. Meestal is het eens in de één tot vier jaar. Wat voor u geldt, leggen we vast. U krijgt vanzelf bericht als de volgende keuring nodig is.' },
+    { v: 'Wat moeten wij als kerkbestuur regelen voor de keuring?', a: 'Zorg dat we in de toren en bij de meterkast kunnen. Spreek af wie ons binnenlaat. Is er een hoogwerker of steiger nodig, dan staat dat vooraf apart in de offerte.' },
+    { v: 'Wat vraagt onze verzekeraar?', a: 'Dat verschilt per verzekeraar. Sommige eisen bliksembeveiliging, een zwaardere klasse of een keuring op vaste momenten. Vraag het na voordat u begint. Wij rekenen dan uit wat er nodig is om aan de eis te voldoen.' },
   ]} />
 
   <!-- 7. Verwijzing vakpartners -->

@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import PaginaKop from '../components/PaginaKop.astro';
-import Ontbreekt from '../components/Ontbreekt.astro';
 import Icoon from '../components/Icoon.astro';
 import { bedrijf, vacatureMail } from '../data/site';
 import monteur from '../assets/fotos/05-monteur-op-rieten-kap.jpg';
@@ -30,7 +29,6 @@ const vacatures = [
   <section id="vacatures" class="wrap border-t border-lijn py-14 lg:py-20">
     <div class="mb-6 flex flex-col gap-3">
       <h2 class="text-[1.75rem] md:text-[2.125rem]">Vacatures</h2>
-      <Ontbreekt label="TE CONTROLEREN" class="self-start">staan deze twee vacatures nog open, en kloppen salaris en voorwaarden nog?</Ontbreekt>
     </div>
     <div class="border-t border-lijn">
       {vacatures.map((v) => (

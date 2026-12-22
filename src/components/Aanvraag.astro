@@ -1,6 +1,5 @@
 ---
 import { bedrijf, aanvraagMail } from '../data/site';
-import Ontbreekt from './Ontbreekt.astro';
 const gebouwtypen = ['Kerk of kapel', 'Toren', 'Kasteel', 'Ander monument', 'Woning met rieten kap', 'Andere woning', 'Bedrijf of industrie', 'Agrarisch'];
 const laatste = ['Weet ik niet', 'Minder dan 2 jaar geleden', '2 tot 4 jaar geleden', 'Langer dan 4 jaar geleden', 'Nooit gekeurd'];
 const veld = 'block w-full min-h-12 rounded-md border border-[#8a8170] bg-white px-3.5 py-2.5 text-base text-inkt placeholder:text-[#6b6455] focus:border-inkt focus:outline-2 focus:outline-offset-1 focus:outline-inkt';
@@ -96,8 +95,7 @@ const label = 'mb-1.5 block font-semibold';
       <div class="hidden flex-col gap-4" data-bevestiging tabindex="-1">
         <p class="eyebrow !text-inkt-zacht"><span>Bevestiging</span></p>
         <h3 class="text-[1.75rem]">Bedankt, uw aanvraag is binnen.</h3>
-        <p class="text-inkt-zacht">Wij bekijken uw gegevens en foto's en nemen binnen <strong class="text-inkt">X</strong> werkdagen contact op. Spoed? Bel <a href={bedrijf.tel} class="num font-semibold text-inkt underline">{bedrijf.telefoon}</a>.</p>
-        <Ontbreekt>aantal werkdagen tot antwoord</Ontbreekt>
+        <p class="text-inkt-zacht">Wij bekijken uw gegevens en foto's en nemen zo snel mogelijk contact op. Spoed? Bel <a href={bedrijf.tel} class="num font-semibold text-inkt underline">{bedrijf.telefoon}</a>.</p>
       </div>
     </div>
   </div>

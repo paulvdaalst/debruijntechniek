@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PreservedSvg from '../components/PreservedSvg.astro';
-import Ontbreekt from '../components/Ontbreekt.astro';
 import Faq from '../components/Faq.astro';
 import Aanvraag from '../components/Aanvraag.astro';
 import Icoon from '../components/Icoon.astro';
@@ -51,7 +50,6 @@ const keten = [
           </li>
         ))}
       </ol>
-      <Ontbreekt class="self-start">voorbeeldrapport (pdf, geanonimiseerd)</Ontbreekt>
     </div>
     <div class="flex flex-col gap-5">
       <h2 class="text-[1.75rem] md:text-[2.125rem]">Wanneer opnieuw keuren?</h2>
@@ -112,6 +110,6 @@ const keten = [
   <Faq vragen={[
     { v: 'Is bliksembeveiliging verplicht?', a: 'Niet voor elk gebouw. Toch is het vaak wel nodig. Uw verzekeraar kan het eisen, of de gemeente bij een vergunning. Of een berekening laat zien dat het risico te groot is. Die berekening heet een risicoanalyse (volgens de norm NEN-EN-IEC 62305-2). Die maken we voor u.' },
     { v: 'Hoe vaak moet bliksembeveiliging gekeurd worden?', a: 'Dat hangt af van uw verzekeraar en van het gebouw. Meestal is het elke één tot vier jaar. Wat voor u geldt, zetten we in het contract.' },
-    { v: 'Hoe lang duurt een keuring, en moet ik erbij zijn?', a: null },
+    { v: 'Hoe lang duurt een keuring, en moet ik erbij zijn?', a: 'Dat hangt af van de grootte van het gebouw. U hoeft er niet de hele tijd bij te zijn. We moeten wel bij de meterkast kunnen, en zo nodig op het dak of in de toren. Spreek af wie ons binnenlaat.' },
   ]} />
 </Base>

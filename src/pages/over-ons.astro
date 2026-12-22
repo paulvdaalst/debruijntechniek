@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PaginaKop from '../components/PaginaKop.astro';
-import Ontbreekt from '../components/Ontbreekt.astro';
 import Afsluiter from '../components/Afsluiter.astro';
 import portret from '../assets/fotos/02-portret-eigenaar-hoogwerker-toren.jpg';
 
@@ -36,8 +35,9 @@ const tijdlijn = [
 
   <section class="wrap flex flex-col gap-6 border-t border-lijn py-14 lg:py-20">
     <div class="flex flex-col gap-3">
-      <h2 class="text-[1.75rem] md:text-[2.125rem]">Het team</h2>
-      <Ontbreekt class="self-start">wie werken er bij MB Techniek, met foto en rol (alleen met toestemming)</Ontbreekt>
+      <h2 class="text-[1.75rem] md:text-[2.125rem]">Wie u spreekt</h2>
+      <p class="max-w-[56ch] text-zacht md:text-lg">Martijn de Bruijn staat sinds 2008 zelf op de daken. In 2023 begon hij MB Techniek, met monumenten als specialiteit. In datzelfde jaar nam hij het werk van firma Habraken over.</p>
+      <p class="max-w-[56ch] text-zacht md:text-lg">Hij werkt nog altijd samen met zijn vader, Theo de Bruijn. Zo blijft de kennis van drie generaties in het bedrijf.</p>
     </div>
   </section>
 

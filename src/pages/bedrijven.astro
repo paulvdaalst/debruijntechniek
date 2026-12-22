@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import PaginaKop from '../components/PaginaKop.astro';
 import Tekening from '../components/Tekening.astro';
 import Lijst from '../components/Lijst.astro';
-import Ontbreekt from '../components/Ontbreekt.astro';
 import Faq from '../components/Faq.astro';
 import Afsluiter from '../components/Afsluiter.astro';
 import Icoon from '../components/Icoon.astro';
@@ -58,7 +57,7 @@ const diensten = [
   <Faq vragen={[
     { v: 'Is bliksembeveiliging verplicht voor een bedrijfspand?', a: 'Niet voor elk gebouw. Vaak eist de verzekeraar het, of de gemeente bij een vergunning. Of een berekening laat zien dat het risico te groot is. Die berekening heet een risicoanalyse, en die maken we voor u.' },
     { v: 'Hoe vaak moet het gekeurd worden?', a: 'Dat hangt af van uw verzekeraar en van het gebouw. Meestal is het elke één tot vier jaar. Wat voor u geldt, zetten we in het contract.' },
-    { v: 'Kunnen jullie keuren zonder dat ons bedrijf stilligt?', a: null, ontbreekt: 'antwoord eigenaar: werken tijdens bedrijfstijd, toegang tot het dak, veiligheidsregels' },
+    { v: 'Kunnen jullie keuren zonder dat ons bedrijf stilligt?', a: 'Ja. We werken vooral op het dak, langs de gevel en in de meterkast. Uw werk kan meestal gewoon doorgaan. Vooraf spreken we af wanneer we komen, hoe we op het dak komen en welke veiligheidsregels er bij u gelden.' },
   ]} />
 
   <Afsluiter kop="Wanneer is uw bedrijfspand voor het laatst gekeurd?" />

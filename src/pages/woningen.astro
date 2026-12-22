@@ -4,7 +4,6 @@ import Base from '../layouts/Base.astro';
 import PaginaKop from '../components/PaginaKop.astro';
 import Tekening from '../components/Tekening.astro';
 import Lijst from '../components/Lijst.astro';
-import Ontbreekt from '../components/Ontbreekt.astro';
 import Faq from '../components/Faq.astro';
 import Afsluiter from '../components/Afsluiter.astro';
 import riet from '../assets/fotos/04-rieten-kap-vanggeleiding.jpg';
@@ -65,7 +64,6 @@ const ontwerp = [
     <div class="flex flex-col gap-3">
       <h2 class="text-[1.75rem] md:text-[2.125rem]">Ook uw apparatuur beschermd</h2>
       <p class="max-w-[52ch] text-zacht">Een inslag in de buurt kan een stroompiek geven op het stroomnet, de kabel of de antenne. Dure audio, computers en domotica kunnen daar kapot van gaan. Bescherming tegen stroompieken in de meterkast helpt daartegen.</p>
-      <Ontbreekt class="self-start">wat MB Techniek hier precies levert en aanlegt (of samenwerkt met een elektricien)</Ontbreekt>
     </div>
     <div class="flex flex-col gap-3">
       <h2 class="text-[1.75rem] md:text-[2.125rem]">Wat vraagt uw verzekeraar?</h2>
@@ -74,9 +72,9 @@ const ontwerp = [
   </section>
 
   <Faq vragen={[
-    { v: 'Is bliksembeveiliging verplicht op een rieten dak?', a: null, ontbreekt: 'antwoord eigenaar: wettelijke plicht, eisen verzekeraar en gemeente' },
+    { v: 'Is bliksembeveiliging verplicht op een rieten dak?', a: 'Er is geen algemene wet die het verplicht. Toch is het vaak wel nodig. Uw verzekeraar kan het eisen, of de gemeente vraagt erom bij een vergunning. Bij een rieten dak stellen verzekeraars vaker eisen. Vraag het daarom na voordat u begint.' },
     { v: 'Wat kost bliksembeveiliging voor een rieten kap?', a: 'Dat verschilt per woning. Het hangt af van de grootte van het dak en hoe we erbij kunnen. U krijgt vooraf een offerte. We proberen altijd een eerlijke prijs te rekenen.' },
-    { v: 'Kan het ook als het riet er al ligt?', a: null, ontbreekt: 'antwoord eigenaar' },
+    { v: 'Kan het ook als het riet er al ligt?', a: 'Ja. De leiding komt vrij boven het riet te liggen, op steunen. Zo zit er lucht tussen leiding en riet. Het beste moment is wel als het dak opnieuw wordt gedekt. Dan staat de steiger er al en ligt het riet open.' },
   ]} />
 
   <Afsluiter kop="Wanneer is uw rieten kap voor het laatst gekeurd?" />

@@ -1,14 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import PaginaKop from '../components/PaginaKop.astro';
-import Ontbreekt from '../components/Ontbreekt.astro';
 import Afsluiter from '../components/Afsluiter.astro';
 import Icoon from '../components/Icoon.astro';
 import { bedrijf, email } from '../data/site';
 import leien from '../assets/fotos/01-leien-dak-afleider-in-kilgoot.jpg';
 
 const partners = [
-  { kop: 'Restauratiearchitect', tekst: 'Wij leveren de tekening met de route van de leidingen voor de vergunning en de monumentencommissie. Zo weet u vooraf wat er zichtbaar wordt.', ontbreekt: 'voorbeeldtekening (route van de leiding) en een voorbeeld van een berekening' },
+  { kop: 'Restauratiearchitect', tekst: 'Wij leveren de tekening met de route van de leidingen voor de vergunning en de monumentencommissie. Zo weet u vooraf wat er zichtbaar wordt.' },
   { kop: 'Rietdekker', tekst: 'Wij maken de tekening, u weet hoe het dak wordt opgebouwd. Samen bepalen we waar de bevestigingen komen, voordat het riet erop gaat.', link: { href: '/woningen/', tekst: 'Over bliksembeveiliging op riet' } },
   { kop: 'Installateur van zonnepanelen', tekst: 'We kijken mee voordat de panelen gelegd worden: waar ze kunnen liggen, op welke afstand en wie wat aanlegt. Ook als we de panelen niet zelf leggen.', link: { href: '/zonnepanelen/', tekst: 'Over zonnepanelen en bliksembeveiliging' } },
   { kop: 'Aannemer en restauratiebedrijf', tekst: 'Wij werken in het tempo van de bouw of de restauratie. Staat de steiger er al, dan is dat het beste moment om de beveiliging aan te leggen.' },
@@ -25,13 +24,12 @@ const partners = [
           <h3 class="text-2xl">{p.kop}</h3>
           <p class="text-zacht">{p.tekst}</p>
           {p.link && <a href={p.link.href} class="tekstlink self-start">{p.link.tekst}</a>}
-          {p.ontbreekt && <Ontbreekt class="self-start">{p.ontbreekt}</Ontbreekt>}
         </li>
       ))}
     </ul>
   </section>
 
-  <section class="wrap grid gap-6 py-6 md:grid-cols-2">
+  <section class="wrap py-6">
     <div class="flex flex-col gap-3">
       <h2 class="text-[1.75rem] md:text-[2.125rem]">Direct overleggen</h2>
       <p class="max-w-[52ch] text-zacht">Bel of mail Martijn de Bruijn. Stuur gerust tekeningen of foto's mee.</p>
@@ -39,9 +37,6 @@ const partners = [
         <a href={bedrijf.tel} class="tekstlink num self-start">{bedrijf.telefoon}</a>
         <a href={`mailto:${email}`} class="tekstlink self-start">{email}</a>
       </div>
-    </div>
-    <div class="flex flex-col gap-3 md:pt-2">
-      <Ontbreekt>download: werkwijze of bestek-tekst voor architecten (pdf)</Ontbreekt>
     </div>
   </section>
 

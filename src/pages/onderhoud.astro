@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import PaginaKop from '../components/PaginaKop.astro';
 import Lijst from '../components/Lijst.astro';
-import Ontbreekt from '../components/Ontbreekt.astro';
 import Faq from '../components/Faq.astro';
 import Afsluiter from '../components/Afsluiter.astro';
 import pinakel from '../assets/fotos/03-pinakel-boven-marktplein.jpg';
@@ -23,14 +22,13 @@ import pinakel from '../assets/fotos/03-pinakel-boven-marktplein.jpg';
     <div class="flex flex-col gap-5">
       <h2 class="text-[1.75rem] md:text-[2.125rem]">U zit nergens aan vast</h2>
       <p class="max-w-[52ch] text-zacht md:text-lg">Vinden we iets dat kapot is? Dan mag u dat ook door een ander laten maken. Het contract verplicht u alleen tot de keuringen die we samen afspreken.</p>
-      <Ontbreekt class="self-start">looptijd en opzegtermijn van het contract</Ontbreekt>
     </div>
   </section>
 
   <Faq vragen={[
-    { v: 'Kan ik een contract afsluiten voor een installatie die een ander heeft aangelegd?', a: null, ontbreekt: 'antwoord eigenaar' },
+    { v: 'Kan ik een contract afsluiten voor een installatie die een ander heeft aangelegd?', a: 'Ja. Bij de eerste keuring meten we de hele installatie door. We keuren volgens de norm die gold toen hij werd aangelegd. Daarna keuren we op de momenten die we samen afspreken.' },
     { v: 'Wat gebeurt er als er bij een keuring iets kapot blijkt?', a: 'U krijgt het rapport met wat we gevonden hebben. U beslist zelf wie het herstelt: wij of een ander.' },
-    { v: 'Hoe lang duurt een keuring, en moet ik erbij zijn?', a: null },
+    { v: 'Hoe lang duurt een keuring, en moet ik erbij zijn?', a: 'Dat hangt af van de grootte van het gebouw. U hoeft er niet de hele tijd bij te zijn. We moeten wel bij de meterkast kunnen, en zo nodig op het dak of in de toren. Spreek af wie ons binnenlaat.' },
   ]} />
 
   <Afsluiter kop="Uw gebouwen in één contract?" />

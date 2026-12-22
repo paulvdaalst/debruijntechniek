@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import PaginaKop from '../components/PaginaKop.astro';
 import Lijst from '../components/Lijst.astro';
-import Ontbreekt from '../components/Ontbreekt.astro';
 import Faq from '../components/Faq.astro';
 import Afsluiter from '../components/Afsluiter.astro';
 import trafo from '../assets/fotos/00-trafo-ruimte-potentiaalvereffening.jpg';
@@ -25,13 +24,12 @@ import trafo from '../assets/fotos/00-trafo-ruimte-potentiaalvereffening.jpg';
       <p class="max-w-[52ch] text-zacht md:text-lg">De uitkomst is een beschermingsniveau: klasse I tot IV. Klasse I is de zwaarste bescherming, klasse IV de lichtste. Die klasse bepaalt daarna alles in het ontwerp.</p>
       <p class="max-w-[52ch] text-zacht">Een kleine kapel kan toch een zware klasse nodig hebben. Niet de grootte bepaalt de uitkomst, maar wat er in het gebouw gebeurt. Vakmensen noemen de berekening een risicoanalyse volgens NEN-EN-IEC 62305-2.</p>
       <a href="/normen/" class="tekstlink self-start">De vier klassen uitgelegd</a>
-      <Ontbreekt class="self-start">doorlooptijd van een risicoanalyse, en een voorbeeld (geanonimiseerd)</Ontbreekt>
     </div>
   </section>
 
   <Faq vragen={[
     { v: 'Wanneer heb ik een risicoanalyse nodig?', a: 'Als uw verzekeraar of de gemeente erom vraagt. Of als u wilt weten of uw gebouw beveiliging nodig heeft. Ook als het gebouw een ander gebruik krijgt, kan een nieuwe berekening nodig zijn.' },
-    { v: 'Moeten jullie daarvoor langskomen?', a: null, ontbreekt: 'antwoord eigenaar' },
+    { v: 'Moeten jullie daarvoor langskomen?', a: 'Meestal wel. We bekijken het gebouw en de omgeving. Voor de berekening telt ook wat er binnen gebeurt en hoeveel mensen er komen. Heeft u tekeningen of foto\'s? Stuur die gerust vooraf mee.' },
   ]} />
 
   <Afsluiter kop="Wilt u weten welke klasse uw gebouw nodig heeft?" />

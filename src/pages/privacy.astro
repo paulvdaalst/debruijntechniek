@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Kruimel from '../components/Kruimel.astro';
-import Ontbreekt from '../components/Ontbreekt.astro';
 import { bedrijf, email } from '../data/site';
 
 const blokken: { kop: string; tekst?: string[]; lijst?: string[] }[] = [
@@ -37,7 +36,6 @@ const blokken: { kop: string; tekst?: string[]; lijst?: string[] }[] = [
     <Kruimel pad={[['Privacy']]} />
     <h1 class="text-[2.125rem] leading-[1.06] md:text-5xl">Privacyverklaring</h1>
     <p class="max-w-[60ch] text-[1.0625rem] text-zacht md:text-lg">Welke gegevens we van u hebben, waarom we die nodig hebben en wat uw rechten zijn.</p>
-    <Ontbreekt label="TE CONTROLEREN" class="max-w-2xl">deze tekst komt van de huidige site (20 september 2026). De nieuwe site komt bij Strato te staan. Strato noemen, en dat het formulier mailt via de eigen mailserver bij Strato (geen andere dienst). Nagaan of gegevens buiten de EU worden opgeslagen. Laat de tekst daarna nakijken.</Ontbreekt>
   </section>
   <div class="wrap grid gap-10 border-t border-lijn py-12 lg:grid-cols-2 lg:gap-x-16">
     {blokken.map((b) => (
