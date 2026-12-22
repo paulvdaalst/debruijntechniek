@@ -55,10 +55,11 @@ Open Claude (een versie die bestanden op je computer en het internet kan gebruik
 6. **Uploaden:** open links de map `website`. Selecteer **alles wat erin staat** (niet de map zelf) en sleep het naar rechts, in de map van debruijntechniek.nl. Vraagt FileZilla of bestanden overschreven mogen worden: kies **Overschrijven**.
 
 ### Stap 4. Wat gebeurt er met de oude bestanden?
-- `index.html`, `robots.txt`, `sitemap.xml` en de map `fonts` worden **overschreven**. Dat is goed.
+- `index.html`, `robots.txt`, `sitemap.xml`, `logo.png`, de icoontjes en een deel van de map `fonts` worden **overschreven**. Dat is goed.
 - De oude pagina's (`contact.html`, `aanleg.html` enz.) blijven staan. Dat kan geen kwaad: wie zo'n oud adres opent, komt vanzelf op de nieuwe pagina terecht (dat regelt `.htaccess`). Zo blijven Google en oude links werken.
 - **Laat `aanvraag.php` staan** (het oude formulier) tot het nieuwe formulier werkt.
-- Opruimen mag later, als alles werkt: de oude `.html`-bestanden, `stijl.css`, `logo.png` en de mappen `svg` en `media`. Dat hoeft niet.
+- Opruimen mag later, als alles werkt: de oude `.html`-bestanden (behalve `index.html` en `404.html`), `stijl.css`, de mappen `svg` en `media`, en in de map `fonts` de twee bestanden die met `source-serif-4` beginnen. Dat hoeft niet.
+- **Niet weggooien:** `logo.png`, `icoon-32.png`, `icoon-180.png` en de andere bestanden in `fonts`. Die gebruikt de nieuwe site ook.
 
 ---
 
