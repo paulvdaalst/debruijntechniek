@@ -6,11 +6,14 @@ import Carrousel from '../components/Carrousel.astro';
 import Icoon from '../components/Icoon.astro';
 import torenspits from '../assets/fotos/08-torenspits-ui-windvaan.jpg';
 import pinakel from '../assets/fotos/03-pinakel-boven-marktplein.jpg';
-import monteur from '../assets/fotos/05-monteur-op-rieten-kap.jpg';
 import leien from '../assets/fotos/01-leien-dak-afleider-in-kilgoot.jpg';
 import riet from '../assets/fotos/04-rieten-kap-vanggeleiding.jpg';
+import { getImage } from 'astro:assets';
+import heroPosterBron from '../assets/fotos/hero-shots-poster.jpg';
 import platdak from '../assets/fotos/09-plat-dak-zonnepanelen-opvangstaaf.jpg';
 import portret from '../assets/fotos/02-portret-eigenaar-hoogwerker-toren.jpg';
+
+const heroPoster = await getImage({ src: heroPosterBron, width: 1280, format: 'webp' });
 
 const stappen = [
   ['Aanvraag met foto\'s', 'Adres, gebouwtype en een paar dakfoto\'s.'],
@@ -25,34 +28,57 @@ const doelgroepen = [
 ---
 <Base titel="Bliksembeveiliging voor monumenten, bedrijven en woningen | MB Techniek" beschrijving="Bliksembeveiliging voor kerken, rijksmonumenten, bedrijven en woningen volgens de norm voor bliksembeveiliging. Keuring (inspectie), ontwerp en aanleg vanuit 's-Hertogenbosch.">
 
-  <!-- 1. Hero: tekst, bewaarde torendoorsnede, eigen foto's -->
-  <section data-hero class="pt-6 pb-10 md:pt-8 lg:pb-14">
-    <!-- Hero in twee helften: tekst en knoppen links, kader met de tekening rechts (Paul, 15-12-2026).
-         Op mobiel staat het kader bovenaan over de volle breedte, daarboven niets (Paul, 18-12-2026).
-         De labels in de SVG worden kleiner dan 12 px; de SVG zelf blijft ongewijzigd. -->
-    <div class="wrap flow-root md:grid md:grid-cols-2 md:gap-8 lg:gap-12">
-      <figure class="tekening-vak mb-6 flex w-full flex-col items-center justify-center px-3 py-4 md:col-start-2 md:row-start-1 md:m-0 md:w-auto md:px-8 md:py-8">
-        <PreservedSvg naam="index-1" scroll={false} class="w-full max-w-[8.5rem] md:max-w-[12rem] lg:max-w-[14rem]" />
-        <figcaption class="num mt-3 hidden text-center font-maat text-[.8125rem] leading-snug text-steen sm:block">
-          Doorsnede van <span class="text-geel">+45,05</span> haan tot <span class="text-geel">0,00</span> peil
-        </figcaption>
-      </figure>
-      <div class="md:col-start-1 md:row-start-1 md:flex md:flex-col md:justify-center md:py-6">
-        <p class="eyebrow mt-1"><span>Derde generatie, sinds <span class="num">1961</span></span></p>
-        <h1 class="mt-4 text-[1.875rem] leading-[1.06] sm:text-[2.125rem] md:mt-5 md:text-5xl lg:text-[3.5rem]">Bliksembeveiliging voor monumenten, bedrijven en woningen</h1>
-        <p class="mt-4 max-w-[46ch] text-[1.0625rem] text-zacht md:mt-5 md:text-lg">Van haan tot peil: wij keuren, ontwerpen en leggen aan. Monumenten zijn onze specialiteit. We werken met materiaal dat lang meegaat, en de installatie past bij het gebouw. Ze voldoet aan de norm voor bliksembeveiliging.</p>
-        <div class="mt-6 flex flex-col gap-3 max-sm:clear-both sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
-          <a href="/keuring/#aanvraag" class="knop">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
-          <a href="/monumenten-en-kerken/" class="knop-rand sm:border-0 sm:px-0 sm:underline sm:decoration-zand sm:underline-offset-4 sm:hover:bg-transparent">Bekijk monumentenprojecten</a>
-        </div>
-      </div>
-      <div class="clear-both grid grid-cols-3 gap-2 pt-6 md:col-span-2 md:gap-4 md:pt-0">
-        <Image src={torenspits} alt="Gerestaureerde torenspits met windvaan en bliksemleiding, rivier op de achtergrond" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" loading="eager" />
-        <Image src={pinakel} alt="Stenen torentje met bliksemleiding, hoog boven een marktplein" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" style="object-position:center 60%" loading="eager" />
-        <Image src={monteur} alt="Monteur met valbeveiliging aan het werk op een rieten kap" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" style="object-position:center 30%" loading="eager" />
+  <!-- 1. Hero (EXPERIMENT, Paul 22-12-2026): korte shots uit eigen projectfilms als bewegende achtergrond.
+       Geen geluid, 14 s lus, 1,6 MB. Bij "minder beweging" of zonder JavaScript blijft de poster staan.
+       De bewaarde torendoorsnede staat nu in het rijtje eronder, op de plek van de derde foto. -->
+  <section data-hero class="relative isolate overflow-hidden">
+    <div class="absolute inset-0 -z-10" aria-hidden="true">
+      <video class="size-full object-cover" src="/video/hero-shots.mp4" poster={heroPoster.src} muted loop playsinline preload="none" data-hero-video></video>
+      <div class="absolute inset-0 bg-bg/75 md:bg-transparent md:bg-[linear-gradient(90deg,rgb(27_38_44/.92)_0%,rgb(27_38_44/.82)_45%,rgb(27_38_44/.35)_100%)]"></div>
+      <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg to-transparent"></div>
+    </div>
+    <div class="wrap relative flex min-h-[30rem] flex-col justify-center pt-10 pb-20 md:min-h-[34rem] md:pt-12 md:pb-20 lg:min-h-[38rem]">
+      <p class="eyebrow"><span>Derde generatie, sinds <span class="num">1961</span></span></p>
+      <h1 class="mt-4 max-w-[18ch] text-[1.875rem] leading-[1.06] sm:text-[2.125rem] md:mt-5 md:text-5xl lg:text-[3.5rem]">Bliksembeveiliging voor monumenten, bedrijven en woningen</h1>
+      <p class="mt-4 max-w-[46ch] text-[1.0625rem] text-kalk/90 md:mt-5 md:text-lg">Van haan tot peil: wij keuren, ontwerpen en leggen aan. Monumenten zijn onze specialiteit. We werken met materiaal dat lang meegaat, en de installatie past bij het gebouw. Ze voldoet aan de norm voor bliksembeveiliging.</p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+        <a href="/keuring/#aanvraag" class="knop">Plan een keuring <Icoon naam="chevron" class="size-5" /></a>
+        <a href="/monumenten-en-kerken/" class="knop-rand sm:border-0 sm:px-0 sm:underline sm:decoration-zand sm:underline-offset-4 sm:hover:bg-transparent">Bekijk monumentenprojecten</a>
       </div>
     </div>
+    <button type="button" class="absolute right-3 bottom-3 hidden size-11 items-center justify-center rounded-full border border-kalk/40 bg-bg/70 text-kalk hover:bg-hover md:right-6 md:bottom-6" aria-label="Pauzeer de achtergrondfilm" data-hero-knop>
+      <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true" data-pauze><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+      <svg viewBox="0 0 24 24" class="ml-0.5 hidden size-5" fill="currentColor" aria-hidden="true" data-speel><path d="M8 5.5v13l11-6.5z" /></svg>
+    </button>
   </section>
+
+  <div class="wrap pb-10 lg:pb-14">
+    <div class="grid grid-cols-3 gap-2 md:gap-4">
+      <Image src={torenspits} alt="Gerestaureerde torenspits met windvaan en bliksemleiding, rivier op de achtergrond" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" loading="eager" />
+      <Image src={pinakel} alt="Stenen torentje met bliksemleiding, hoog boven een marktplein" widths={[240, 480, 800]} sizes="(min-width: 1280px) 400px, 33vw" class="aspect-square w-full rounded-lg object-cover" style="object-position:center 60%" loading="eager" />
+      <figure class="tekening-vak relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden p-2 md:p-4">
+        <PreservedSvg naam="index-1" scroll={false} class="h-full w-auto max-w-full [&_svg]:h-full [&_svg]:w-auto" />
+        <figcaption class="sr-only">Doorsnede van een kerktoren, van +45,05 haan tot 0,00 peil</figcaption>
+      </figure>
+    </div>
+  </div>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const knop = document.querySelector<HTMLButtonElement>('[data-hero-knop]');
+  const rustig = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (video && knop && !rustig.matches) {
+    video.preload = 'auto';
+    video.play().then(() => { knop.classList.replace('hidden', 'flex'); }).catch(() => {});
+    knop.addEventListener('click', () => {
+      const pauze = !video.paused;
+      if (pauze) video.pause(); else video.play();
+      knop.setAttribute('aria-label', pauze ? 'Speel de achtergrondfilm af' : 'Pauzeer de achtergrondfilm');
+      knop.querySelector('[data-pauze]')!.classList.toggle('hidden', pauze);
+      knop.querySelector('[data-speel]')!.classList.toggle('hidden', !pauze);
+    });
+  }
+</script>
 
   <!-- 2. Vertrouwen: cijferstrook met haarlijnen -->
   <section aria-label="Kerngegevens" class="wrap">
